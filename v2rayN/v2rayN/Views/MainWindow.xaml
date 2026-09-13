@@ -252,8 +252,6 @@
                                         <TextBlock Text="{x:Static resx:ResUI.menuHelp}" />
                                     </StackPanel>
                                 </MenuItem.Header>
-                                <MenuItem x:Name="menuCheckUpdate" Header="{x:Static resx:ResUI.menuCheckUpdate}" />
-                                <Separator Margin="-40,5" />
                             </MenuItem>
                         </Menu>
                         <Menu Style="{StaticResource ToolbarMenu}">
@@ -271,6 +269,37 @@
                                 </MenuItem.Header>
                             </MenuItem>
                         </Menu>
+                        <Menu Style="{StaticResource ToolbarMenu}">
+                            <MenuItem
+                                x:Name="menuCheckUpdate"
+                                AutomationProperties.Name="{x:Static resx:ResUI.menuCheckUpdate}">
+                                <MenuItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon
+                                            Margin="{StaticResource MarginRight8}"
+                                            VerticalAlignment="Center"
+                                            Kind="Update" />
+                                        <TextBlock Text="{x:Static resx:ResUI.menuCheckUpdate}" />
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem
+                                x:Name="menuNewUpdate"
+                                Visibility="Hidden"
+                                Background="{StaticResource MaterialDesign.Brush.Primary.Light}"
+                                Foreground="{StaticResource MaterialDesign.Brush.Primary.Foreground}"
+                                AutomationProperties.Name="{x:Static resx:ResUI.menuNewUpdate}">
+                                <MenuItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon
+                                            Margin="{StaticResource MarginRight8}"
+                                            VerticalAlignment="Center"
+                                            Kind="Download" />
+                                        <TextBlock Text="{x:Static resx:ResUI.menuNewUpdate}" />
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+                        </Menu>
 
                         <materialDesign:PopupBox
                             Padding="-2"
@@ -279,13 +308,6 @@
                             Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
                             <ContentControl x:Name="pbTheme" />
                         </materialDesign:PopupBox>
-
-                        <Button
-                            x:Name="btnNewUpdate"
-                            Margin="{StaticResource MarginLeft8}"
-                            Content="{x:Static resx:ResUI.menuNewUpdate}"
-                            Style="{StaticResource DefButton}"
-                            Visibility="Hidden" />
                     </ToolBar>
                 </ToolBarTray>
 
