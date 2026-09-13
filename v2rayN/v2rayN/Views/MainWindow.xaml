@@ -284,7 +284,7 @@
                             </MenuItem>
                             <MenuItem
                                 x:Name="menuNewUpdate"
-                                Visibility="Hidden"
+                                Visibility="Collapsed"
                                 Background="{StaticResource MaterialDesign.Brush.Primary.Light}"
                                 Foreground="{StaticResource MaterialDesign.Brush.Primary.Foreground}"
                                 AutomationProperties.Name="{x:Static resx:ResUI.menuNewUpdate}">
