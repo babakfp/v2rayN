@@ -25,7 +25,6 @@ public partial class MainWindow
         PreviewKeyDown += MainWindow_PreviewKeyDown;
         menuSettingsSetUWP.Click += MenuSettingsSetUWP_Click;
         menuPromotion.Click += MenuPromotion_Click;
-        menuClose.Click += MenuClose_Click;
         menuCheckUpdate.Click += MenuCheckUpdate_Click;
         btnNewUpdate.Click += MenuCheckUpdate_Click;
         menuBackupAndRestore.Click += MenuBackupAndRestore_Click;
@@ -235,12 +234,6 @@ public partial class MainWindow
                 ViewModel?.Reload();
             }
         }
-    }
-
-    private void MenuClose_Click(object sender, RoutedEventArgs e)
-    {
-        StorageUI();
-        ShowHideWindow(false);
     }
 
     private void MenuPromotion_Click(object sender, RoutedEventArgs e)
