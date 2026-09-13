@@ -38,7 +38,7 @@
         Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
         <Grid>
             <DockPanel>
-                <ToolBarTray DockPanel.Dock="Top">
+                <ToolBarTray DockPanel.Dock="Top" IsLocked="True">
                     <ToolBar
                         Margin="0,0,0,3"
                         HorizontalAlignment="Center"
