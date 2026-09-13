@@ -40,13 +40,14 @@
             <DockPanel>
                 <ToolBarTray DockPanel.Dock="Top">
                     <ToolBar
+                        Margin="0,0,0,3"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         ClipToBounds="True"
                         KeyboardNavigation.TabNavigation="Continue"
                         Style="{StaticResource MaterialDesignToolBar}">
-                        <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
-                            <MenuItem Padding="{StaticResource MarginLeftRight8}" AutomationProperties.Name="{x:Static resx:ResUI.menuServers}">
+                        <Menu Style="{StaticResource ToolbarMenu}">
+                            <MenuItem AutomationProperties.Name="{x:Static resx:ResUI.menuServers}">
                                 <MenuItem.Header>
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon
@@ -135,9 +136,8 @@
                                     Header="{x:Static resx:ResUI.menuAddNaiveServer}" />
                             </MenuItem>
                         </Menu>
-                        <Separator />
-                        <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
-                            <MenuItem Padding="{StaticResource MarginLeftRight8}" AutomationProperties.Name="{x:Static resx:ResUI.menuSubscription}">
+                        <Menu Style="{StaticResource ToolbarMenu}">
+                            <MenuItem AutomationProperties.Name="{x:Static resx:ResUI.menuSubscription}">
                                 <MenuItem.Header>
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon
@@ -170,9 +170,8 @@
                                     Header="{x:Static resx:ResUI.menuSubGroupUpdateViaProxy}" />
                             </MenuItem>
                         </Menu>
-                        <Separator />
-                        <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
-                            <MenuItem Padding="{StaticResource MarginLeftRight8}" AutomationProperties.Name="{x:Static resx:ResUI.menuSetting}">
+                        <Menu Style="{StaticResource ToolbarMenu}">
+                            <MenuItem AutomationProperties.Name="{x:Static resx:ResUI.menuSetting}">
                                 <MenuItem.Header>
                                     <StackPanel Orientation="Horizontal">
                                         <materialDesign:PackIcon
@@ -240,11 +239,9 @@
                                     Header="{x:Static resx:ResUI.menuOpenTheFileLocation}" />
                             </MenuItem>
                         </Menu>
-                        <Separator />
-                        <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
+                        <Menu Style="{StaticResource ToolbarMenu}">
                             <MenuItem
                                 x:Name="menuHelp"
-                                Padding="{StaticResource MarginLeftRight8}"
                                 AutomationProperties.Name="{x:Static resx:ResUI.menuHelp}">
                                 <MenuItem.Header>
                                     <StackPanel Orientation="Horizontal">
@@ -259,11 +256,9 @@
                                 <Separator Margin="-40,5" />
                             </MenuItem>
                         </Menu>
-                        <Separator />
-                        <Menu Margin="0,1" Style="{StaticResource ToolbarMenu}">
+                        <Menu Style="{StaticResource ToolbarMenu}">
                             <MenuItem
                                 x:Name="menuReload"
-                                Padding="{StaticResource MarginLeftRight8}"
                                 AutomationProperties.Name="{x:Static resx:ResUI.menuReload}">
                                 <MenuItem.Header>
                                     <StackPanel Orientation="Horizontal">
@@ -287,7 +282,7 @@
 
                         <Button
                             x:Name="btnNewUpdate"
-                            Margin="{StaticResource MarginLeftRight8}"
+                            Margin="{StaticResource MarginLeft8}"
                             Content="{x:Static resx:ResUI.menuNewUpdate}"
                             Style="{StaticResource DefButton}"
                             Visibility="Hidden" />
