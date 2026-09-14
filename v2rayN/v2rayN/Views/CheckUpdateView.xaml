@@ -44,14 +44,12 @@
 
             <Button
                 x:Name="btnCheckOnly"
-                Width="100"
                 Margin="{StaticResource Margin8}"
                 Content="{x:Static resx:ResUI.menuCheckOnly}"
                 Style="{StaticResource DefButton}" />
 
             <Button
                 x:Name="btnCheckUpdate"
-                Width="100"
                 Margin="{StaticResource Margin8}"
                 Content="{x:Static resx:ResUI.menuCheckUpdate}"
                 IsDefault="True"
@@ -71,9 +69,7 @@
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <Border
-                            Width="500"
-                            Margin="{StaticResource Margin8}"
-                            Padding="0"
+                            Padding="16,8"
                             VerticalAlignment="Center">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -87,7 +83,6 @@
                                 <ToggleButton
                                     x:Name="togAutoRefresh"
                                     Grid.Column="0"
-                                    Margin="{StaticResource Margin8}"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     IsChecked="{Binding IsSelected}" />
