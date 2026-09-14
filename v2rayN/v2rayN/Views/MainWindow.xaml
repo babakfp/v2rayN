@@ -305,6 +305,15 @@
                             HorizontalAlignment="Right"
                             StaysOpen="True"
                             Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
+                            <materialDesign:PopupBox.ToggleContent>
+                                <materialDesign:PackIcon
+                                    VerticalAlignment="Center"
+                                    Margin="8,0"
+                                    Width="16"
+                                    Height="16"
+                                    Kind="TuneVertical" />
+                            </materialDesign:PopupBox.ToggleContent>
+
                             <ContentControl x:Name="pbTheme" />
                         </materialDesign:PopupBox>
                     </ToolBar>
