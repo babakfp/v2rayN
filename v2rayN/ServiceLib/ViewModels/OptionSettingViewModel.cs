@@ -40,6 +40,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
 
     #region UI
 
+    [Reactive] public partial bool AutoCheckUpdate { get; set; }
     [Reactive] public partial bool AutoRun { get; set; }
     [Reactive] public partial bool EnableStatistics { get; set; }
     [Reactive] public partial bool KeepOlderDedupl { get; set; }
@@ -173,6 +174,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
 
         #region UI
 
+        AutoCheckUpdate = _config.GuiItem.AutoCheckUpdate;
         AutoRun = _config.GuiItem.AutoRun;
         EnableStatistics = _config.GuiItem.EnableStatistics;
         DisplayRealTimeSpeed = _config.GuiItem.DisplayRealTimeSpeed;
@@ -348,6 +350,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
         _config.Fragment4RayItem.Delays = fragmentDelays;
         _config.Fragment4RayItem.MaxSplit = FragmentMaxSplit;
 
+        _config.GuiItem.AutoCheckUpdate = AutoCheckUpdate;
         _config.GuiItem.AutoRun = AutoRun;
         _config.GuiItem.EnableStatistics = EnableStatistics;
         _config.GuiItem.DisplayRealTimeSpeed = DisplayRealTimeSpeed;

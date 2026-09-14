@@ -4780,6 +4780,24 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   查找类似 Auto check for updates 的本地化字符串。
+        /// </summary>
+        public static string TbSettingsAutoCheckUpdate {
+            get {
+                return ResourceManager.GetString("TbSettingsAutoCheckUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Every 24 hours check for updates. 的本地化字符串。
+        /// </summary>
+        public static string TbSettingsAutoCheckUpdateTip {
+            get {
+                return ResourceManager.GetString("TbSettingsAutoCheckUpdateTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Start on boot 的本地化字符串。
         /// </summary>
         public static string TbSettingsStartBoot {

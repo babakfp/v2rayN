@@ -66,6 +66,7 @@ public class GrpcItem
 [Serializable]
 public class GUIItem
 {
+    public bool AutoCheckUpdate { get; set; }
     public bool AutoRun { get; set; }
     public bool EnableStatistics { get; set; }
     public bool DisplayRealTimeSpeed { get; set; }

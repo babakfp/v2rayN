@@ -776,6 +776,28 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Margin="{StaticResource Margin8}"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource ToolbarTextBlock}"
+                            Text="{x:Static resx:ResUI.TbSettingsAutoCheckUpdate}" />
+                        <ToggleButton
+                            x:Name="togAutoCheckUpdate"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Margin="{StaticResource Margin8}"
+                            HorizontalAlignment="Left" />
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            Margin="{StaticResource Margin4}"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource ToolbarTextBlock}"
+                            Text="{x:Static resx:ResUI.TbSettingsAutoCheckUpdateTip}"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
                             Grid.Row="1"
                             Grid.Column="0"
                             Margin="{StaticResource Margin8}"

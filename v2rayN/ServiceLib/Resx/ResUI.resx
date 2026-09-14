@@ -732,6 +732,9 @@
   <data name="TbSettingsSocksPort" xml:space="preserve">
     <value>Mixed Port</value>
   </data>
+  <data name="TbSettingsAutoCheckUpdate" xml:space="preserve">
+    <value>Auto check for updates</value>
+  </data>
   <data name="TbSettingsStartBoot" xml:space="preserve">
     <value>Start on boot</value>
   </data>
@@ -944,6 +947,9 @@
   </data>
   <data name="TbSettingsSocksPortTip" xml:space="preserve">
     <value>Pac port = +3; Xray API port = +4; mihomo API port = +5;</value>
+  </data>
+  <data name="TbSettingsAutoCheckUpdateTip" xml:space="preserve">
+    <value>Every 24 hours check for updates.</value>
   </data>
   <data name="TbSettingsStartBootTip" xml:space="preserve">
     <value>Set this with admin privileges, get admin privileges after startup</value>
