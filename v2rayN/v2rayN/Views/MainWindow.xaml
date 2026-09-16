@@ -329,7 +329,11 @@
                             <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
                         <ContentControl x:Name="tabProfiles" Grid.Column="0" />
-                        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" DragCompleted="GridSplitter_DragCompleted" />
+                        <GridSplitter
+                            Grid.Column="1"
+                            HorizontalAlignment="Stretch"
+                            DragCompleted="GridSplitter_DragCompleted"
+                            PreviewMouseLeftButtonDown="GridSplitter_PreviewMouseLeftButtonDown" />
                         <TabControl
                             x:Name="tabMain"
                             Grid.Column="2"
@@ -346,7 +350,11 @@
                             <RowDefinition Height="1*" />
                         </Grid.RowDefinitions>
                         <ContentControl x:Name="tabProfiles1" Grid.Row="0" />
-                        <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" DragCompleted="GridSplitter_DragCompleted" />
+                        <GridSplitter
+                            Grid.Row="1"
+                            HorizontalAlignment="Stretch"
+                            DragCompleted="GridSplitter_DragCompleted"
+                            PreviewMouseLeftButtonDown="GridSplitter_PreviewMouseLeftButtonDown" />
                         <TabControl
                             x:Name="tabMain1"
                             Grid.Row="2"

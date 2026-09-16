@@ -450,6 +450,36 @@ public partial class MainWindow
         }
     }
 
+    private void GridSplitter_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        // GridSplitter cannot drag if the panels on both sides are 0*.
+        // - One 0* panel: Works normally (the non-zero panel provides a resize baseline).
+        // - Two 0* panels (0* | splitter | 0*): Fails. The splitter cannot move because there is no space to resize.
+        //
+        // FIX: Temporarily reset panels to (1* | 1*) when the drag starts. 
+        // DragCompleted saves the user's new sizes.
+
+        if (sender is not GridSplitter splitter)
+        {
+            return;
+        }
+
+        if (splitter.Parent == gridMain
+            && gridMain.ColumnDefinitions[0].Width.Value == 0
+            && gridMain.ColumnDefinitions[2].Width.Value == 0)
+        {
+            gridMain.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+            gridMain.ColumnDefinitions[2].Width = new GridLength(1, GridUnitType.Star);
+        }
+        else if (splitter.Parent == gridMain1
+            && gridMain1.RowDefinitions[0].Height.Value == 0
+            && gridMain1.RowDefinitions[2].Height.Value == 0)
+        {
+            gridMain1.RowDefinitions[0].Height = new GridLength(1, GridUnitType.Star);
+            gridMain1.RowDefinitions[2].Height = new GridLength(1, GridUnitType.Star);
+        }
+    }
+
     private async void GridSplitter_DragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
     {
         StorageUIMainGrid();
