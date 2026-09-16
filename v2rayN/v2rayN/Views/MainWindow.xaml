@@ -40,11 +40,14 @@
             <DockPanel>
                 <ToolBarTray DockPanel.Dock="Top" IsLocked="True">
                     <ToolBar
+                        x:Name="mainToolBar"
+                        OverflowMode="Never"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         ClipToBounds="True"
                         KeyboardNavigation.TabNavigation="Continue"
                         Style="{StaticResource MaterialDesignToolBar}">
+                        
                         <Menu Style="{StaticResource ToolbarMenu}">
                             <MenuItem AutomationProperties.Name="{x:Static resx:ResUI.menuServers}">
                                 <MenuItem.Header>

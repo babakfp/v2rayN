@@ -309,11 +309,29 @@ public partial class MainWindow
     protected override void OnLoaded(object? sender, RoutedEventArgs e)
     {
         base.OnLoaded(sender, e);
+        ApplyToolbarChanges();
         if (_config.UiItem.AutoHideStartup)
         {
             ShowHideWindow(false);
         }
         RestoreUI();
+    }
+
+    private void ApplyToolbarChanges()
+    {
+        if (mainToolBar.Template.FindName("Grid", mainToolBar) is not DockPanel DockPanelGrid)
+        {
+            throw new InvalidOperationException("The MaterialDesign toolbar template does not contain the expected <DockPanel x:Name=\"Grid\"/>.");
+        }
+
+        DockPanelGrid.Margin = new Thickness(0);
+
+        if (mainToolBar.Template.FindName("OverflowGrid", mainToolBar) is not Grid GridOverflowGrid)
+        {
+            throw new InvalidOperationException("The MaterialDesign toolbar template does not contain the expected <Grid x:Name=\"OverflowGrid\"/>.");
+        }
+
+        GridOverflowGrid.Visibility = Visibility.Collapsed;
     }
 
     private void RestoreUI()
