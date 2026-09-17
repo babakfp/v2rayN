@@ -314,6 +314,10 @@ public partial class ProfilesView
             {
                 column.Width = new DataGridLength(width);
             }
+            else
+            {
+                column.Width = new DataGridLength(1, DataGridLengthUnitType.Auto);
+            }
             column.Visibility = Visibility.Visible;
             await SaveColumnSettingsAsync();
         }
@@ -342,7 +346,7 @@ public partial class ProfilesView
             return savedWidth.Value;
         }
 
-        return column.Width.Value > 0 ? (int)column.Width.Value : 100;
+        return column.Width.Value > 0 ? (int)column.Width.Value : 0;
     }
 
     private void LstProfiles_PreviewKeyDown(object sender, KeyEventArgs e)
