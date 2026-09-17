@@ -258,6 +258,15 @@
                                 Height="{StaticResource MenuItemHeight}"
                                 Header="{x:Static resx:ResUI.menuGenRegionGroup}" />
                         </MenuItem>
+                        <Separator x:Name="menuColumnSeparator" />
+                        <MenuItem
+                            x:Name="menuHideColumn"
+                            Height="{StaticResource MenuItemHeight}"
+                            Header="{x:Static resx:ResUI.menuHideColumn}" />
+                        <MenuItem
+                            x:Name="menuShowColumns"
+                            Height="{StaticResource MenuItemHeight}"
+                            Header="{x:Static resx:ResUI.menuShowColumns}" />
                     </ContextMenu>
                 </DataGrid.ContextMenu>
                 <DataGrid.Resources>

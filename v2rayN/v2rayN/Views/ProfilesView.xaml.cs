@@ -25,6 +25,8 @@ public partial class ProfilesView
         lstProfiles.SelectionChanged += LstProfiles_SelectionChanged;
         lstProfiles.LoadingRow += LstProfiles_LoadingRow;
         menuSelectAll.Click += menuSelectAll_Click;
+        lstProfiles.ContextMenuOpening += LstProfiles_ContextMenuOpening;
+        menuHideColumn.Click += MenuHideColumn_Click;
 
         if (_config.UiItem.EnableDragDropSort)
         {
@@ -215,6 +217,118 @@ public partial class ProfilesView
     private void menuSelectAll_Click(object sender, RoutedEventArgs e)
     {
         lstProfiles.SelectAll();
+    }
+
+    private void LstProfiles_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        menuHideColumn.Visibility = Visibility.Collapsed;
+        menuShowColumns.Items.Clear();
+        menuShowColumns.Visibility = Visibility.Collapsed;
+        menuColumnSeparator.Visibility = Visibility.Collapsed;
+
+        if (FindAncestor<DataGridColumnHeader>(e.OriginalSource as DependencyObject)?.Column is MyDGTextColumn headerColumn
+            && !IsSystemManagedColumn(headerColumn.ExName))
+        {
+            menuHideColumn.Tag = headerColumn;
+            menuHideColumn.Visibility = Visibility.Visible;
+        }
+
+        var hiddenColumns = (_config.UiItem.MainColumnItem ?? [])
+            .Where(item => item.Width < 0)
+            .Where(item => !IsSystemManagedColumn(item.Name))
+            .Select(item => lstProfiles.Columns
+                .Cast<MyDGTextColumn>()
+                .FirstOrDefault(column => column.ExName == item.Name))
+            .Where(column => column is not null && column.Visibility == Visibility.Hidden)
+            .Cast<MyDGTextColumn>()
+            .ToList();
+
+        foreach (var column in hiddenColumns)
+        {
+            var menuItem = new MenuItem
+            {
+                Header = column.Header,
+                Tag = column,
+                Height = (double)FindResource("MenuItemHeight")
+            };
+            menuItem.Click += MenuShowColumn_Click;
+            menuShowColumns.Items.Add(menuItem);
+        }
+
+        if (menuHideColumn.Visibility == Visibility.Visible || hiddenColumns.Count > 0)
+        {
+            menuColumnSeparator.Visibility = Visibility.Visible;
+        }
+        if (hiddenColumns.Count > 0)
+        {
+            menuShowColumns.Visibility = Visibility.Visible;
+        }
+    }
+
+    private static bool IsSystemManagedColumn(string columnName)
+    {
+        return columnName.StartsWith("to", StringComparison.CurrentCultureIgnoreCase)
+            || columnName.Equals("IpInfo", StringComparison.CurrentCultureIgnoreCase);
+    }
+
+    private async void MenuHideColumn_Click(object sender, RoutedEventArgs e)
+    {
+        if (menuHideColumn.Tag is MyDGTextColumn column)
+        {
+            await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
+            column.Visibility = Visibility.Hidden;
+            await SaveColumnSettingsAsync();
+        }
+    }
+
+    private async void MenuShowColumn_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { Tag: MyDGTextColumn column })
+        {
+            await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
+            var width = GetColumnWidth(column);
+            if (width > 0)
+            {
+                column.Width = new DataGridLength(width);
+            }
+            column.Visibility = Visibility.Visible;
+            await SaveColumnSettingsAsync();
+        }
+    }
+
+    private async Task SaveColumnSettingsAsync()
+    {
+        var columnItems = lstProfiles.Columns
+            .Cast<MyDGTextColumn>()
+            .Select(column => new ColumnItem
+            {
+                Name = column.ExName,
+                Width = column.Visibility == Visibility.Visible ? GetColumnWidth(column) : -1,
+                Index = column.DisplayIndex
+            })
+            .ToList();
+        ConfigHandler.SaveMainColumnItem(_config, columnItems);
+        if (await ConfigHandler.SaveConfig(_config) != 0)
+        {
+            Logging.SaveLog("Failed to save profile column settings");
+        }
+    }
+
+    private int GetColumnWidth(MyDGTextColumn column)
+    {
+        if (column.ActualWidth > 0)
+        {
+            return (int)column.ActualWidth;
+        }
+
+        var savedWidth = _config.UiItem.MainColumnItem?
+            .FirstOrDefault(item => item.Name == column.ExName)?.Width;
+        if (savedWidth > 0)
+        {
+            return savedWidth.Value;
+        }
+
+        return column.Width.Value > 0 ? (int)column.Width.Value : 100;
     }
 
     private void LstProfiles_PreviewKeyDown(object sender, KeyEventArgs e)

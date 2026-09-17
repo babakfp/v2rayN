@@ -1409,7 +1409,25 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("menuProfileAutofitColumnWidth", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   查找类似 Hide this column 的本地化字符串。
+        /// </summary>
+        public static string menuHideColumn {
+            get {
+                return ResourceManager.GetString("menuHideColumn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Show columns 的本地化字符串。
+        /// </summary>
+        public static string menuShowColumns {
+            get {
+                return ResourceManager.GetString("menuShowColumns", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   查找类似 Promotion 的本地化字符串。
         /// </summary>
