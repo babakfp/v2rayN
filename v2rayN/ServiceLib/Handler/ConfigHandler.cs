@@ -2996,13 +2996,5 @@ public static class ConfigHandler
         return 0;
     }
 
-    public static int SaveMainColumnItem(Config config, List<ColumnItem> columnItems)
-    {
-        config.UiItem ??= new();
-        var uiItem = config.UiItem;
-        uiItem.MainColumnItem = columnItems;
-        return 0;
-    }
-
     #endregion UIItem
 }

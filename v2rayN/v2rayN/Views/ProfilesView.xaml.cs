@@ -317,16 +317,7 @@ public partial class ProfilesView
 
     private async Task SaveColumnSettingsAsync()
     {
-        var columnItems = lstProfiles.Columns
-            .Cast<MyDGTextColumn>()
-            .Select(column => new ColumnItem
-            {
-                Name = column.ExName,
-                Width = column.Visibility == Visibility.Visible ? GetColumnWidth(column) : -1,
-                Index = column.DisplayIndex
-            })
-            .ToList();
-        ConfigHandler.SaveMainColumnItem(_config, columnItems);
+        StorageUI();
         if (await ConfigHandler.SaveConfig(_config) != 0)
         {
             Logging.SaveLog("Failed to save profile column settings");
@@ -507,7 +498,7 @@ public partial class ProfilesView
                 lvColumnItem.Add(new()
                 {
                     Name = item2.ExName,
-                    Width = (int)(item2.Visibility == Visibility.Visible ? item2.ActualWidth : -1),
+                    Width = item2.Visibility == Visibility.Visible ? GetColumnWidth(item2) : -1,
                     Index = item2.DisplayIndex
                 });
             }
