@@ -243,14 +243,9 @@ public partial class ProfilesView
             }
         }
 
-        var hiddenColumns = (_config.UiItem.MainColumnItem ?? [])
-            .Where(item => item.Width < 0)
-            .Where(item => !IsSystemManagedColumn(item.Name))
-            .Select(item => lstProfiles.Columns
-                .Cast<MyDGTextColumn>()
-                .FirstOrDefault(column => column.ExName == item.Name))
-            .Where(column => column is not null && column.Visibility == Visibility.Hidden)
+        var hiddenColumns = lstProfiles.Columns
             .Cast<MyDGTextColumn>()
+            .Where(column => column.Visibility == Visibility.Hidden)
             .ToList();
 
         foreach (var column in hiddenColumns)
@@ -258,10 +253,19 @@ public partial class ProfilesView
             var menuItem = new MenuItem
             {
                 Header = column.Header,
-                Tag = column,
-                Height = (double)FindResource("MenuItemHeight")
+                Height = (double)FindResource("MenuItemHeight"),
+                IsEnabled = !IsSystemManagedColumn(column.ExName)
             };
-            menuItem.Click += MenuShowColumn_Click;
+            if (menuItem.IsEnabled)
+            {
+                menuItem.Tag = column;
+                menuItem.Click += MenuShowColumn_Click;
+            }
+            else
+            {
+                menuItem.ToolTip = GetManagedColumnMessage(column.ExName);
+                ToolTipService.SetShowOnDisabled(menuItem, true);
+            }
             menuShowColumns.Items.Add(menuItem);
         }
 
