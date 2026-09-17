@@ -1420,6 +1420,15 @@ namespace ServiceLib.Resx {
         }
 
         /// <summary>
+        ///   查找类似 Column visibility is controlled by: {0} 的本地化字符串。
+        /// </summary>
+        public static string menuManagedColumnInfo {
+            get {
+                return ResourceManager.GetString("menuManagedColumnInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Show columns 的本地化字符串。
         /// </summary>
         public static string menuShowColumns {

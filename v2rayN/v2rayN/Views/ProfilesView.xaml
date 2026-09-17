@@ -262,7 +262,8 @@
                         <MenuItem
                             x:Name="menuHideColumn"
                             Height="{StaticResource MenuItemHeight}"
-                            Header="{x:Static resx:ResUI.menuHideColumn}" />
+                            Header="{x:Static resx:ResUI.menuHideColumn}"
+                            ToolTipService.ShowOnDisabled="True" />
                         <MenuItem
                             x:Name="menuShowColumns"
                             Height="{StaticResource MenuItemHeight}"

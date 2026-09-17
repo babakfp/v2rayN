@@ -222,15 +222,25 @@ public partial class ProfilesView
     private void LstProfiles_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
         menuHideColumn.Visibility = Visibility.Collapsed;
+        menuHideColumn.IsEnabled = true;
+        menuHideColumn.ToolTip = null;
         menuShowColumns.Items.Clear();
         menuShowColumns.Visibility = Visibility.Collapsed;
         menuColumnSeparator.Visibility = Visibility.Collapsed;
 
-        if (FindAncestor<DataGridColumnHeader>(e.OriginalSource as DependencyObject)?.Column is MyDGTextColumn headerColumn
-            && !IsSystemManagedColumn(headerColumn.ExName))
+        if (FindAncestor<DataGridColumnHeader>(e.OriginalSource as DependencyObject)?.Column is MyDGTextColumn headerColumn)
         {
-            menuHideColumn.Tag = headerColumn;
-            menuHideColumn.Visibility = Visibility.Visible;
+            if (IsSystemManagedColumn(headerColumn.ExName))
+            {
+                menuHideColumn.Visibility = Visibility.Visible;
+                menuHideColumn.IsEnabled = false;
+                menuHideColumn.ToolTip = GetManagedColumnMessage(headerColumn.ExName);
+            }
+            else
+            {
+                menuHideColumn.Tag = headerColumn;
+                menuHideColumn.Visibility = Visibility.Visible;
+            }
         }
 
         var hiddenColumns = (_config.UiItem.MainColumnItem ?? [])
@@ -255,7 +265,8 @@ public partial class ProfilesView
             menuShowColumns.Items.Add(menuItem);
         }
 
-        if (menuHideColumn.Visibility == Visibility.Visible || hiddenColumns.Count > 0)
+        if (menuHideColumn.Visibility == Visibility.Visible
+            || hiddenColumns.Count > 0)
         {
             menuColumnSeparator.Visibility = Visibility.Visible;
         }
@@ -269,6 +280,14 @@ public partial class ProfilesView
     {
         return columnName.StartsWith("to", StringComparison.CurrentCultureIgnoreCase)
             || columnName.Equals("IpInfo", StringComparison.CurrentCultureIgnoreCase);
+    }
+
+    private static string GetManagedColumnMessage(string columnName)
+    {
+        var settingName = columnName.Equals("IpInfo", StringComparison.CurrentCultureIgnoreCase)
+            ? ResUI.TbSettingsIPAPIUrl
+            : ResUI.TbSettingsStatistics;
+        return string.Format(ResUI.menuManagedColumnInfo, settingName);
     }
 
     private async void MenuHideColumn_Click(object sender, RoutedEventArgs e)

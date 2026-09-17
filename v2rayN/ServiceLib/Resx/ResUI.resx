@@ -1266,6 +1266,9 @@
   <data name="menuHideColumn" xml:space="preserve">
     <value>Hide this column</value>
   </data>
+  <data name="menuManagedColumnInfo" xml:space="preserve">
+    <value>Column visibility is controlled by: {0}</value>
+  </data>
   <data name="menuShowColumns" xml:space="preserve">
     <value>Show columns</value>
   </data>
