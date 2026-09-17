@@ -144,6 +144,12 @@
                 <Setter Property="HorizontalAlignment" Value="Left" />
             </Style>
             <Style
+                x:Key="DefFloatingHintComboBox"
+                BasedOn="{StaticResource MaterialDesignFloatingHintComboBox}"
+                TargetType="{x:Type ComboBox}">
+                <Setter Property="FontSize" Value="{DynamicResource StdFontSize}" />
+            </Style>
+            <Style
                 x:Key="DefDataGrid"
                 BasedOn="{StaticResource MaterialDesignDataGrid}"
                 TargetType="{x:Type DataGrid}">
