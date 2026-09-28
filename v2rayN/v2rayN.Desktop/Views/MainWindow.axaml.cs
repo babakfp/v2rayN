@@ -370,18 +370,20 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
 
     private void RestoreUI()
     {
-        if (_config.UiItem.MainGirdHeight1 > 0 && _config.UiItem.MainGirdHeight2 > 0)
+        if (_config.UiItem.MainGirdHeight1 < 0 || _config.UiItem.MainGirdHeight2 < 0)
         {
-            if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Horizontal)
-            {
-                gridMain.ColumnDefinitions[0].Width = new GridLength(_config.UiItem.MainGirdHeight1, GridUnitType.Star);
-                gridMain.ColumnDefinitions[2].Width = new GridLength(_config.UiItem.MainGirdHeight2, GridUnitType.Star);
-            }
-            else if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Vertical)
-            {
-                gridMain1.RowDefinitions[0].Height = new GridLength(_config.UiItem.MainGirdHeight1, GridUnitType.Star);
-                gridMain1.RowDefinitions[2].Height = new GridLength(_config.UiItem.MainGirdHeight2, GridUnitType.Star);
-            }
+            return;
+        }
+
+        if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Horizontal)
+        {
+            gridMain.ColumnDefinitions[0].Width = new GridLength(_config.UiItem.MainGirdHeight1, GridUnitType.Star);
+            gridMain.ColumnDefinitions[2].Width = new GridLength(_config.UiItem.MainGirdHeight2, GridUnitType.Star);
+        }
+        else if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Vertical)
+        {
+            gridMain1.RowDefinitions[0].Height = new GridLength(_config.UiItem.MainGirdHeight1, GridUnitType.Star);
+            gridMain1.RowDefinitions[2].Height = new GridLength(_config.UiItem.MainGirdHeight2, GridUnitType.Star);
         }
     }
 
@@ -389,6 +391,11 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     {
         ConfigHandler.SaveWindowSizeItem(_config, GetType().Name, Width, Height);
 
+        StorageUIMainGrid();
+    }
+
+    private void StorageUIMainGrid()
+    {
         if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Horizontal)
         {
             ConfigHandler.SaveMainGirdHeight(_config, gridMain.ColumnDefinitions[0].ActualWidth, gridMain.ColumnDefinitions[2].ActualWidth);
@@ -397,6 +404,12 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         {
             ConfigHandler.SaveMainGirdHeight(_config, gridMain1.RowDefinitions[0].ActualHeight, gridMain1.RowDefinitions[2].ActualHeight);
         }
+    }
+
+    private async void GridSplitter_DragCompleted(object? sender, VectorEventArgs e)
+    {
+        StorageUIMainGrid();
+        await ConfigHandler.SaveConfig(_config);
     }
 
     private void UpdateLayout(EGirdOrientation orientation)
