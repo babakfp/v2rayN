@@ -203,6 +203,15 @@
                             <MenuItem x:Name="menuGenGroupAllServer" Header="{x:Static resx:ResUI.menuAllServers}" />
                             <MenuItem x:Name="menuGenGroupRegionServer" Header="{x:Static resx:ResUI.menuGenRegionGroup}" />
                         </MenuItem>
+                        <Separator x:Name="menuColumnSeparator" IsVisible="False" />
+                        <MenuItem
+                            x:Name="menuHideColumn"
+                            Header="{x:Static resx:ResUI.menuHideColumn}"
+                            IsVisible="False" />
+                        <MenuItem
+                            x:Name="menuShowColumns"
+                            Header="{x:Static resx:ResUI.menuShowColumns}"
+                            IsVisible="False" />
                     </ContextMenu>
                 </DataGrid.ContextMenu>
 

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using DialogHostAvalonia;
@@ -9,6 +10,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
 {
     private static Config _config;
     private static readonly string _tag = "ProfilesView";
+    private DataGridColumn? _contextMenuHeaderColumn;
 
     public ProfilesView()
     {
@@ -16,8 +18,12 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
 
         _config = AppManager.Instance.Config;
         AttachedToVisualTree += ProfilesView_AttachedToVisualTree;
+        lstProfiles.ContextMenu!.Opening += ProfilesContextMenu_Opening;
+        lstProfiles.ContextMenu.Closed += ProfilesContextMenu_Closed;
+        lstProfiles.AddHandler(PointerPressedEvent, LstProfiles_PointerPressedForColumnContext, RoutingStrategies.Bubble, true);
 
         menuSelectAll.Click += menuSelectAll_Click;
+        menuHideColumn.Click += MenuHideColumn_Click;
         btnAutofitColumnWidth.Click += BtnAutofitColumnWidth_Click;
         txtServerFilter.KeyDown += TxtServerFilter_KeyDown;
         lstProfiles.KeyDown += LstProfiles_KeyDown;
@@ -258,6 +264,140 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
         lstProfiles.SelectAll();
     }
 
+    private void LstProfiles_PointerPressedForColumnContext(object? sender, PointerPressedEventArgs e)
+    {
+        _contextMenuHeaderColumn = null;
+        if (e.Source is Control source
+            && (source as DataGridColumnHeader ?? source.FindAncestorOfType<DataGridColumnHeader>()) is { } header)
+        {
+            _contextMenuHeaderColumn = lstProfiles.Columns.FirstOrDefault(column => ReferenceEquals(column.Header, header.Content))
+                ?? lstProfiles.Columns.FirstOrDefault(column => Equals(column.Header, header.Content));
+        }
+    }
+
+    private void ProfilesContextMenu_Opening(object? sender, CancelEventArgs e)
+    {
+        menuHideColumn.Tag = null;
+        menuHideColumn.IsEnabled = true;
+        ToolTip.SetTip(menuHideColumn, null);
+        ToolTip.SetShowOnDisabled(menuHideColumn, true);
+        menuHideColumn.IsVisible = false;
+        menuShowColumns.Items.Clear();
+        menuShowColumns.IsVisible = false;
+        menuColumnSeparator.IsVisible = false;
+
+        if (_contextMenuHeaderColumn is { } headerColumn)
+        {
+            var isSystemManaged = IsSystemManagedColumn(headerColumn);
+            menuHideColumn.IsVisible = true;
+            menuHideColumn.IsEnabled = !isSystemManaged;
+            if (isSystemManaged)
+            {
+                ToolTip.SetTip(menuHideColumn, GetManagedColumnMessage(headerColumn));
+            }
+            else
+            {
+                menuHideColumn.Tag = headerColumn;
+            }
+        }
+
+        var hiddenColumns = lstProfiles.Columns.Where(column => !column.IsVisible).ToList();
+        foreach (var column in hiddenColumns)
+        {
+            var isSystemManaged = IsSystemManagedColumn(column);
+            var menuItem = new MenuItem
+            {
+                Header = GetColumnMenuHeader(column),
+                IsEnabled = !isSystemManaged
+            };
+            if (isSystemManaged)
+            {
+                ToolTip.SetTip(menuItem, GetManagedColumnMessage(column));
+                ToolTip.SetShowOnDisabled(menuItem, true);
+            }
+            else
+            {
+                menuItem.Click += async (_, _) => await SetColumnVisibilityAsync(column, true);
+            }
+            menuShowColumns.Items.Add(menuItem);
+        }
+
+        menuShowColumns.IsVisible = hiddenColumns.Count > 0;
+        menuColumnSeparator.IsVisible = menuHideColumn.IsVisible || hiddenColumns.Count > 0;
+    }
+
+    private void ProfilesContextMenu_Closed(object? sender, RoutedEventArgs e)
+    {
+        _contextMenuHeaderColumn = null;
+    }
+
+    private static object? GetColumnMenuHeader(DataGridColumn column)
+    {
+        return column.Header is TextBlock textBlock ? textBlock.Text : column.Header;
+    }
+
+    private static bool IsSystemManagedColumn(DataGridColumn column)
+    {
+        var name = column.Tag?.ToString();
+        return name is not null
+            && (name.StartsWith("to", StringComparison.CurrentCultureIgnoreCase)
+                || name.Equals("IpInfo", StringComparison.CurrentCultureIgnoreCase));
+    }
+
+    private static string GetManagedColumnMessage(DataGridColumn column)
+    {
+        var settingName = column.Tag?.ToString()?.Equals("IpInfo", StringComparison.CurrentCultureIgnoreCase) == true
+            ? ResUI.TbSettingsIPAPIUrl
+            : ResUI.TbSettingsStatistics;
+        return string.Format(ResUI.menuManagedColumnInfo, settingName);
+    }
+
+    private async void MenuHideColumn_Click(object? sender, RoutedEventArgs e)
+    {
+        if (menuHideColumn.Tag is DataGridColumn column)
+        {
+            await SetColumnVisibilityAsync(column, false);
+        }
+    }
+
+    private async Task SetColumnVisibilityAsync(DataGridColumn column, bool isVisible)
+    {
+        if (isVisible)
+        {
+            var width = GetColumnWidth(column);
+            column.Width = width > 0
+                ? new DataGridLength(width, DataGridLengthUnitType.Pixel)
+                : DataGridLength.Auto;
+        }
+        column.IsVisible = isVisible;
+
+        StorageUI();
+        if (await ConfigHandler.SaveConfig(_config) != 0)
+        {
+            Logging.SaveLog("Failed to save profile column settings");
+        }
+    }
+
+    private int GetColumnWidth(DataGridColumn column)
+    {
+        if (column.ActualWidth > 0)
+        {
+            return (int)column.ActualWidth;
+        }
+
+        var columnName = column.Tag?.ToString();
+        var savedWidth = _config.UiItem.MainColumnItem?
+            .FirstOrDefault(item => item.Name == columnName)?.Width;
+        if (savedWidth > 0)
+        {
+            return savedWidth.Value;
+        }
+
+        return column.Width.IsAbsolute && column.Width.Value > 0
+            ? (int)column.Width.Value
+            : 0;
+    }
+
     private void LstProfiles_KeyDown(object? sender, KeyEventArgs e)
     {
         if (e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Meta)
@@ -406,7 +546,9 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
                         }
                         else
                         {
-                            item2.Width = new DataGridLength(item.Width, DataGridLengthUnitType.Pixel);
+                            item2.Width = item.Width > 0
+                                ? new DataGridLength(item.Width, DataGridLengthUnitType.Pixel)
+                                : DataGridLength.Auto;
                             item2.DisplayIndex = displayIndex++;
                         }
                         if (item.Name.StartsWith("to", StringComparison.CurrentCultureIgnoreCase))
@@ -441,7 +583,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
                 lvColumnItem.Add(new()
                 {
                     Name = (string)item2.Tag,
-                    Width = (int)(item2.IsVisible == true ? item2.ActualWidth : -1),
+                    Width = item2.IsVisible ? GetColumnWidth(item2) : -1,
                     Index = item2.DisplayIndex
                 });
             }
