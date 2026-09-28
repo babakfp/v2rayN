@@ -54,6 +54,7 @@
                     Grid.Row="1"
                     Grid.Column="1"
                     Margin="{StaticResource Margin4}"
+                    AcceptsReturn="True"
                     VerticalAlignment="Center"
                     TextWrapping="Wrap" />
 
@@ -69,6 +70,7 @@
                     Grid.Column="1"
                     Margin="{StaticResource Margin4}"
                     VerticalAlignment="Center"
+                    AcceptsReturn="True"
                     PlaceholderText="{x:Static resx:ResUI.SubUrlTips}"
                     TextWrapping="Wrap" />
                 <Button
@@ -96,6 +98,7 @@
                                     Width="400"
                                     MinHeight="100"
                                     Margin="{StaticResource Margin4}"
+                                    AcceptsReturn="True"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Center"
                                     Classes="TextArea"
@@ -128,6 +131,7 @@
                         x:Name="txtAutoUpdateInterval"
                         Width="100"
                         Margin="{StaticResource Margin4}"
+                        AcceptsReturn="True"
                         VerticalAlignment="Center"
                         DockPanel.Dock="Right"
                         PlaceholderText="{x:Static resx:ResUI.SubUrlTips}" />
@@ -150,6 +154,7 @@
                     Grid.Row="5"
                     Grid.Column="1"
                     Margin="{StaticResource Margin4}"
+                    AcceptsReturn="True"
                     VerticalAlignment="Center"
                     PlaceholderText="{x:Static resx:ResUI.SubUrlTips}" />
 
@@ -178,6 +183,7 @@
                     Grid.Row="7"
                     Grid.Column="1"
                     Margin="{StaticResource Margin4}"
+                    AcceptsReturn="True"
                     VerticalAlignment="Center"
                     PlaceholderText="{x:Static resx:ResUI.SubUrlTips}"
                     TextWrapping="Wrap" />
@@ -216,6 +222,7 @@
                     Grid.Column="1"
                     Width="100"
                     Margin="{StaticResource Margin4}"
+                    AcceptsReturn="True"
                     HorizontalAlignment="Left" />
 
                 <TextBlock
@@ -229,6 +236,7 @@
                     Grid.Row="10"
                     Grid.Column="1"
                     Margin="{StaticResource Margin4}"
+                    AcceptsReturn="True"
                     VerticalAlignment="Center"
                     PlaceholderText="{x:Static resx:ResUI.LvPrevProfileTip}" />
                 <Button
@@ -249,6 +257,7 @@
                     Grid.Row="11"
                     Grid.Column="1"
                     Margin="{StaticResource Margin4}"
+                    AcceptsReturn="True"
                     VerticalAlignment="Center"
                     PlaceholderText="{x:Static resx:ResUI.LvPrevProfileTip}" />
                 <Button
@@ -284,6 +293,7 @@
                     Grid.Column="1"
                     Width="200"
                     Margin="{StaticResource Margin4}"
+                    AcceptsReturn="True"
                     HorizontalAlignment="Left"
                     PlaceholderText="{x:Static resx:ResUI.TipPreSocksPort}"
                     ToolTip.Tip="{x:Static resx:ResUI.TipPreSocksPort}" />
@@ -299,6 +309,7 @@
                     Grid.Row="14"
                     Grid.Column="1"
                     Margin="{StaticResource Margin4}"
+                    AcceptsReturn="True"
                     VerticalAlignment="Center"
                     TextWrapping="Wrap" />
             </Grid>

@@ -1,3 +1,4 @@
+using Avalonia.Platform.Storage;
 using v2rayN.Desktop.Common;
 
 namespace v2rayN.Desktop.Views;
@@ -28,7 +29,8 @@ public partial class BackupAndRestoreView : ReactiveUserControl<BackupAndRestore
 
     private async void MenuLocalBackup_Click(object? sender, RoutedEventArgs e)
     {
-        var fileName = await UI.SaveFileDialog("Zip|*.zip");
+        var filter = new FilePickerFileType("Zip") { Patterns = ["*.zip"] };
+        var fileName = await UI.SaveFileDialog(filter);
         if (fileName.IsNullOrEmpty())
         {
             return;
@@ -39,7 +41,8 @@ public partial class BackupAndRestoreView : ReactiveUserControl<BackupAndRestore
 
     private async void MenuLocalRestore_Click(object? sender, RoutedEventArgs e)
     {
-        var fileName = await UI.OpenFileDialog(null);
+        var filter = new FilePickerFileType("Zip") { Patterns = ["*.zip"] };
+        var fileName = await UI.OpenFileDialog(filter);
         if (fileName.IsNullOrEmpty())
         {
             return;

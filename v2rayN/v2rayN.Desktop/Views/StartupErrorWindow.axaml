@@ -1,0 +1,22 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.StartupErrorWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="v2rayN"
+    Width="520"
+    Height="220"
+    CanResize="False"
+    WindowStartupLocation="CenterScreen">
+    <Grid RowDefinitions="*,Auto" Margin="24">
+        <TextBlock
+            x:Name="txtMessage"
+            VerticalAlignment="Center"
+            TextWrapping="Wrap" />
+        <Button
+            Grid.Row="1"
+            MinWidth="80"
+            HorizontalAlignment="Right"
+            Content="OK"
+            Click="CloseButton_Click" />
+    </Grid>
+</Window>

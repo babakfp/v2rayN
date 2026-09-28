@@ -6,6 +6,7 @@ namespace v2rayN.Desktop;
 internal class Program
 {
     public static EventWaitHandle ProgramStarted;
+    public static string? StartupErrorMessage { get; private set; }
 
     // Initialization code. Don't use any Avalonia, third-party APIs or any
     // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
@@ -13,7 +14,7 @@ internal class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        if (OnStartup(args) == false)
+        if (OnStartup(args) == false && StartupErrorMessage is null)
         {
             Environment.Exit(0);
             return;
@@ -47,6 +48,7 @@ internal class Program
 
         if (!AppManager.Instance.InitApp())
         {
+            StartupErrorMessage = $"Loading GUI configuration file is abnormal,please restart the application{Environment.NewLine}加载GUI配置文件异常,请重启应用";
             return false;
         }
 
@@ -69,7 +71,9 @@ internal class Program
 
         if (OperatingSystem.IsMacOS())
         {
-            var showInDock = Design.IsDesignMode || AppManager.Instance.Config.UiItem.MacOSShowInDock;
+            var showInDock = Design.IsDesignMode
+                || StartupErrorMessage is not null
+                || AppManager.Instance.Config?.UiItem.MacOSShowInDock == true;
             builder = builder.With(new MacOSPlatformOptions { ShowInDock = showInDock });
         }
 

@@ -20,10 +20,18 @@ public partial class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            if (!Design.IsDesignMode && Program.StartupErrorMessage is { } startupErrorMessage)
+            {
+                desktop.MainWindow = new StartupErrorWindow(startupErrorMessage);
+                base.OnFrameworkInitializationCompleted();
+                return;
+            }
+
             if (!Design.IsDesignMode)
             {
                 AppManager.Instance.InitComponents();
                 DataContext = StatusBarViewModel.Instance;
+                InitializeTraySelectionMenus(StatusBarViewModel.Instance);
             }
 
             var mainWindowViewModel = new MainWindowViewModel();
@@ -38,6 +46,59 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private static void InitializeTraySelectionMenus(StatusBarViewModel viewModel)
+    {
+        var trayIcon = TrayIcon.GetIcons(Current).FirstOrDefault();
+        if (trayIcon?.Menu is not NativeMenu trayMenu)
+        {
+            return;
+        }
+
+        var routingMenu = new NativeMenu();
+        var routingItem = new NativeMenuItem
+        {
+            Header = ResUI.menuRouting,
+            Menu = routingMenu
+        };
+        var serverMenu = new NativeMenu();
+        var serverItem = new NativeMenuItem
+        {
+            Header = ResUI.menuServers,
+            Menu = serverMenu
+        };
+
+        trayMenu.Items.Insert(0, routingItem);
+        trayMenu.Items.Insert(1, serverItem);
+
+        void RefreshMenus()
+        {
+            routingMenu.Items.Clear();
+            foreach (var routing in viewModel.RoutingItems)
+            {
+                var item = new NativeMenuItem { Header = routing.Remarks };
+                item.Click += (_, _) => viewModel.SelectedRouting = routing;
+                routingMenu.Items.Add(item);
+            }
+
+            serverMenu.Items.Clear();
+            foreach (var server in viewModel.Servers)
+            {
+                var item = new NativeMenuItem { Header = server.Text };
+                item.Click += (_, _) => viewModel.SelectedServer = server;
+                serverMenu.Items.Add(item);
+            }
+
+            routingItem.IsVisible = viewModel.BlRouting && routingMenu.Items.Count > 0;
+            serverItem.IsVisible = viewModel.BlServers && serverMenu.Items.Count > 0;
+        }
+
+        viewModel.RoutingItems.CollectionChanged += (_, _) => Dispatcher.UIThread.Post(RefreshMenus);
+        viewModel.Servers.CollectionChanged += (_, _) => Dispatcher.UIThread.Post(RefreshMenus);
+        viewModel.WhenAnyValue(x => x.BlRouting, x => x.BlServers)
+            .Subscribe(_ => Dispatcher.UIThread.Post(RefreshMenus));
+        RefreshMenus();
     }
 
     #region MacOS Activation

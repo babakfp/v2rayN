@@ -1,3 +1,4 @@
+using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using DialogHostAvalonia;
 using v2rayN.Desktop.Common;
@@ -14,6 +15,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
         InitializeComponent();
 
         _config = AppManager.Instance.Config;
+        AttachedToVisualTree += ProfilesView_AttachedToVisualTree;
 
         menuSelectAll.Click += menuSelectAll_Click;
         btnAutofitColumnWidth.Click += BtnAutofitColumnWidth_Click;
@@ -100,7 +102,8 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
                     return;
                 }
                 var profileItem = interaction.Input;
-                var fileName = await UI.SaveFileDialog("");
+                var filter = new FilePickerFileType("Config") { Patterns = ["*.json"] };
+                var fileName = await UI.SaveFileDialog(filter);
                 if (fileName.IsNullOrEmpty())
                 {
                     interaction.SetOutput(false);
@@ -143,7 +146,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
 
             ViewModel.AdjustMainLvColWidthInteraction.RegisterHandler(interaction =>
             {
-                //AutofitColumnWidth();
+                AutofitColumnWidth();
                 interaction.SetOutput(RxVoid.Default);
             }).DisposeWith(disposables);
 
@@ -155,6 +158,23 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
         });
 
         RestoreUI();
+    }
+
+    private void ProfilesView_AttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this) is not Window window)
+        {
+            return;
+        }
+
+        var screen = window.Screens.ScreenFromWindow(window) ?? window.Screens.Primary;
+        if (screen is null)
+        {
+            return;
+        }
+
+        var scaling = screen.Scaling > 0 ? screen.Scaling : 1.0;
+        lstGroup.MaxHeight = Math.Floor(screen.WorkingArea.Height / scaling * 0.20 / 40) * 40;
     }
 
     private async void LstProfiles_Sorting(object? sender, DataGridColumnEventArgs e)

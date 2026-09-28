@@ -24,6 +24,8 @@ public partial class MsgView : ReactiveUserControl<MsgViewModel>
             }).DisposeWith(disposables);
         });
 
+        cmbMsgFilter.ItemsSource = Global.PresetMsgFilters;
+
         TextEditorKeywordHighlighter.Attach(txtMsg, Global.LogLevelColors.ToDictionary(
                 kv => kv.Key,
                 kv => (IBrush)new SolidColorBrush(Color.Parse(kv.Value))
@@ -76,7 +78,7 @@ public partial class MsgView : ReactiveUserControl<MsgViewModel>
 
     private async void menuMsgViewCopyAll_Click(object? sender, RoutedEventArgs e)
     {
-        var data = txtMsg.Text.TrimEx();
+        var data = txtMsg.Text ?? string.Empty;
         await AvaUtils.SetClipboardData(this, data);
     }
 

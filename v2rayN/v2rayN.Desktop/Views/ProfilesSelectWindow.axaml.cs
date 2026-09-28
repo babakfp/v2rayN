@@ -9,6 +9,7 @@ public partial class ProfilesSelectWindow : WindowBase<ProfilesSelectViewModel>
     {
         InitializeComponent();
 
+        Loaded += ProfilesSelectWindow_Loaded;
         btnCancel.Click += (_, _) => Close();
         btnAutofitColumnWidth.Click += BtnAutofitColumnWidth_Click;
         txtServerFilter.KeyDown += TxtServerFilter_KeyDown;
@@ -143,6 +144,19 @@ public partial class ProfilesSelectWindow : WindowBase<ProfilesSelectViewModel>
         if (e.Key is Key.Enter or Key.Return)
         {
             ViewModel?.RefreshServers();
+            e.Handled = true;
         }
+    }
+
+    private void ProfilesSelectWindow_Loaded(object? sender, RoutedEventArgs e)
+    {
+        var screen = Screens.ScreenFromWindow(this) ?? Screens.Primary;
+        if (screen is null)
+        {
+            return;
+        }
+
+        var scaling = screen.Scaling > 0 ? screen.Scaling : 1.0;
+        lstGroup.MaxHeight = Math.Floor(screen.WorkingArea.Height / scaling * 0.20 / 40) * 40;
     }
 }

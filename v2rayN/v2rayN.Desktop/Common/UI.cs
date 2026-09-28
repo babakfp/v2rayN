@@ -28,13 +28,13 @@ internal class UI
         var files = await sp.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             AllowMultiple = false,
-            FileTypeFilter = filter is null ? [FilePickerFileTypes.All, FilePickerFileTypes.ImagePng] : [filter]
+            FileTypeFilter = filter is null ? [FilePickerFileTypes.All, FilePickerFileTypes.ImagePng] : [filter, FilePickerFileTypes.All]
         });
 
         return files.FirstOrDefault()?.TryGetLocalPath();
     }
 
-    public static async Task<string?> SaveFileDialog(string filter)
+    public static async Task<string?> SaveFileDialog(FilePickerFileType filter)
     {
         var sp = GetStorageProvider();
         if (sp is null)
@@ -45,6 +45,8 @@ internal class UI
         // Start async operation to open the dialog.
         var files = await sp.SaveFilePickerAsync(new FilePickerSaveOptions
         {
+            FileTypeChoices = [filter],
+            DefaultExtension = filter.Patterns?.FirstOrDefault()?.TrimStart('*', '.')
         });
 
         return files?.TryGetLocalPath();

@@ -1,3 +1,4 @@
+using Avalonia.Platform.Storage;
 using v2rayN.Desktop.Base;
 using v2rayN.Desktop.Common;
 
@@ -32,7 +33,11 @@ public partial class AddServer2Window : WindowBase<AddServer2ViewModel>
 
             ViewModel.BrowseConfigFileInteraction.RegisterHandler(async interaction =>
             {
-                var fileName = await UI.OpenFileDialog(null);
+                var filter = new FilePickerFileType("Config")
+                {
+                    Patterns = ["*.json", "*.yaml", "*.yml"]
+                };
+                var fileName = await UI.OpenFileDialog(filter);
                 interaction.SetOutput(fileName);
             }).DisposeWith(disposables);
         });
