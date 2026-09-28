@@ -666,6 +666,9 @@
   <data name="TbSettingsAutoHideStartup" xml:space="preserve">
     <value>Auto hide on startup</value>
   </data>
+  <data name="TbSettingsAutoCheckUpdate" xml:space="preserve">
+    <value>Auto check for updates</value>
+  </data>
   <data name="TbSettingsAutoUpdateInterval" xml:space="preserve">
     <value>Automatic update interval for Geo files (hours)</value>
   </data>
@@ -947,6 +950,9 @@
   </data>
   <data name="TbSettingsStartBootTip" xml:space="preserve">
     <value>Set this with admin privileges, get admin privileges after startup</value>
+  </data>
+  <data name="TbSettingsAutoCheckUpdateTip" xml:space="preserve">
+    <value>Every 24 hours check for updates.</value>
   </data>
   <data name="TbSettingsFontSize" xml:space="preserve">
     <value>Font Size</value>

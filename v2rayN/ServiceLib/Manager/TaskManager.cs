@@ -69,7 +69,7 @@ public class TaskManager
             }
 
             //Execute once 24 hour
-            if (numOfExecuted % 1440 == 1)
+            if (numOfExecuted % 1440 == 1 && _config.GuiItem.AutoCheckUpdate)
             {
                 try
                 {

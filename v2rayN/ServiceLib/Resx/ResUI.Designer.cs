@@ -4031,6 +4031,15 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("TbSettingsAutoHideStartup", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 Auto check for updates 的本地化字符串。
+        /// </summary>
+        public static string TbSettingsAutoCheckUpdate {
+            get {
+                return ResourceManager.GetString("TbSettingsAutoCheckUpdate", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 Automatic update interval for Geo files (hours) 的本地化字符串。
@@ -4794,6 +4803,15 @@ namespace ServiceLib.Resx {
         public static string TbSettingsStartBootTip {
             get {
                 return ResourceManager.GetString("TbSettingsStartBootTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Every 24 hours check for updates. 的本地化字符串。
+        /// </summary>
+        public static string TbSettingsAutoCheckUpdateTip {
+            get {
+                return ResourceManager.GetString("TbSettingsAutoCheckUpdateTip", resourceCulture);
             }
         }
         
