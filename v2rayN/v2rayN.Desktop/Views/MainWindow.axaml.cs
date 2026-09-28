@@ -22,6 +22,8 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         _config = AppManager.Instance.Config;
         _manager = new WindowNotificationManager(TopLevel.GetTopLevel(this)) { MaxItems = 3, Position = NotificationPosition.TopRight };
 
+        gridMainSplitter.AddHandler(InputElement.PointerPressedEvent, GridSplitter_PointerPressed, RoutingStrategies.Tunnel);
+        gridMain1Splitter.AddHandler(InputElement.PointerPressedEvent, GridSplitter_PointerPressed, RoutingStrategies.Tunnel);
         KeyDown += MainWindow_KeyDown;
         menuSettingsSetUWP.Click += MenuSettingsSetUWP_Click;
         menuCheckUpdate.Click += MenuCheckUpdate_Click;
@@ -410,6 +412,30 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     {
         StorageUIMainGrid();
         await ConfigHandler.SaveConfig(_config);
+    }
+
+    private void GridSplitter_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        // GridSplitter cannot drag if the panels on both sides are 0*.
+        // - One 0* panel: Works normally (the non-zero panel provides a resize baseline).
+        // - Two 0* panels (0* | splitter | 0*): Fails. The splitter cannot move because there is no space to resize.
+        //
+        // FIX: Temporarily reset panels to (1* | 1*) when the drag starts.
+        // DragCompleted saves the user's new sizes.
+        if (ReferenceEquals(sender, gridMainSplitter)
+            && gridMain.ColumnDefinitions[0].Width is { GridUnitType: GridUnitType.Star, Value: 0 }
+            && gridMain.ColumnDefinitions[2].Width is { GridUnitType: GridUnitType.Star, Value: 0 })
+        {
+            gridMain.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+            gridMain.ColumnDefinitions[2].Width = new GridLength(1, GridUnitType.Star);
+        }
+        else if (ReferenceEquals(sender, gridMain1Splitter)
+            && gridMain1.RowDefinitions[0].Height is { GridUnitType: GridUnitType.Star, Value: 0 }
+            && gridMain1.RowDefinitions[2].Height is { GridUnitType: GridUnitType.Star, Value: 0 })
+        {
+            gridMain1.RowDefinitions[0].Height = new GridLength(1, GridUnitType.Star);
+            gridMain1.RowDefinitions[2].Height = new GridLength(1, GridUnitType.Star);
+        }
     }
 
     private void UpdateLayout(EGirdOrientation orientation)
