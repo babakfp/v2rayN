@@ -11,6 +11,8 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
     private static Config _config;
     private static readonly string _tag = "ProfilesView";
     private DataGridColumn? _contextMenuHeaderColumn;
+    private bool _isUpdatingColumnVisibility;
+    private bool _columnWidthChanged;
 
     public ProfilesView()
     {
@@ -21,6 +23,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
         lstProfiles.ContextMenu!.Opening += ProfilesContextMenu_Opening;
         lstProfiles.ContextMenu.Closed += ProfilesContextMenu_Closed;
         lstProfiles.AddHandler(PointerPressedEvent, LstProfiles_PointerPressedForColumnContext, RoutingStrategies.Bubble, true);
+        lstProfiles.AddHandler(PointerReleasedEvent, LstProfiles_PointerReleasedForColumnResize, RoutingStrategies.Bubble, true);
 
         menuSelectAll.Click += menuSelectAll_Click;
         menuHideColumn.Click += MenuHideColumn_Click;
@@ -164,6 +167,10 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
         });
 
         RestoreUI();
+        foreach (var column in lstProfiles.Columns)
+        {
+            column.PropertyChanged += ProfilesColumn_PropertyChanged;
+        }
     }
 
     private void ProfilesView_AttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
@@ -279,6 +286,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
     {
         menuHideColumn.Tag = null;
         menuHideColumn.IsEnabled = true;
+        menuHideColumn.Cursor = null;
         ToolTip.SetTip(menuHideColumn, null);
         ToolTip.SetShowOnDisabled(menuHideColumn, true);
         menuHideColumn.IsVisible = false;
@@ -293,6 +301,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
             menuHideColumn.IsEnabled = !isSystemManaged;
             if (isSystemManaged)
             {
+                menuHideColumn.Cursor = Cursor.Default;
                 ToolTip.SetTip(menuHideColumn, GetManagedColumnMessage(headerColumn));
             }
             else
@@ -308,7 +317,8 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
             var menuItem = new MenuItem
             {
                 Header = GetColumnMenuHeader(column),
-                IsEnabled = !isSystemManaged
+                IsEnabled = !isSystemManaged,
+                Cursor = isSystemManaged ? Cursor.Default : null
             };
             if (isSystemManaged)
             {
@@ -362,14 +372,22 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
 
     private async Task SetColumnVisibilityAsync(DataGridColumn column, bool isVisible)
     {
-        if (isVisible)
+        _isUpdatingColumnVisibility = true;
+        try
         {
-            var width = GetColumnWidth(column);
-            column.Width = width > 0
-                ? new DataGridLength(width, DataGridLengthUnitType.Pixel)
-                : DataGridLength.Auto;
+            if (isVisible)
+            {
+                var width = GetColumnWidth(column);
+                column.Width = width > 0
+                    ? new DataGridLength(width, DataGridLengthUnitType.Pixel)
+                    : DataGridLength.SizeToCells;
+            }
+            column.IsVisible = isVisible;
         }
-        column.IsVisible = isVisible;
+        finally
+        {
+            _isUpdatingColumnVisibility = false;
+        }
 
         StorageUI();
         if (await ConfigHandler.SaveConfig(_config) != 0)
@@ -380,7 +398,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
 
     private int GetColumnWidth(DataGridColumn column)
     {
-        if (column.ActualWidth > 0)
+        if (column.IsVisible && column.ActualWidth > 0)
         {
             return (int)column.ActualWidth;
         }
@@ -396,6 +414,29 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
         return column.Width.IsAbsolute && column.Width.Value > 0
             ? (int)column.Width.Value
             : 0;
+    }
+
+    private void ProfilesColumn_PropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (!_isUpdatingColumnVisibility && e.Property.Name == nameof(DataGridColumn.Width))
+        {
+            _columnWidthChanged = true;
+        }
+    }
+
+    private async void LstProfiles_PointerReleasedForColumnResize(object? sender, PointerReleasedEventArgs e)
+    {
+        if (!_columnWidthChanged)
+        {
+            return;
+        }
+
+        _columnWidthChanged = false;
+        StorageUI();
+        if (await ConfigHandler.SaveConfig(_config) != 0)
+        {
+            Logging.SaveLog("Failed to save profile column widths");
+        }
     }
 
     private void LstProfiles_KeyDown(object? sender, KeyEventArgs e)
@@ -548,7 +589,7 @@ public partial class ProfilesView : ReactiveUserControl<ProfilesViewModel>
                         {
                             item2.Width = item.Width > 0
                                 ? new DataGridLength(item.Width, DataGridLengthUnitType.Pixel)
-                                : DataGridLength.Auto;
+                                : DataGridLength.SizeToCells;
                             item2.DisplayIndex = displayIndex++;
                         }
                         if (item.Name.StartsWith("to", StringComparison.CurrentCultureIgnoreCase))
