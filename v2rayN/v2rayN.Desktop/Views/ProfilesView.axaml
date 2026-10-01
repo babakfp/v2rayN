@@ -35,22 +35,12 @@
                     <ListBox.ContextMenu>
                         <ContextMenu>
                             <MenuItem x:Name="menuSubEdit" Header="{x:Static resx:ResUI.menuSubEdit}" />
-                            <MenuItem x:Name="menuSubAdd" Header="{x:Static resx:ResUI.menuSubAdd}" />
                             <MenuItem x:Name="menuSubDelete" Header="{x:Static resx:ResUI.menuSubDelete}" />
                         </ContextMenu>
                     </ListBox.ContextMenu>
                 </ListBox>
 
                 <StackPanel Orientation="Horizontal">
-                    <Button
-                        x:Name="btnEditSub"
-                        Margin="{StaticResource MarginLr4}"
-                        Classes="IconButton Success"
-                        ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}">
-                        <Button.Content>
-                            <PathIcon Data="{StaticResource SemiIconEdit}" />
-                        </Button.Content>
-                    </Button>
                     <Button
                         x:Name="btnAddSub"
                         Margin="{StaticResource MarginLr4}"
