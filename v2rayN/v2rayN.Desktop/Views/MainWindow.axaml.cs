@@ -29,7 +29,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         menuCheckUpdate.Click += MenuCheckUpdate_Click;
         btnNewUpdate.Click += MenuCheckUpdate_Click;
         menuBackupAndRestore.Click += MenuBackupAndRestore_Click;
-        menuClose.Click += MenuClose_Click;
 
         conTheme.Content ??= new ThemeSettingView();
 
@@ -286,26 +285,6 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         _backupAndRestoreView ??= new BackupAndRestoreView();
         _backupAndRestoreView.ViewModel = ViewModel?.BackupAndRestoreViewModel;
         DialogHost.Show(_backupAndRestoreView);
-    }
-
-    private async void MenuClose_Click(object? sender, RoutedEventArgs e)
-    {
-        try
-        {
-            if (await UI.ShowYesNo(ResUI.menuExitTips) != ButtonResult.Yes)
-            {
-                return;
-            }
-
-            _blCloseByUser = true;
-            StorageUI();
-
-            await AppManager.Instance.AppExitAsync(true);
-        }
-        catch
-        {
-            // Ignore
-        }
     }
 
     private void Shutdown(bool obj)
