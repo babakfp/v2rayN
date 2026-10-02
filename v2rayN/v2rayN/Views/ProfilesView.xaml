@@ -21,7 +21,7 @@
     </UserControl.Resources>
     <Grid>
         <DockPanel>
-            <WrapPanel Margin="{StaticResource Margin4}" DockPanel.Dock="Top">
+            <WrapPanel Margin="8,8" DockPanel.Dock="Top">
                 <ListBox
                     x:Name="lstGroup"
                     MaxHeight="200"
@@ -30,6 +30,7 @@
                     Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineListBox}">
                     <ListBox.ItemContainerStyle>
                         <Style BasedOn="{StaticResource MyChipListBoxItem}" TargetType="{x:Type ListBoxItem}">
+                            <Setter Property="Margin" Value="-4,-4,0,-4" />
                             <EventSetter Event="ContextMenuOpening" Handler="GroupContextMenu_Opening" />
                             <Setter Property="ContextMenu">
                                 <Setter.Value>
@@ -39,6 +40,15 @@
                                     </ContextMenu>
                                 </Setter.Value>
                             </Setter>
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Id}" Value="{x:Null}" />
+                                        <Condition Binding="{Binding Items.Count, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="1" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
                         </Style>
                     </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
@@ -52,7 +62,7 @@
                     x:Name="btnAddSub"
                     Width="30"
                     Height="30"
-                    Margin="{StaticResource MarginLeftRight4}"
+                    Margin="0,0,4,0"
                     AutomationProperties.Name="{x:Static resx:ResUI.menuSubAdd}"
                     Style="{StaticResource MaterialDesignFloatingActionMiniLightButton}"
                     ToolTip="{x:Static resx:ResUI.menuSubAdd}">
