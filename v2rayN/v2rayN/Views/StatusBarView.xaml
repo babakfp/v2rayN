@@ -21,6 +21,7 @@
             Mode="Standard">
             <DockPanel>
                 <StackPanel
+                    x:Name="spSpeedDisplay"
                     Margin="{StaticResource MarginLeftRight8}"
                     VerticalAlignment="Center"
                     DockPanel.Dock="Right">

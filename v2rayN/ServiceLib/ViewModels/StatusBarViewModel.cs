@@ -96,6 +96,9 @@ public partial class StatusBarViewModel : MyReactiveObject
     public partial string SpeedDirectDisplay { get; set; }
 
     [Reactive]
+    public partial bool BlSpeedDisplay { get; set; }
+
+    [Reactive]
     public partial bool EnableTun { get; set; }
 
     [Reactive]
@@ -510,6 +513,9 @@ public partial class StatusBarViewModel : MyReactiveObject
     {
         if (!_config.GuiItem.DisplayRealTimeSpeed)
         {
+            SpeedProxyDisplay = string.Empty;
+            SpeedDirectDisplay = string.Empty;
+            BlSpeedDisplay = false;
             return;
         }
 
@@ -525,6 +531,8 @@ public partial class StatusBarViewModel : MyReactiveObject
                 SpeedProxyDisplay = string.Format(ResUI.SpeedDisplayText, Global.ProxyTag, Utils.HumanFy(update.ProxyUp), Utils.HumanFy(update.ProxyDown));
                 SpeedDirectDisplay = string.Format(ResUI.SpeedDisplayText, Global.DirectTag, Utils.HumanFy(update.DirectUp), Utils.HumanFy(update.DirectDown));
             }
+
+            BlSpeedDisplay = !SpeedProxyDisplay.IsNullOrEmpty() || !SpeedDirectDisplay.IsNullOrEmpty();
         }
         catch
         {
