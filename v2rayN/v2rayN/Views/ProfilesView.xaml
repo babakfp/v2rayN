@@ -69,16 +69,6 @@
                     <materialDesign:PackIcon VerticalAlignment="Center" Kind="Plus" />
                 </Button>
 
-                <TextBox
-                    x:Name="txtServerFilter"
-                    Width="200"
-                    Margin="{StaticResource MarginLeftRight4}"
-                    VerticalContentAlignment="Center"
-                    materialDesign:HintAssist.Hint="{x:Static resx:ResUI.MsgServerTitle}"
-                    materialDesign:TextFieldAssist.HasClearButton="True"
-                    AutomationProperties.Name="{x:Static resx:ResUI.MsgServerTitle}"
-                    Style="{StaticResource DefTextBox}" />
-
                 <Button
                     x:Name="btnAutofitColumnWidth"
                     Width="30"
@@ -108,6 +98,16 @@
                     ToolTip="{x:Static resx:ResUI.menuMixedTestServer}">
                     <materialDesign:PackIcon VerticalAlignment="Center" Kind="Speedometer" />
                 </Button>
+
+                <TextBox
+                    x:Name="txtServerFilter"
+                    Width="200"
+                    Margin="{StaticResource MarginLeftRight4}"
+                    VerticalContentAlignment="Center"
+                    materialDesign:HintAssist.Hint="{x:Static resx:ResUI.MsgServerTitle}"
+                    materialDesign:TextFieldAssist.HasClearButton="True"
+                    AutomationProperties.Name="{x:Static resx:ResUI.MsgServerTitle}"
+                    Style="{StaticResource DefTextBox}" />
             </WrapPanel>
             <DataGrid
                 x:Name="lstProfiles"
