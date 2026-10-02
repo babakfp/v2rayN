@@ -1,3 +1,4 @@
+using System.Windows.Controls;
 using v2rayN.Manager;
 using v2rayN.Views;
 
@@ -12,9 +13,19 @@ public partial class App
 
     public App()
     {
+        EventManager.RegisterClassHandler(typeof(ScrollViewer), UIElement.PreviewMouseWheelEvent, new MouseWheelEventHandler(ScrollViewer_PreviewMouseWheel));
         DispatcherUnhandledException += App_DispatcherUnhandledException;
         AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
         TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
+    }
+
+    private static void ScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (Keyboard.Modifiers == ModifierKeys.None && sender is ScrollViewer scrollViewer)
+        {
+            scrollViewer.ScrollToVerticalOffset(scrollViewer.VerticalOffset - e.Delta * 0.25);
+            e.Handled = true;
+        }
     }
 
     /// <summary>
