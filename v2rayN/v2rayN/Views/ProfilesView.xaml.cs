@@ -46,7 +46,6 @@ public partial class ProfilesView
             this.Bind(ViewModel, vm => vm.SelectedSub, v => v.lstGroup.SelectedItem).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.ServerFilter, v => v.txtServerFilter.Text).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.AddSubCmd, v => v.btnAddSub).DisposeWith(disposables);
-            this.BindCommand(ViewModel, vm => vm.EditSubCmd, v => v.btnEditSub).DisposeWith(disposables);
 
             //servers delete
             this.BindCommand(ViewModel, vm => vm.EditServerCmd, v => v.menuEditServer).DisposeWith(disposables);
@@ -157,6 +156,20 @@ public partial class ProfilesView
     }
 
     #region Event
+
+    private void GroupContextMenu_Opening(object sender, ContextMenuEventArgs e)
+    {
+        if (sender is not ListBoxItem { DataContext: SubItem subItem } listBoxItem
+            || subItem.Id.IsNullOrEmpty()
+            || ViewModel is null)
+        {
+            e.Handled = true;
+            return;
+        }
+
+        ViewModel.SelectedSub = subItem;
+        listBoxItem.ContextMenu!.DataContext = ViewModel;
+    }
 
     public async Task ShareServer(string url)
     {

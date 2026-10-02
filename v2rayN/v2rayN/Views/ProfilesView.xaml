@@ -27,8 +27,20 @@
                     MaxHeight="200"
                     AutomationProperties.Name="{x:Static resx:ResUI.menuSubscription}"
                     FontSize="{DynamicResource StdFontSize}"
-                    ItemContainerStyle="{StaticResource MyChipListBoxItem}"
                     Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineListBox}">
+                    <ListBox.ItemContainerStyle>
+                        <Style BasedOn="{StaticResource MyChipListBoxItem}" TargetType="{x:Type ListBoxItem}">
+                            <EventSetter Event="ContextMenuOpening" Handler="GroupContextMenu_Opening" />
+                            <Setter Property="ContextMenu">
+                                <Setter.Value>
+                                    <ContextMenu>
+                                        <MenuItem Command="{Binding EditSubCmd}" Header="{x:Static resx:ResUI.menuSubEdit}" />
+                                        <MenuItem Command="{Binding DeleteSubCmd}" Header="{x:Static resx:ResUI.menuSubDelete}" />
+                                    </ContextMenu>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Remarks}" />
@@ -36,16 +48,6 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
 
-                <Button
-                    x:Name="btnEditSub"
-                    Width="30"
-                    Height="30"
-                    Margin="{StaticResource MarginLeftRight4}"
-                    AutomationProperties.Name="{x:Static resx:ResUI.menuSubEdit}"
-                    Style="{StaticResource MaterialDesignFloatingActionMiniLightButton}"
-                    ToolTip="{x:Static resx:ResUI.menuSubEdit}">
-                    <materialDesign:PackIcon VerticalAlignment="Center" Kind="Edit" />
-                </Button>
                 <Button
                     x:Name="btnAddSub"
                     Width="30"
