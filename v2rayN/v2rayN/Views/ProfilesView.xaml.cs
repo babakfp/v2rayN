@@ -203,7 +203,7 @@ public partial class ProfilesView
         }
     }
 
-    private void LstProfiles_ColumnHeader_Click(object sender, RoutedEventArgs e)
+    private async void LstProfiles_ColumnHeader_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not DataGridColumnHeader colHeader || colHeader.TabIndex < 0 || colHeader.Column == null)
         {
@@ -211,7 +211,20 @@ public partial class ProfilesView
         }
 
         var colName = ((MyDGTextColumn)colHeader.Column).ExName;
-        ViewModel?.SortServer(colName);
+        if (colName == nameof(EServerColName.DelayVal))
+        {
+            ViewModel?.SortDelayResults();
+            if (lstProfiles.Items.Count > 0)
+            {
+                lstProfiles.ScrollIntoView(lstProfiles.Items[0]);
+            }
+            return;
+        }
+
+        if (ViewModel != null)
+        {
+            await ViewModel.SortServer(colName);
+        }
     }
 
     private void menuSelectAll_Click(object sender, RoutedEventArgs e)

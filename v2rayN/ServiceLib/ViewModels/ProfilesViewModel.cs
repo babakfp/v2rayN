@@ -649,6 +649,38 @@ public partial class ProfilesViewModel : MyReactiveObject
         await RefreshServers();
     }
 
+    public void SortDelayResults()
+    {
+        var sortedItems = ProfileItems
+            .OrderBy(item => GetDelaySortGroup(item.DelayVal))
+            .ThenBy(item => int.TryParse(item.DelayVal, out var delay) && delay > 0 ? delay : item.Sort)
+            .ToList();
+
+        for (var i = 0; i < sortedItems.Count; i++)
+        {
+            var sort = (i + 1) * 10;
+            sortedItems[i].Sort = sort;
+            ProfileExManager.Instance.SetSort(sortedItems[i].IndexId, sort);
+        }
+
+        ProfileItems.ReplaceRange(sortedItems);
+    }
+
+    private static int GetDelaySortGroup(string? delayValue)
+    {
+        if (int.TryParse(delayValue, out var delay))
+        {
+            return delay > 0 ? 0 : delay == 0 ? 2 : 3;
+        }
+
+        if (string.IsNullOrWhiteSpace(delayValue))
+        {
+            return 2;
+        }
+
+        return delayValue == ResUI.Speedtesting ? 1 : 3;
+    }
+
     public async Task RemoveInvalidServerResult()
     {
         var count = await ConfigHandler.RemoveInvalidServerResult(_config, _config.SubIndexId);
