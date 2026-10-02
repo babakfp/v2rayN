@@ -1,5 +1,6 @@
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Threading;
 using MaterialDesignThemes.Wpf;
 using v2rayN.Base;
 using v2rayN.Manager;
@@ -399,6 +400,16 @@ public partial class MainWindow
                 this.OneWayBind(ViewModel, vm => vm.ShowClashUI, v => v.tabMsgView1.Visibility).DisposeWith(currentLayoutDisposables);
                 this.OneWayBind(ViewModel, vm => vm.ShowClashUI, v => v.tabClashProxies1.Visibility).DisposeWith(currentLayoutDisposables);
                 this.OneWayBind(ViewModel, vm => vm.ShowClashUI, v => v.tabClashConnections1.Visibility).DisposeWith(currentLayoutDisposables);
+                this.WhenAnyValue(v => v.ViewModel.ShowClashUI)
+                    .Subscribe(showClashUI => tabMain1.Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
+                    {
+                        tabMain1.ApplyTemplate();
+                        if (tabMain1.Template.FindName("DividerRect", tabMain1) is FrameworkElement dividerRect)
+                        {
+                            dividerRect.Visibility = showClashUI ? Visibility.Visible : Visibility.Collapsed;
+                        }
+                    })))
+                    .DisposeWith(currentLayoutDisposables);
                 this.Bind(ViewModel, vm => vm.TabMainSelectedIndex, v => v.tabMain1.SelectedIndex).DisposeWith(currentLayoutDisposables);
                 break;
 
