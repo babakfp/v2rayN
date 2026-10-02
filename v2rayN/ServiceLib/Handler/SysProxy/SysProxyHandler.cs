@@ -94,7 +94,7 @@ public static class SysProxyHandler
         var strProxy = string.Empty;
         if (config.SystemProxyItem.SystemProxyAdvancedProtocol.IsNullOrEmpty())
         {
-            strProxy = $"{Global.Loopback}:{port}";
+            strProxy = $"{Global.HttpProtocol}{Global.Loopback}:{port}";
         }
         else
         {
