@@ -24,7 +24,7 @@
         Identifier="SubDialog"
         Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
         <DockPanel>
-            <ToolBarTray DockPanel.Dock="Top">
+            <ToolBarTray DockPanel.Dock="Top" IsLocked="True">
                 <ToolBar
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
@@ -39,7 +39,6 @@
                             <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuSubAdd}" />
                         </StackPanel>
                     </Button>
-                    <Separator />
                     <Button x:Name="menuSubDelete">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
@@ -49,7 +48,6 @@
                             <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuSubDelete}" />
                         </StackPanel>
                     </Button>
-                    <Separator />
                     <Button x:Name="menuSubEdit">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
@@ -59,7 +57,6 @@
                             <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuSubEdit}" />
                         </StackPanel>
                     </Button>
-                    <Separator />
                     <Button x:Name="menuSubShare">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
@@ -84,7 +81,8 @@
             <DataGrid
                 x:Name="lstSubscription"
                 AutoGenerateColumns="False"
-                BorderThickness="1"
+                materialDesign:DataGridAssist.CornerRadius="0"
+                BorderThickness="0,1,0,0"
                 CanUserAddRows="False"
                 CanUserResizeRows="False"
                 CanUserSortColumns="False"

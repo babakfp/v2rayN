@@ -24,7 +24,7 @@
         </ResourceDictionary>
     </Window.Resources>
     <DockPanel>
-        <ToolBarTray DockPanel.Dock="Top">
+        <ToolBarTray DockPanel.Dock="Top" IsLocked="True">
             <ToolBar
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
@@ -39,7 +39,6 @@
                         <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuRoutingAdvancedAdd}" />
                     </StackPanel>
                 </Button>
-                <Separator />
                 <Button x:Name="menuRoutingAdvancedImportRules2">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon
@@ -106,7 +105,8 @@
                 <DataGrid
                     x:Name="lstRoutings"
                     AutoGenerateColumns="False"
-                    BorderThickness="1"
+                    materialDesign:DataGridAssist.CornerRadius="0"
+                    BorderThickness="0,1,0,0"
                     CanUserAddRows="False"
                     CanUserResizeRows="False"
                     CanUserSortColumns="False"
