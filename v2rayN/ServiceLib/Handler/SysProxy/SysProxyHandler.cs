@@ -5,7 +5,16 @@ public static class SysProxyHandler
     private static readonly string _tag = "SysProxyHandler";
     private static readonly Lazy<PacManager> _pacManager = new(() => new PacManager());
 
-    public static async Task<bool> UpdateSysProxy(Config config, bool forceDisable)
+    public static Task<bool> UpdateSysProxy(Config config, bool forceDisable)
+    {
+#if DEBUG
+        return Task.FromResult(true);
+#else
+        return UpdateSysProxyCore(config, forceDisable);
+#endif
+    }
+
+    private static async Task<bool> UpdateSysProxyCore(Config config, bool forceDisable)
     {
         var type = config.SystemProxyItem.SysProxyType;
 
