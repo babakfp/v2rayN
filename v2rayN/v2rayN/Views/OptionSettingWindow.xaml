@@ -24,9 +24,9 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
-    <DockPanel Margin="{StaticResource Margin8}">
+    <DockPanel>
         <StackPanel
-            Margin="{StaticResource Margin4}"
+            Margin="{StaticResource Margin8}"
             HorizontalAlignment="Center"
             DockPanel.Dock="Bottom"
             Orientation="Horizontal">
