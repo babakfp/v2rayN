@@ -400,6 +400,28 @@
                             Style="{StaticResource DefComboBox}" />
 
                         <TextBlock
+                            Grid.Row="21"
+                            Grid.Column="0"
+                            Margin="{StaticResource Margin8}"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource ToolbarTextBlock}"
+                            Text="{x:Static resx:ResUI.TbSettingsDisableNetworkSettingsDuringTests}" />
+                        <ToggleButton
+                            x:Name="togDisableNetworkSettingsDuringTests"
+                            Grid.Row="21"
+                            Grid.Column="1"
+                            Margin="{StaticResource Margin8}"
+                            HorizontalAlignment="Left" />
+                        <TextBlock
+                            Grid.Row="21"
+                            Grid.Column="2"
+                            Margin="{StaticResource Margin4}"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource ToolbarTextBlock}"
+                            Text="{x:Static resx:ResUI.TbSettingsDisableNetworkSettingsDuringTestsTip}"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
                             Grid.Row="22"
                             Grid.Column="0"
                             Margin="{StaticResource Margin8}"

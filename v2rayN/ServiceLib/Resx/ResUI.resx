@@ -960,6 +960,12 @@
   <data name="TbSettingsSpeedTestTimeout" xml:space="preserve">
     <value>Speed Test Single Timeout Value</value>
   </data>
+  <data name="TbSettingsDisableNetworkSettingsDuringTests" xml:space="preserve">
+    <value>Temporarily turn off TUN and system proxy during tests</value>
+  </data>
+  <data name="TbSettingsDisableNetworkSettingsDuringTestsTip" xml:space="preserve">
+    <value>After a test finishes normally, the previous settings are restored unless you changed either one during the test. Stopping a test does not restore them.</value>
+  </data>
   <data name="TbSettingsSpeedTestUrl" xml:space="preserve">
     <value>Speed Test URL</value>
   </data>

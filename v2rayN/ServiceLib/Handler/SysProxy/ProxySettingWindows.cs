@@ -1,4 +1,5 @@
 using static ServiceLib.Handler.SysProxy.ProxySettingWindows.InternetConnectionOption;
+using Microsoft.Win32;
 
 namespace ServiceLib.Handler.SysProxy;
 
@@ -6,6 +7,62 @@ namespace ServiceLib.Handler.SysProxy;
 public static class ProxySettingWindows
 {
     private const string _regPath = @"Software\Microsoft\Windows\CurrentVersion\Internet Settings";
+
+    public sealed record ProxySettingsSnapshot(
+        RegistryValueSnapshot? ProxyEnable,
+        RegistryValueSnapshot? ProxyServer,
+        RegistryValueSnapshot? ProxyOverride,
+        RegistryValueSnapshot? AutoConfigURL);
+
+    public sealed record RegistryValueSnapshot(object Value, RegistryValueKind Kind);
+
+    public static ProxySettingsSnapshot CaptureSettings()
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(_regPath)
+            ?? throw new InvalidOperationException("Windows Internet Settings registry key is unavailable.");
+
+        return new ProxySettingsSnapshot(
+            CaptureValue(key, "ProxyEnable"),
+            CaptureValue(key, "ProxyServer"),
+            CaptureValue(key, "ProxyOverride"),
+            CaptureValue(key, "AutoConfigURL"));
+    }
+
+    public static void RestoreSettings(ProxySettingsSnapshot snapshot)
+    {
+        using (var key = Registry.CurrentUser.CreateSubKey(_regPath)
+            ?? throw new InvalidOperationException("Windows Internet Settings registry key is unavailable."))
+        {
+            RestoreValue(key, "ProxyEnable", snapshot.ProxyEnable);
+            RestoreValue(key, "ProxyServer", snapshot.ProxyServer);
+            RestoreValue(key, "ProxyOverride", snapshot.ProxyOverride);
+            RestoreValue(key, "AutoConfigURL", snapshot.AutoConfigURL);
+        }
+
+        if (!NativeMethods.InternetSetOption(nint.Zero, InternetOption.INTERNET_OPTION_SETTINGS_CHANGED, nint.Zero, 0))
+        {
+            throw new ApplicationException($"Refreshing Windows proxy settings failed with error code: {Marshal.GetLastWin32Error()}");
+        }
+        _ = NativeMethods.InternetSetOption(nint.Zero, InternetOption.INTERNET_OPTION_REFRESH, nint.Zero, 0);
+    }
+
+    private static RegistryValueSnapshot? CaptureValue(RegistryKey key, string name)
+    {
+        var value = key.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
+        return value is null ? null : new RegistryValueSnapshot(value, key.GetValueKind(name));
+    }
+
+    private static void RestoreValue(RegistryKey key, string name, RegistryValueSnapshot? snapshot)
+    {
+        if (snapshot is null)
+        {
+            key.DeleteValue(name, false);
+        }
+        else
+        {
+            key.SetValue(name, snapshot.Value, snapshot.Kind);
+        }
+    }
 
     private static bool SetProxyFallback(string? strProxy, string? exceptions, int type)
     {

@@ -4787,6 +4787,24 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("TbSettingsSpeedTestTimeout", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Temporarily turn off TUN and system proxy during tests.
+        /// </summary>
+        public static string TbSettingsDisableNetworkSettingsDuringTests {
+            get {
+                return ResourceManager.GetString("TbSettingsDisableNetworkSettingsDuringTests", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string describing test network settings behavior.
+        /// </summary>
+        public static string TbSettingsDisableNetworkSettingsDuringTestsTip {
+            get {
+                return ResourceManager.GetString("TbSettingsDisableNetworkSettingsDuringTestsTip", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 Speed Test URL 的本地化字符串。

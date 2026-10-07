@@ -13,6 +13,7 @@ public partial class StatusBarViewModel : MyReactiveObject
 
     public EventChannel<string> SetDefaultServerRequested { get; } = new();
     public EventChannel<RxVoid> ReloadRequested { get; } = new();
+    internal EventChannel<TaskCompletionSource<bool>> TestReloadRequested { get; } = new();
     public EventChannel<RxVoid> AddServerViaScanRequested { get; } = new();
     public EventChannel<RxVoid> AddServerViaClipboardRequested { get; } = new();
 
@@ -106,6 +107,8 @@ public partial class StatusBarViewModel : MyReactiveObject
 
     #endregion UI
 
+    private long _userNetworkSettingsRevision;
+
     public StatusBarViewModel()
     {
         _config = AppManager.Instance.Config;
@@ -137,8 +140,25 @@ public partial class StatusBarViewModel : MyReactiveObject
         SystemProxySelected = (int)_config.SystemProxyItem.SysProxyType;
         this.WhenAnyValue(x => x.SystemProxySelected)
             .Where(y => y >= 0)
+            .Subscribe(_ =>
+            {
+                if (_config.SystemProxyItem.SysProxyType != (ESysProxyType)SystemProxySelected)
+                {
+                    Interlocked.Increment(ref _userNetworkSettingsRevision);
+                }
+            });
+        this.WhenAnyValue(x => x.SystemProxySelected)
+            .Where(y => y >= 0)
             .SubscribeAsync(async _ => await DoSystemProxySelected());
 
+        this.WhenAnyValue(x => x.EnableTun)
+            .Subscribe(_ =>
+            {
+                if (_config.TunModeItem.EnableTun != EnableTun)
+                {
+                    Interlocked.Increment(ref _userNetworkSettingsRevision);
+                }
+            });
         this.WhenAnyValue(x => x.EnableTun)
             .SubscribeAsync(async _ => await DoEnableTun());
 
@@ -368,6 +388,7 @@ public partial class StatusBarViewModel : MyReactiveObject
         {
             return;
         }
+        Interlocked.Increment(ref _userNetworkSettingsRevision);
         _config.SystemProxyItem.SysProxyType = type;
         await ChangeSystemProxyAsync(type, true);
         NoticeManager.Instance.SendMessageEx($"{ResUI.TipChangeSystemProxy} - {_config.SystemProxyItem.SysProxyType}");
@@ -463,6 +484,101 @@ public partial class StatusBarViewModel : MyReactiveObject
         ReloadRequested.Publish();
     }
 
+    internal async Task<ConfigTestNetworkState> DisableNetworkSettingsForConfigTestAsync()
+    {
+        var state = new ConfigTestNetworkState(
+            _config.TunModeItem.EnableTun,
+            _config.SystemProxyItem.SysProxyType,
+            Interlocked.Read(ref _userNetworkSettingsRevision),
+            _config.SystemProxyItem.SysProxyType == ESysProxyType.Unchanged && Utils.IsWindows()
+                ? ProxySettingWindows.CaptureSettings()
+                : null);
+
+        var tunChanged = state.TunEnabled;
+        var proxyChanged = state.SystemProxyType != ESysProxyType.ForcedClear;
+
+        try
+        {
+            _config.TunModeItem.EnableTun = false;
+            EnableTun = false;
+
+            if (proxyChanged)
+            {
+                _config.SystemProxyItem.SysProxyType = ESysProxyType.ForcedClear;
+                SystemProxySelected = (int)ESysProxyType.ForcedClear;
+                await ChangeSystemProxyAsync(ESysProxyType.ForcedClear, true);
+            }
+
+            if (tunChanged)
+            {
+                await ReloadForConfigTestAsync();
+            }
+
+            return state;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception setupException)
+        {
+            try
+            {
+                await RestoreNetworkSettingsAfterConfigTestAsync(state);
+            }
+            catch (Exception restoreException)
+            {
+                throw new AggregateException("Failed to prepare config testing and restore the previous network settings.",
+                    setupException, restoreException);
+            }
+
+            throw;
+        }
+    }
+
+    internal async Task RestoreNetworkSettingsAfterConfigTestAsync(ConfigTestNetworkState state)
+    {
+        if (Interlocked.Read(ref _userNetworkSettingsRevision) != state.UserChangeRevision)
+        {
+            return;
+        }
+
+        var tunChanged = _config.TunModeItem.EnableTun != state.TunEnabled;
+        var proxyChanged = _config.SystemProxyItem.SysProxyType != state.SystemProxyType;
+
+        _config.TunModeItem.EnableTun = state.TunEnabled;
+        EnableTun = state.TunEnabled;
+        _config.SystemProxyItem.SysProxyType = state.SystemProxyType;
+        SystemProxySelected = (int)state.SystemProxyType;
+
+        if (proxyChanged)
+        {
+            if (Utils.IsWindows() && state.WindowsProxySnapshot is not null)
+            {
+                ProxySettingWindows.RestoreSettings(state.WindowsProxySnapshot);
+            }
+            else
+            {
+                await ChangeSystemProxyAsync(state.SystemProxyType, true);
+            }
+        }
+
+        if (tunChanged)
+        {
+            await ReloadForConfigTestAsync();
+        }
+    }
+
+    private async Task ReloadForConfigTestAsync()
+    {
+        var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        TestReloadRequested.Publish(completion);
+        if (!await completion.Task)
+        {
+            throw new InvalidOperationException("The core did not reload with the requested TUN state.");
+        }
+    }
+
     private bool AllowEnableTun()
     {
         if (Utils.IsWindows())
@@ -542,3 +658,9 @@ public partial class StatusBarViewModel : MyReactiveObject
 
     #endregion UI
 }
+
+internal sealed record ConfigTestNetworkState(
+    bool TunEnabled,
+    ESysProxyType SystemProxyType,
+    long UserChangeRevision,
+    ProxySettingWindows.ProxySettingsSnapshot? WindowsProxySnapshot);

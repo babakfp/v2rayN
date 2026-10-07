@@ -285,6 +285,28 @@ public partial class MainWindowViewModel : MyReactiveObject
                 .SubscribeAsync(async _ => await Reload());
         }
 
+        StatusBarViewModel.TestReloadRequested
+            .AsObservable()
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .SubscribeAsync(async completion =>
+            {
+                try
+                {
+                    if (await ReloadForConfigTestAsync())
+                    {
+                        completion.TrySetResult(true);
+                    }
+                    else
+                    {
+                        completion.TrySetException(new InvalidOperationException("The core did not reload with the requested TUN state."));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    completion.TrySetException(ex);
+                }
+            });
+
         StatusBarViewModel.AddServerViaScanRequested
             .AsObservable()
             .ObserveOn(RxSchedulers.MainThreadScheduler)
@@ -672,14 +694,44 @@ public partial class MainWindowViewModel : MyReactiveObject
 
         if (DesignMode)
         {
-            _reloadSemaphore.Release();
+            await ReleaseReloadAndRunNextAsync();
             return;
         }
 
         try
         {
-            SetReloadEnabled(false);
+            await ReloadCoreAsync();
+        }
+        finally
+        {
+            await ReleaseReloadAndRunNextAsync();
+        }
+    }
 
+    internal async Task<bool> ReloadForConfigTestAsync()
+    {
+        await _reloadSemaphore.WaitAsync();
+        if (DesignMode)
+        {
+            await ReleaseReloadAndRunNextAsync();
+            return false;
+        }
+
+        try
+        {
+            return await ReloadCoreAsync();
+        }
+        finally
+        {
+            await ReleaseReloadAndRunNextAsync();
+        }
+    }
+
+    private async Task<bool> ReloadCoreAsync()
+    {
+        SetReloadEnabled(false);
+        try
+        {
             RxSchedulers.MainThreadScheduler.Schedule(() =>
             {
                 if (TabMainSelectedIndex < 0)
@@ -691,12 +743,12 @@ public partial class MainWindowViewModel : MyReactiveObject
             if (profileItem == null)
             {
                 NoticeManager.Instance.Enqueue(ResUI.CheckServerSettings);
-                return;
+                return false;
             }
             var allResult = await CoreConfigContextBuilder.BuildAll(_config, profileItem);
             if (NoticeManager.Instance.NotifyValidatorResult(allResult.CombinedValidatorResult) && !allResult.Success)
             {
-                return;
+                return false;
             }
 
             await Task.Run(async () =>
@@ -724,10 +776,6 @@ public partial class MainWindowViewModel : MyReactiveObject
             var showClashUI = AppManager.Instance.IsRunningCore(ECoreType.sing_box);
             if (showClashUI)
             {
-                //await Observable.Start(async () =>
-                //{
-                //    await ClashProxiesViewModel.ProxiesReload();
-                //}, RxSchedulers.MainThreadScheduler);
                 await Signal.FromAsync(async () =>
                     {
                         await ClashProxiesViewModel.ProxiesReload();
@@ -737,17 +785,22 @@ public partial class MainWindowViewModel : MyReactiveObject
             }
 
             ReloadResult(showClashUI);
+            return true;
         }
         finally
         {
             SetReloadEnabled(true);
-            _reloadSemaphore.Release();
-            //If there is a next reload job, execute it.
-            if (_hasNextReloadJob)
-            {
-                _hasNextReloadJob = false;
-                await Reload();
-            }
+        }
+    }
+
+    private async Task ReleaseReloadAndRunNextAsync()
+    {
+        _reloadSemaphore.Release();
+        //If there is a next reload job, execute it.
+        if (_hasNextReloadJob)
+        {
+            _hasNextReloadJob = false;
+            await Reload();
         }
     }
 

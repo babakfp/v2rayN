@@ -1,4 +1,5 @@
 using ServiceLib.UdpTest;
+using ServiceLib.ViewModels;
 
 namespace ServiceLib.Services;
 
@@ -8,6 +9,7 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
     private readonly Config? _config = config;
     private readonly Func<SpeedTestResult, Task>? _updateFunc = updateFunc;
     private readonly Lock _runLock = new();
+    private readonly SemaphoreSlim _networkSettingsTestLock = new(1, 1);
     private readonly List<CancellationTokenSource> _runCtsList = [];
     private readonly int _speedTestPageSize = config.SpeedTestItem.SpeedTestPageSize ?? Global.SpeedTestPageSize;
     private readonly TimeSpan _delayInterval = TimeSpan.FromSeconds(config.SpeedTestItem.SpeedTestDelayInterval ?? 1);
@@ -57,9 +59,20 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
 
     private async Task RunLoopAsync(ESpeedActionType actionType, List<ProfileItem> selecteds, CancellationTokenSource runCts)
     {
+        ConfigTestNetworkState? networkState = null;
+        var completedNormally = false;
+        var networkSettingsLockAcquired = false;
         try
         {
+            if (_config.SpeedTestItem.DisableTunAndSystemProxyDuringTest)
+            {
+                await _networkSettingsTestLock.WaitAsync(runCts.Token);
+                networkSettingsLockAcquired = true;
+                networkState = await StatusBarViewModel.Instance.DisableNetworkSettingsForConfigTestAsync();
+            }
+
             await RunAsync(actionType, selecteds, runCts.Token);
+            completedNormally = !runCts.IsCancellationRequested;
         }
         catch (OperationCanceledException) when (runCts.IsCancellationRequested)
         {
@@ -69,19 +82,39 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
         {
             try
             {
-                await ProfileExManager.Instance.SaveTo();
+                if (completedNormally && networkState is not null)
+                {
+                    await StatusBarViewModel.Instance.RestoreNetworkSettingsAfterConfigTestAsync(networkState);
+                }
             }
             finally
             {
-                await UpdateFunc("", ResUI.SpeedtestingCompleted);
-            }
+                try
+                {
+                    await ProfileExManager.Instance.SaveTo();
+                }
+                finally
+                {
+                    try
+                    {
+                        await UpdateFunc("", ResUI.SpeedtestingCompleted);
+                    }
+                    finally
+                    {
+                        if (networkSettingsLockAcquired)
+                        {
+                            _networkSettingsTestLock.Release();
+                        }
 
-            lock (_runLock)
-            {
-                _runCtsList.Remove(runCts);
-            }
+                        lock (_runLock)
+                        {
+                            _runCtsList.Remove(runCts);
+                        }
 
-            runCts.Dispose();
+                        runCts.Dispose();
+                    }
+                }
+            }
         }
     }
 
