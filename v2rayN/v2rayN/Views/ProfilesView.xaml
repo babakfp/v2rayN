@@ -157,7 +157,8 @@
                         <MenuItem
                             x:Name="menuRemoveDuplicateServer"
                             Height="{StaticResource MenuItemHeight}"
-                            Header="{x:Static resx:ResUI.menuRemoveDuplicateServer}" />
+                            Header="{x:Static resx:ResUI.menuRemoveDuplicateServer}"
+                            InputGestureText="Ctrl+Shift+Q" />
                         <MenuItem
                             x:Name="menuRemoveInvalidServerResult"
                             Height="{StaticResource MenuItemHeight}"

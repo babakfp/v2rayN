@@ -19,6 +19,7 @@ public partial class ProfilesView
 
         _config = AppManager.Instance.Config;
 
+        AddHandler(Keyboard.PreviewKeyDownEvent, new KeyEventHandler(RemoveDuplicateServer_PreviewKeyDown), true);
         btnAutofitColumnWidth.Click += BtnAutofitColumnWidth_Click;
         txtServerFilter.PreviewKeyDown += TxtServerFilter_PreviewKeyDown;
         lstProfiles.PreviewKeyDown += LstProfiles_PreviewKeyDown;
@@ -449,6 +450,19 @@ public partial class ProfilesView
                     break;
             }
         }
+    }
+
+    private void RemoveDuplicateServer_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (!lstProfiles.IsKeyboardFocusWithin
+            || e.Key != Key.Q
+            || e.KeyboardDevice.Modifiers != (ModifierKeys.Control | ModifierKeys.Shift))
+        {
+            return;
+        }
+
+        ViewModel?.RemoveDuplicateServerCmd.Execute(RxVoid.Default).Subscribe();
+        e.Handled = true;
     }
 
     private void BtnAutofitColumnWidth_Click(object sender, RoutedEventArgs e)
