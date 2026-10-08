@@ -322,6 +322,15 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   查找类似 Use Ctrl, Alt, or Shift with a key; Windows key combinations are not supported. F12 and reserved Windows shortcuts are not allowed. 的本地化字符串。
+        /// </summary>
+        public static string InvalidGlobalHotkey {
+            get {
+                return ResourceManager.GetString("InvalidGlobalHotkey", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 Please enter valid HTTP request headers JSON. 的本地化字符串。
         /// </summary>
         public static string InvalidHttpOutboundHeaders {

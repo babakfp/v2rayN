@@ -766,7 +766,7 @@
     <value>Global Hotkey Settings</value>
   </data>
   <data name="TbGlobalHotkeySettingTip" xml:space="preserve">
-    <value>Set directly by pressing the keyboard; takes effect after restart</value>
+    <value>Press a shortcut to assign it. Escape reverts changes made while editing a field; Delete or Backspace clears it. Shortcuts require Ctrl, Alt, or Shift. Changes take effect after saving.</value>
   </data>
   <data name="TbNotChangeSystemProxy" xml:space="preserve">
     <value>Do not change system proxy</value>
@@ -1367,6 +1367,9 @@
   </data>
   <data name="InvalidUrlTip" xml:space="preserve">
     <value>Invalid address (URL)</value>
+  </data>
+  <data name="InvalidGlobalHotkey" xml:space="preserve">
+    <value>Use Ctrl, Alt, or Shift with a key; Windows key combinations are not supported. F12 and reserved Windows shortcuts are not allowed.</value>
   </data>
   <data name="InsecureUrlProtocol" xml:space="preserve">
     <value>Please do not use the insecure HTTP protocol subscription address</value>

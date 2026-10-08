@@ -89,6 +89,26 @@ public sealed partial class HotkeyManager
 
     public void ReLoad()
     {
+        UnregisterHotkeys();
+        Init();
+        Load();
+    }
+
+    public void Pause()
+    {
+        IsPause = true;
+        UnregisterHotkeys();
+    }
+
+    public void Resume()
+    {
+        Init();
+        Load();
+        IsPause = false;
+    }
+
+    private void UnregisterHotkeys()
+    {
         foreach (var hotkey in _hotkeyTriggerDic.Keys)
         {
             Application.Current?.Dispatcher.Invoke(() =>
@@ -96,8 +116,6 @@ public sealed partial class HotkeyManager
                 UnregisterHotKey(nint.Zero, hotkey);
             });
         }
-        Init();
-        Load();
     }
 
     private (int fsModifiers, int vKey, string hotkeyStr, List<string> Names) GetHotkeyInfo(int hotkeyCode)
@@ -141,27 +159,14 @@ public sealed partial class HotkeyManager
             return;
         }
         handled = true;
-        var hotKeyCode = (int)msg.lParam;
         if (IsPause)
         {
-            Application.Current?.Dispatcher.Invoke(() =>
-            {
-                if (Keyboard.FocusedElement is UIElement element)
-                {
-                    var keyEventArgs = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(element), 0, KeyInterop.KeyFromVirtualKey(GetHotkeyInfo(hotKeyCode).vKey))
-                    {
-                        RoutedEvent = UIElement.KeyDownEvent
-                    };
-                    element.RaiseEvent(keyEventArgs);
-                }
-            });
+            return;
         }
-        else
+
+        foreach (var keyEvent in _hotkeyTriggerDic[(int)msg.lParam])
         {
-            foreach (var keyEvent in _hotkeyTriggerDic[(int)msg.lParam])
-            {
-                HotkeyTriggerEvent?.Invoke(keyEvent);
-            }
+            HotkeyTriggerEvent?.Invoke(keyEvent);
         }
     }
 
