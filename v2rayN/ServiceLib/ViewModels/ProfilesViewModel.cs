@@ -758,11 +758,20 @@ public partial class ProfilesViewModel : MyReactiveObject
 
         _speedtestService ??= new SpeedtestService(_config, async (SpeedTestResult result) =>
         {
-            RxSchedulers.MainThreadScheduler.Schedule(() =>
+            var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            RxSchedulers.MainThreadScheduler.Schedule(async () =>
             {
-                _ = SetSpeedTestResult(result);
+                try
+                {
+                    await SetSpeedTestResult(result);
+                    completion.SetResult();
+                }
+                catch (Exception ex)
+                {
+                    completion.SetException(ex);
+                }
             });
-            await Task.CompletedTask;
+            await completion.Task.ConfigureAwait(false);
         });
         _speedtestService?.RunLoop(actionType, lstSelected);
     }

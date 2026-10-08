@@ -148,6 +148,8 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
                         ct);
                     break;
             }
+
+            await SetUnreportedDelayResultsAsync(lstSelected, completedIds);
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -159,6 +161,18 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
         {
             Logging.SaveLog(_tag, ex);
             _ = UpdateFunc("", ex.Message);
+            await SetUnreportedDelayResultsAsync(lstSelected, completedIds);
+        }
+    }
+
+    private async Task SetUnreportedDelayResultsAsync(List<ServerTestItem> selecteds,
+        ConcurrentDictionary<string, byte> completedIds)
+    {
+        foreach (var item in selecteds.Where(it => !completedIds.ContainsKey(it.IndexId)))
+        {
+            ProfileExManager.Instance.SetTestDelay(item.IndexId, -1);
+            await UpdateFunc(item.IndexId, "-1");
+            completedIds.TryAdd(item.IndexId, 0);
         }
     }
 
@@ -528,6 +542,7 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
 
         ProfileExManager.Instance.SetTestDelay(it.IndexId, responseTime);
         await UpdateFunc(it.IndexId, responseTime.ToString());
+        completedIds.TryAdd(it.IndexId, 0);
 
         if (!_config.UiItem.HideColumnIpInfo && responseTime > 0)
         {
@@ -541,7 +556,6 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
             await UpdateIpInfoFunc(it.IndexId, ResUI.SpeedtestingSkip);
         }
 
-        completedIds.TryAdd(it.IndexId, 0);
         return responseTime;
     }
 
