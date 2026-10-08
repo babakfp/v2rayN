@@ -20,6 +20,8 @@ public partial class ProfilesView
         _config = AppManager.Instance.Config;
 
         AddHandler(Keyboard.PreviewKeyDownEvent, new KeyEventHandler(RemoveDuplicateServer_PreviewKeyDown), true);
+        Loaded += ProfilesView_Loaded;
+        IsVisibleChanged += ProfilesView_IsVisibleChanged;
         btnAutofitColumnWidth.Click += BtnAutofitColumnWidth_Click;
         txtServerFilter.PreviewKeyDown += TxtServerFilter_PreviewKeyDown;
         lstProfiles.PreviewKeyDown += LstProfiles_PreviewKeyDown;
@@ -463,6 +465,30 @@ public partial class ProfilesView
 
         ViewModel?.RemoveDuplicateServerCmd.Execute(RxVoid.Default).Subscribe();
         e.Handled = true;
+    }
+
+    private void ProfilesView_Loaded(object sender, RoutedEventArgs e)
+    {
+        FocusProfilesGrid();
+    }
+
+    private void ProfilesView_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.NewValue is true)
+        {
+            FocusProfilesGrid();
+        }
+    }
+
+    private void FocusProfilesGrid()
+    {
+        Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
+        {
+            if (IsVisible && !IsKeyboardFocusWithin)
+            {
+                lstProfiles.Focus();
+            }
+        }));
     }
 
     private void BtnAutofitColumnWidth_Click(object sender, RoutedEventArgs e)
