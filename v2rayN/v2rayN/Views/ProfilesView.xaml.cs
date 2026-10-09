@@ -42,6 +42,10 @@ public partial class ProfilesView
 
         this.WhenActivated(disposables =>
         {
+            this.WhenAnyValue(v => v.ViewModel.HideProfileScrollBars)
+                .Subscribe(ApplyProfileScrollBarVisibility)
+                .DisposeWith(disposables);
+
             this.OneWayBind(ViewModel, vm => vm.ProfileItems, v => v.lstProfiles.ItemsSource).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.SelectedProfile, v => v.lstProfiles.SelectedItem).DisposeWith(disposables);
 
@@ -213,6 +217,13 @@ public partial class ProfilesView
     private void LstProfiles_LoadingRow(object? sender, DataGridRowEventArgs e)
     {
         e.Row.Header = $" {e.Row.GetIndex() + 1}";
+    }
+
+    private void ApplyProfileScrollBarVisibility(bool hideScrollBars)
+    {
+        var visibility = hideScrollBars ? ScrollBarVisibility.Hidden : ScrollBarVisibility.Auto;
+        ScrollViewer.SetHorizontalScrollBarVisibility(lstProfiles, visibility);
+        ScrollViewer.SetVerticalScrollBarVisibility(lstProfiles, visibility);
     }
 
     private void LstProfiles_PreviewMouseWheel(object sender, MouseWheelEventArgs e)

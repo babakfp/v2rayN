@@ -690,6 +690,9 @@
   <data name="TbSettingsEnableAutoAdjustMainLvColWidth" xml:space="preserve">
     <value>Automatically adjust column width after subscription update</value>
   </data>
+  <data name="TbSettingsHideProfileScrollBars" xml:space="preserve">
+    <value>Hide scrollbars in Profiles view</value>
+  </data>
   <data name="TbSettingsEnableCheckPreReleaseUpdate" xml:space="preserve">
     <value>Check for pre-release</value>
   </data>

@@ -609,6 +609,7 @@ public partial class MainWindowViewModel : MyReactiveObject
         if (ret == true)
         {
             MainGirdOrientation = _config.UiItem.MainGirdOrientation;
+            ProfilesViewModel.HideProfileScrollBars = _config.UiItem.HideProfileScrollBars;
             RxSchedulers.MainThreadScheduler.Schedule(async () =>
             {
                 await StatusBarViewModel.InboundDisplayStatus();

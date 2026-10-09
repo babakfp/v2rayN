@@ -46,6 +46,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
     [Reactive] public partial bool KeepOlderDedupl { get; set; }
     [Reactive] public partial bool DisplayRealTimeSpeed { get; set; }
     [Reactive] public partial bool EnableAutoAdjustMainLvColWidth { get; set; }
+    [Reactive] public partial bool HideProfileScrollBars { get; set; }
     [Reactive] public partial bool AutoHideStartup { get; set; }
     [Reactive] public partial bool Hide2TrayWhenClose { get; set; }
     [Reactive] public partial bool MacOSShowInDock { get; set; }
@@ -181,6 +182,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
         DisplayRealTimeSpeed = _config.GuiItem.DisplayRealTimeSpeed;
         KeepOlderDedupl = _config.GuiItem.KeepOlderDedupl;
         EnableAutoAdjustMainLvColWidth = _config.UiItem.EnableAutoAdjustMainLvColWidth;
+        HideProfileScrollBars = _config.UiItem.HideProfileScrollBars;
         AutoHideStartup = _config.UiItem.AutoHideStartup;
         Hide2TrayWhenClose = _config.UiItem.Hide2TrayWhenClose;
         MacOSShowInDock = _config.UiItem.MacOSShowInDock;
@@ -358,6 +360,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
         _config.GuiItem.DisplayRealTimeSpeed = DisplayRealTimeSpeed;
         _config.GuiItem.KeepOlderDedupl = KeepOlderDedupl;
         _config.UiItem.EnableAutoAdjustMainLvColWidth = EnableAutoAdjustMainLvColWidth;
+        _config.UiItem.HideProfileScrollBars = HideProfileScrollBars;
         _config.UiItem.AutoHideStartup = AutoHideStartup;
         _config.UiItem.Hide2TrayWhenClose = Hide2TrayWhenClose;
         _config.UiItem.MacOSShowInDock = MacOSShowInDock;

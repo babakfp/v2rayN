@@ -42,6 +42,9 @@ public partial class ProfilesViewModel : MyReactiveObject
     [Reactive]
     public partial string ServerFilter { get; set; }
 
+    [Reactive]
+    public partial bool HideProfileScrollBars { get; set; }
+
     #endregion ObservableCollection
 
     #region Menu
@@ -95,6 +98,7 @@ public partial class ProfilesViewModel : MyReactiveObject
     public ProfilesViewModel()
     {
         _config = AppManager.Instance.Config;
+        HideProfileScrollBars = _config.UiItem.HideProfileScrollBars;
 
         #region WhenAnyValue && ReactiveCommand
 

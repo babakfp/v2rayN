@@ -4283,6 +4283,15 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("TbSettingsEnableAutoAdjustMainLvColWidth", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hide scrollbars in Profiles view.
+        /// </summary>
+        public static string TbSettingsHideProfileScrollBars {
+            get {
+                return ResourceManager.GetString("TbSettingsHideProfileScrollBars", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 Enable cache file for sing-box (ruleset files) 的本地化字符串。

@@ -186,6 +186,20 @@
                             HorizontalAlignment="Left" />
 
                         <TextBlock
+                            Grid.Row="11"
+                            Grid.Column="0"
+                            Margin="{StaticResource Margin8}"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource ToolbarTextBlock}"
+                            Text="{x:Static resx:ResUI.TbSettingsHideProfileScrollBars}" />
+                        <ToggleButton
+                            x:Name="togHideProfileScrollBars"
+                            Grid.Row="11"
+                            Grid.Column="1"
+                            Margin="{StaticResource Margin8}"
+                            HorizontalAlignment="Left" />
+
+                        <TextBlock
                             Grid.Row="6"
                             Grid.Column="0"
                             Margin="{StaticResource Margin8}"
