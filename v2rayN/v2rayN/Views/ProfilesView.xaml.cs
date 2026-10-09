@@ -497,10 +497,20 @@ public partial class ProfilesView
                 ViewModel?.MoveServer(EMove.Bottom);
                 break;
             case Key.Escape:
-                lstProfiles.UnselectAll();
-                if (ViewModel != null)
+                if (_keyboardSelectionCurrentIndex >= 0
+                    && _keyboardSelectionCurrentIndex < lstProfiles.Items.Count)
                 {
-                    ViewModel.SelectedProfiles = [];
+                    SelectProfileRange(_keyboardSelectionCurrentIndex, false);
+                }
+                else
+                {
+                    lstProfiles.UnselectAll();
+                    _keyboardSelectionAnchorIndex = -1;
+                    _keyboardSelectionCurrentIndex = -1;
+                    if (ViewModel != null)
+                    {
+                        ViewModel.SelectedProfiles = [];
+                    }
                 }
                 ViewModel?.ServerSpeedtestStop();
                 return true;
