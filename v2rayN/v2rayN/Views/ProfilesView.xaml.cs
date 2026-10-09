@@ -24,6 +24,7 @@ public partial class ProfilesView
 
         btnAutofitColumnWidth.Click += BtnAutofitColumnWidth_Click;
         txtServerFilter.PreviewKeyDown += TxtServerFilter_PreviewKeyDown;
+        lstProfiles.PreviewMouseWheel += LstProfiles_PreviewMouseWheel;
         lstProfiles.SelectionChanged += LstProfiles_SelectionChanged;
         lstProfiles.LoadingRow += LstProfiles_LoadingRow;
         menuSelectAll.Click += menuSelectAll_Click;
@@ -212,6 +213,19 @@ public partial class ProfilesView
     private void LstProfiles_LoadingRow(object? sender, DataGridRowEventArgs e)
     {
         e.Row.Header = $" {e.Row.GetIndex() + 1}";
+    }
+
+    private void LstProfiles_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (!Keyboard.Modifiers.HasFlag(ModifierKeys.Shift)
+            || e.OriginalSource is not DependencyObject source
+            || FindAncestor<ScrollViewer>(source) is not { ScrollableWidth: > 0 } scrollViewer)
+        {
+            return;
+        }
+
+        scrollViewer.ScrollToHorizontalOffset(scrollViewer.HorizontalOffset - e.Delta);
+        e.Handled = true;
     }
 
     private void LstProfiles_MouseDoubleClick(object sender, MouseButtonEventArgs e)
