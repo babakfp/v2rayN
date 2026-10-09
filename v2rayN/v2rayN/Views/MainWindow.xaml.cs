@@ -1,4 +1,5 @@
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
 using MaterialDesignThemes.Wpf;
@@ -213,12 +214,17 @@ public partial class MainWindow
 
     private void MainWindow_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (GetActiveProfilesView()?.HandleShortcut(e) == true)
+        {
+            return;
+        }
+
         if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
         {
             switch (e.Key)
             {
                 case Key.V:
-                    if (Keyboard.FocusedElement is TextBox)
+                    if (Keyboard.FocusedElement is TextBoxBase)
                     {
                         return;
                     }
@@ -227,6 +233,10 @@ public partial class MainWindow
                     break;
 
                 case Key.S:
+                    if (Keyboard.FocusedElement is TextBoxBase)
+                    {
+                        return;
+                    }
                     ScanScreenTaskAsync().ContinueWith(_ => { });
                     break;
             }
@@ -238,6 +248,22 @@ public partial class MainWindow
                 ViewModel?.Reload();
             }
         }
+    }
+
+    private ProfilesView? GetActiveProfilesView()
+    {
+        if (ViewModel == null)
+        {
+            return null;
+        }
+
+        return ViewModel.MainGirdOrientation switch
+        {
+            EGirdOrientation.Horizontal => tabProfiles.Content as ProfilesView,
+            EGirdOrientation.Vertical => tabProfiles1.Content as ProfilesView,
+            EGirdOrientation.Tab when ViewModel.TabMainSelectedIndex == 0 => tabProfiles2.Content as ProfilesView,
+            _ => null
+        };
     }
 
     private void MenuSettingsSetUWP_Click(object sender, RoutedEventArgs e)

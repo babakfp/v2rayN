@@ -11,6 +11,9 @@ public partial class ProfilesView
 {
     private static Config _config;
     private static readonly string _tag = "ProfilesView";
+    private int _keyboardSelectionAnchorIndex = -1;
+    private int _keyboardSelectionCurrentIndex = -1;
+    private bool _changingSelectionFromKeyboard;
 
     public ProfilesView()
     {
@@ -19,12 +22,8 @@ public partial class ProfilesView
 
         _config = AppManager.Instance.Config;
 
-        AddHandler(Keyboard.PreviewKeyDownEvent, new KeyEventHandler(RemoveDuplicateServer_PreviewKeyDown), true);
-        Loaded += ProfilesView_Loaded;
-        IsVisibleChanged += ProfilesView_IsVisibleChanged;
         btnAutofitColumnWidth.Click += BtnAutofitColumnWidth_Click;
         txtServerFilter.PreviewKeyDown += TxtServerFilter_PreviewKeyDown;
-        lstProfiles.PreviewKeyDown += LstProfiles_PreviewKeyDown;
         lstProfiles.SelectionChanged += LstProfiles_SelectionChanged;
         lstProfiles.LoadingRow += LstProfiles_LoadingRow;
         menuSelectAll.Click += menuSelectAll_Click;
@@ -196,10 +195,18 @@ public partial class ProfilesView
 
     private void LstProfiles_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
+        if (_changingSelectionFromKeyboard)
+        {
+            return;
+        }
+
         if (ViewModel != null)
         {
             ViewModel.SelectedProfiles = lstProfiles.SelectedItems.Cast<ProfileItemModel>().ToList();
         }
+
+        _keyboardSelectionAnchorIndex = lstProfiles.SelectedItems.Count == 0 ? -1 : lstProfiles.SelectedIndex;
+        _keyboardSelectionCurrentIndex = _keyboardSelectionAnchorIndex;
     }
 
     private void LstProfiles_LoadingRow(object? sender, DataGridRowEventArgs e)
@@ -378,122 +385,182 @@ public partial class ProfilesView
         return column.Width.Value > 0 ? (int)column.Width.Value : 0;
     }
 
-    private void LstProfiles_PreviewKeyDown(object sender, KeyEventArgs e)
+    internal bool HandleShortcut(KeyEventArgs e)
     {
-        if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
+        if (Keyboard.FocusedElement is TextBoxBase)
         {
-            switch (e.Key)
+            return false;
+        }
+
+        var key = e.Key == Key.System ? e.SystemKey : e.Key;
+        var modifiers = e.KeyboardDevice.Modifiers;
+
+        var isSelectionNavigationKey = key is Key.Up or Key.Down or Key.Home or Key.End or Key.PageUp or Key.PageDown;
+        var isCtrlHomeEnd = modifiers == ModifierKeys.Control && (key is Key.Home or Key.End);
+        if (isSelectionNavigationKey
+            && (modifiers is ModifierKeys.None or ModifierKeys.Shift || isCtrlHomeEnd))
+        {
+            if (lstProfiles.Items.Count == 0)
+            {
+                return false;
+            }
+
+            var currentIndex = _keyboardSelectionCurrentIndex >= 0
+                ? _keyboardSelectionCurrentIndex
+                : lstProfiles.SelectedIndex;
+            var targetIndex = key switch
+            {
+                Key.Home => 0,
+                Key.End => lstProfiles.Items.Count - 1,
+                Key.Up => currentIndex < 0 ? lstProfiles.Items.Count - 1 : currentIndex - 1,
+                Key.Down => currentIndex < 0 ? 0 : currentIndex + 1,
+                Key.PageUp => MoveByPage(currentIndex, -1),
+                Key.PageDown => MoveByPage(currentIndex, 1),
+                _ => currentIndex
+            };
+            targetIndex = Math.Clamp(targetIndex, 0, lstProfiles.Items.Count - 1);
+            SelectProfileRange(targetIndex, modifiers == ModifierKeys.Shift);
+            lstProfiles.ScrollIntoView(lstProfiles.Items[targetIndex]);
+            e.Handled = true;
+            return true;
+        }
+
+        if (modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.Q)
+        {
+            ViewModel?.RemoveDuplicateServerCmd.Execute(RxVoid.Default).Subscribe();
+            e.Handled = true;
+            return true;
+        }
+
+        if (modifiers.HasFlag(ModifierKeys.Control))
+        {
+            var handled = true;
+            switch (key)
             {
                 case Key.A:
-                    menuSelectAll_Click(null, null);
+                    lstProfiles.SelectAll();
                     break;
-
                 case Key.C:
                     ViewModel?.Export2ShareUrlAsync(false);
                     break;
-
                 case Key.D:
                     ViewModel?.EditServerAsync();
                     break;
-
                 case Key.F:
                     ViewModel?.ShareServerAsync();
                     break;
-
                 case Key.O:
                     ViewModel?.ServerSpeedtest(ESpeedActionType.Tcping);
                     break;
-
                 case Key.R:
                     ViewModel?.ServerSpeedtest(ESpeedActionType.Realping);
                     break;
-
                 case Key.T:
                     ViewModel?.ServerSpeedtest(ESpeedActionType.Speedtest);
                     break;
-
                 case Key.E:
                     ViewModel?.ServerSpeedtest(ESpeedActionType.Mixedtest);
                     break;
-            }
-        }
-        else
-        {
-            switch (e.Key)
-            {
-                case Key.Enter:
-                    //case Key.Return:
-                    ViewModel?.SetDefaultServer();
-                    break;
-
-                case Key.Delete:
-                case Key.Back:
-                    ViewModel?.RemoveServerAsync();
-                    break;
-
-                case Key.T:
-                    ViewModel?.MoveServer(EMove.Top);
-                    break;
-
-                case Key.U:
-                    ViewModel?.MoveServer(EMove.Up);
-                    break;
-
-                case Key.D:
-                    ViewModel?.MoveServer(EMove.Down);
-                    break;
-
-                case Key.B:
-                    ViewModel?.MoveServer(EMove.Bottom);
-                    break;
-
-                case Key.Escape:
-                    lstProfiles.UnselectAll();
-                    if (ViewModel != null)
-                    {
-                        ViewModel.SelectedProfiles = [];
-                    }
-                    ViewModel?.ServerSpeedtestStop();
+                default:
+                    handled = false;
                     break;
             }
-        }
-    }
 
-    private void RemoveDuplicateServer_PreviewKeyDown(object sender, KeyEventArgs e)
-    {
-        if (!lstProfiles.IsKeyboardFocusWithin
-            || e.Key != Key.Q
-            || e.KeyboardDevice.Modifiers != (ModifierKeys.Control | ModifierKeys.Shift))
+            e.Handled = handled;
+            return handled;
+        }
+
+        if (modifiers != ModifierKeys.None)
         {
-            return;
+            return false;
         }
 
-        ViewModel?.RemoveDuplicateServerCmd.Execute(RxVoid.Default).Subscribe();
+        switch (key)
+        {
+            case Key.Enter:
+                ViewModel?.SetDefaultServer();
+                break;
+            case Key.Delete:
+            case Key.Back:
+                ViewModel?.RemoveServerAsync();
+                break;
+            case Key.T:
+                ViewModel?.MoveServer(EMove.Top);
+                break;
+            case Key.U:
+                ViewModel?.MoveServer(EMove.Up);
+                break;
+            case Key.D:
+                ViewModel?.MoveServer(EMove.Down);
+                break;
+            case Key.B:
+                ViewModel?.MoveServer(EMove.Bottom);
+                break;
+            case Key.Escape:
+                lstProfiles.UnselectAll();
+                if (ViewModel != null)
+                {
+                    ViewModel.SelectedProfiles = [];
+                }
+                ViewModel?.ServerSpeedtestStop();
+                return true;
+            default:
+                return false;
+        }
+
         e.Handled = true;
+        return true;
     }
 
-    private void ProfilesView_Loaded(object sender, RoutedEventArgs e)
+    private int MoveByPage(int currentIndex, int direction)
     {
-        FocusProfilesGrid();
-    }
-
-    private void ProfilesView_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-    {
-        if (e.NewValue is true)
+        var index = currentIndex < 0 ? (direction > 0 ? 0 : lstProfiles.Items.Count - 1) : currentIndex;
+        var rowHeight = lstProfiles.RowHeight;
+        if (double.IsNaN(rowHeight) || rowHeight <= 0)
         {
-            FocusProfilesGrid();
+            rowHeight = lstProfiles.ItemContainerGenerator.ContainerFromIndex(index) is DataGridRow row
+                && row.ActualHeight > 0
+                    ? row.ActualHeight
+                    : 24;
         }
+
+        var headerHeight = double.IsNaN(lstProfiles.ColumnHeaderHeight) ? 28 : lstProfiles.ColumnHeaderHeight;
+        var pageSize = Math.Max(1, (int)((lstProfiles.ActualHeight - headerHeight) / rowHeight));
+        return index + direction * pageSize;
     }
 
-    private void FocusProfilesGrid()
+    private void SelectProfileRange(int targetIndex, bool extendSelection)
     {
-        Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
+        if (!extendSelection || _keyboardSelectionAnchorIndex < 0)
         {
-            if (IsVisible && !IsKeyboardFocusWithin)
+            _keyboardSelectionAnchorIndex = targetIndex;
+        }
+
+        _changingSelectionFromKeyboard = true;
+        try
+        {
+            lstProfiles.SelectedItems.Clear();
+            var startIndex = extendSelection
+                ? Math.Min(_keyboardSelectionAnchorIndex, targetIndex)
+                : targetIndex;
+            var endIndex = extendSelection
+                ? Math.Max(_keyboardSelectionAnchorIndex, targetIndex)
+                : targetIndex;
+            for (var index = startIndex; index <= endIndex; index++)
             {
-                lstProfiles.Focus();
+                lstProfiles.SelectedItems.Add(lstProfiles.Items[index]);
             }
-        }));
+        }
+        finally
+        {
+            _changingSelectionFromKeyboard = false;
+        }
+
+        _keyboardSelectionCurrentIndex = targetIndex;
+        if (ViewModel != null)
+        {
+            ViewModel.SelectedProfiles = lstProfiles.SelectedItems.Cast<ProfileItemModel>().ToList();
+        }
     }
 
     private void BtnAutofitColumnWidth_Click(object sender, RoutedEventArgs e)
