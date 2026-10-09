@@ -448,6 +448,11 @@ public partial class ProfilesView
                     break;
 
                 case Key.Escape:
+                    lstProfiles.UnselectAll();
+                    if (ViewModel != null)
+                    {
+                        ViewModel.SelectedProfiles = [];
+                    }
                     ViewModel?.ServerSpeedtestStop();
                     break;
             }
