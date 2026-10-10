@@ -450,7 +450,7 @@ public partial class ProfilesView
             return true;
         }
 
-        if (modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.Q)
+        if (modifiers == ModifierKeys.Control && key == Key.Q)
         {
             ViewModel?.RemoveDuplicateServerCmd.Execute(RxVoid.Default).Subscribe();
             e.Handled = true;
