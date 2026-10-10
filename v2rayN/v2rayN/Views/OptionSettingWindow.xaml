@@ -22,6 +22,51 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Popupbox.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="SettingsRow" TargetType="{x:Type DockPanel}">
+                <Setter Property="LastChildFill" Value="False" />
+            </Style>
+            <Style TargetType="{x:Type Separator}">
+                <Setter Property="Opacity" Value="0.05" />
+            </Style>
+            <Style
+                x:Key="SettingsTextBlock"
+                BasedOn="{StaticResource ToolbarTextBlock}"
+                TargetType="{x:Type TextBlock}">
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style
+                x:Key="SettingsDescriptionTextBlock"
+                BasedOn="{StaticResource SettingsTextBlock}"
+                TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="{DynamicResource StdFontSize-1}" />
+                <Setter Property="Opacity" Value="0.50" />
+            </Style>
+            <Style
+                x:Key="SettingsToggleButton"
+                BasedOn="{StaticResource MaterialDesignSwitchToggleButton}"
+                TargetType="{x:Type ToggleButton}">
+                <Setter Property="Margin" Value="20,0,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="DockPanel.Dock" Value="Right" />
+            </Style>
+            <Style
+                x:Key="SettingsComboBox"
+                BasedOn="{StaticResource DefComboBox}"
+                TargetType="{x:Type ComboBox}">
+                <Setter Property="Width" Value="300" />
+                <Setter Property="Margin" Value="20,0,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="DockPanel.Dock" Value="Right" />
+            </Style>
+            <Style
+                x:Key="SettingsTextBox"
+                BasedOn="{StaticResource DefTextBox}"
+                TargetType="{x:Type TextBox}">
+                <Setter Property="Width" Value="300" />
+                <Setter Property="Margin" Value="20,0,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="DockPanel.Dock" Value="Right" />
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
     <DockPanel>
@@ -48,1097 +93,802 @@
         <TabControl HorizontalContentAlignment="Left">
             <TabItem Header="{x:Static resx:ResUI.TbSettingsN}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
-                    <Grid Grid.Row="2" Margin="{StaticResource Margin8}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
+                    <StackPanel Margin="32">
+                        <DockPanel>
+                            <ToggleButton
+                                x:Name="togAutoCheckUpdate"
+                                Style="{StaticResource SettingsToggleButton}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsAutoCheckUpdate}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsAutoCheckUpdateTip}" />
+                            </StackPanel>
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsAutoCheckUpdate}" />
-                        <ToggleButton
-                            x:Name="togAutoCheckUpdate"
-                            Grid.Row="0"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-                        <TextBlock
-                            Grid.Row="0"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsAutoCheckUpdateTip}"
-                            TextWrapping="Wrap" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="1"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsStartBoot}" />
-                        <ToggleButton
-                            x:Name="togAutoRun"
-                            Grid.Row="1"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-                        <TextBlock
-                            Grid.Row="1"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsStartBootTip}"
-                            TextWrapping="Wrap" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ToggleButton
+                                x:Name="togAutoRun"
+                                Style="{StaticResource SettingsToggleButton}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsStartBoot}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsStartBootTip}" />
+                            </StackPanel>
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="2"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsStatistics}" />
-                        <ToggleButton
-                            x:Name="togEnableStatistics"
-                            Grid.Row="2"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="3"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsDisplayRealTimeSpeed}" />
-                        <ToggleButton
-                            x:Name="togDisplayRealTimeSpeed"
-                            Grid.Row="3"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsStatistics}" />
+                            <ToggleButton
+                                x:Name="togEnableStatistics"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="4"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsKeepOlderDedupl}" />
-                        <ToggleButton
-                            x:Name="togKeepOlderDedupl"
-                            Grid.Row="4"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="5"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsEnableAutoAdjustMainLvColWidth}" />
-                        <ToggleButton
-                            x:Name="togEnableAutoAdjustMainLvColWidth"
-                            Grid.Row="5"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsDisplayRealTimeSpeed}" />
+                            <ToggleButton
+                                x:Name="togDisplayRealTimeSpeed"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="11"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsHideProfileScrollBars}" />
-                        <ToggleButton
-                            x:Name="togHideProfileScrollBars"
-                            Grid.Row="11"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="12"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsTrayIconLeftClickOnlyShowsWindow}" />
-                        <ToggleButton
-                            x:Name="togTrayIconLeftClickOnlyShowsWindow"
-                            Grid.Row="12"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsKeepOlderDedupl}" />
+                            <ToggleButton
+                                x:Name="togKeepOlderDedupl"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="6"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsAutoHideStartup}" />
-                        <ToggleButton
-                            x:Name="togAutoHideStartup"
-                            Grid.Row="6"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="7"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsEnableDragDropSort}" />
-                        <ToggleButton
-                            x:Name="togEnableDragDropSort"
-                            Grid.Row="7"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsEnableAutoAdjustMainLvColWidth}" />
+                            <ToggleButton
+                                x:Name="togEnableAutoAdjustMainLvColWidth"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="8"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsDoubleClick2Activate}" />
-                        <ToggleButton
-                            x:Name="togDoubleClick2Activate"
-                            Grid.Row="8"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="9"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsEnableHWA}" />
-                        <ToggleButton
-                            x:Name="togEnableHWA"
-                            Grid.Row="9"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsHideProfileScrollBars}" />
+                            <ToggleButton
+                                x:Name="togHideProfileScrollBars"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="10"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbRootCertificateProvider}" />
-                        <ComboBox
-                            x:Name="cmbRootCertificateProvider"
-                            Grid.Row="10"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            MaxDropDownHeight="1000"
-                            Style="{StaticResource DefComboBox}" />
-                        <TextBlock
-                            Grid.Row="10"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbRootCertificateProviderTip}"
-                            TextWrapping="Wrap" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="13"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsAutoUpdateInterval}" />
-                        <TextBox
-                            x:Name="txtautoUpdateInterval"
-                            Grid.Row="13"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource DefTextBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsTrayIconLeftClickOnlyShowsWindow}" />
+                            <ToggleButton
+                                x:Name="togTrayIconLeftClickOnlyShowsWindow"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="14"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsTrayMenuServersLimit}" />
-                        <TextBox
-                            x:Name="txttrayMenuServersLimit"
-                            Grid.Row="14"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource DefTextBox}" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="15"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsCurrentFontFamily}" />
-                        <ComboBox
-                            x:Name="cmbcurrentFontFamily"
-                            Grid.Row="15"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            MaxDropDownHeight="1000"
-                            Style="{StaticResource DefComboBox}" />
-                        <TextBlock
-                            Grid.Row="15"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsCurrentFontFamilyTip}"
-                            TextWrapping="Wrap" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsAutoHideStartup}" />
+                            <ToggleButton
+                                x:Name="togAutoHideStartup"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="16"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsMixedConcurrencyCount}" />
-                        <ComboBox
-                            x:Name="cmbMixedConcurrencyCount"
-                            Grid.Row="16"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="17"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSpeedTestTimeout}" />
-                        <ComboBox
-                            x:Name="cmbSpeedTestTimeout"
-                            Grid.Row="17"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource DefComboBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsEnableDragDropSort}" />
+                            <ToggleButton
+                                x:Name="togEnableDragDropSort"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="18"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSpeedTestUrl}" />
-                        <ComboBox
-                            x:Name="cmbSpeedTestUrl"
-                            Grid.Row="18"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="19"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSpeedPingTestUrl}" />
-                        <ComboBox
-                            x:Name="cmbSpeedPingTestUrl"
-                            Grid.Row="19"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsDoubleClick2Activate}" />
+                            <ToggleButton
+                                x:Name="togDoubleClick2Activate"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="20"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsUdpTestUrl}" />
-                        <ComboBox
-                            x:Name="cmbUdpTestTarget"
-                            Grid.Row="20"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="21"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsDisableNetworkSettingsDuringTests}" />
-                        <ToggleButton
-                            x:Name="togDisableNetworkSettingsDuringTests"
-                            Grid.Row="21"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-                        <TextBlock
-                            Grid.Row="21"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsDisableNetworkSettingsDuringTestsTip}"
-                            TextWrapping="Wrap" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsEnableHWA}" />
+                            <ToggleButton
+                                x:Name="togEnableHWA"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="22"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsIPAPIUrl}" />
-                        <ComboBox
-                            x:Name="cmbIPAPIUrl"
-                            Grid.Row="22"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="23"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSubConvert}" />
-                        <ComboBox
-                            x:Name="cmbSubConvertUrl"
-                            Grid.Row="23"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            materialDesign:HintAssist.Hint="Convert Url"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ComboBox
+                                x:Name="cmbRootCertificateProvider"
+                                MaxDropDownHeight="1000"
+                                Style="{StaticResource SettingsComboBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbRootCertificateProvider}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbRootCertificateProviderTip}" />
+                            </StackPanel>
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="24"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsMainGirdOrientation}" />
-                        <ComboBox
-                            x:Name="cmbMainGirdOrientation"
-                            Grid.Row="24"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="25"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsGeoFilesSource}" />
-                        <ComboBox
-                            x:Name="cmbGetFilesSourceUrl"
-                            Grid.Row="25"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
-                        <TextBlock
-                            Grid.Row="25"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}"
-                            TextWrapping="Wrap" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsAutoUpdateInterval}" />
+                            <TextBox
+                                x:Name="txtautoUpdateInterval"
+                                Style="{StaticResource SettingsTextBox}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="26"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSrsFilesSource}" />
-                        <ComboBox
-                            x:Name="cmbSrsFilesSourceUrl"
-                            Grid.Row="26"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
-                        <TextBlock
-                            Grid.Row="26"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}"
-                            TextWrapping="Wrap" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="27"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsRoutingRulesSource}" />
-                        <ComboBox
-                            x:Name="cmbRoutingRulesSourceUrl"
-                            Grid.Row="27"
-                            Grid.Column="1"
-                            Width="300"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
-                        <TextBlock
-                            Grid.Row="27"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}"
-                            TextWrapping="Wrap" />
-                    </Grid>
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsTrayMenuServersLimit}" />
+                            <TextBox
+                                x:Name="txttrayMenuServersLimit"
+                                Style="{StaticResource SettingsTextBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ComboBox
+                                x:Name="cmbcurrentFontFamily"
+                                MaxDropDownHeight="1000"
+                                Style="{StaticResource SettingsComboBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsCurrentFontFamily}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsCurrentFontFamilyTip}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsMixedConcurrencyCount}" />
+                            <ComboBox
+                                x:Name="cmbMixedConcurrencyCount"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsSpeedTestTimeout}" />
+                            <ComboBox
+                                x:Name="cmbSpeedTestTimeout"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsSpeedTestUrl}" />
+                            <ComboBox
+                                x:Name="cmbSpeedTestUrl"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsSpeedPingTestUrl}" />
+                            <ComboBox
+                                x:Name="cmbSpeedPingTestUrl"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsUdpTestUrl}" />
+                            <ComboBox
+                                x:Name="cmbUdpTestTarget"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ToggleButton
+                                x:Name="togDisableNetworkSettingsDuringTests"
+                                Style="{StaticResource SettingsToggleButton}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsDisableNetworkSettingsDuringTests}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsDisableNetworkSettingsDuringTestsTip}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsIPAPIUrl}" />
+                            <ComboBox
+                                x:Name="cmbIPAPIUrl"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsSubConvert}" />
+                            <ComboBox
+                                x:Name="cmbSubConvertUrl"
+                                materialDesign:HintAssist.Hint="Convert Url"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsMainGirdOrientation}" />
+                            <ComboBox
+                                x:Name="cmbMainGirdOrientation"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ComboBox
+                                x:Name="cmbGetFilesSourceUrl"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsGeoFilesSource}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ComboBox
+                                x:Name="cmbSrsFilesSourceUrl"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsSrsFilesSource}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ComboBox
+                                x:Name="cmbRoutingRulesSourceUrl"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsRoutingRulesSource}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
             <TabItem Header="{x:Static resx:ResUI.TbSettingsCore}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
-                    <Grid Margin="{StaticResource Margin8}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <TextBlock
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSocksPort}" />
-                        <TextBox
-                            x:Name="txtlocalPort"
-                            Grid.Row="0"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource DefTextBox}" />
-                        <TextBlock
-                            Grid.Row="0"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSocksPortTip}"
-                            TextWrapping="Wrap" />
-
-                        <TextBlock
-                            Grid.Row="2"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSecondLocalPortEnabled}" />
-                        <ToggleButton
-                            x:Name="togSecondLocalPortEnabled"
-                            Grid.Row="2"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <TextBlock
-                            Grid.Row="3"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsUdpEnabled}" />
-                        <ToggleButton
-                            x:Name="togudpEnabled"
-                            Grid.Row="3"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <TextBlock
-                            Grid.Row="4"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSniffingEnabled}" />
-                        <ToggleButton
-                            x:Name="togsniffingEnabled"
-                            Grid.Row="4"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <TextBlock
-                            Grid.Row="5"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsDestOverride}" />
-                        <ListBox
-                            x:Name="clbdestOverride"
-                            Grid.Row="5"
-                            Grid.Column="1"
-                            Grid.ColumnSpan="2"
-                            Margin="{StaticResource Margin4}"
-                            HorizontalAlignment="Left"
-                            FontSize="{DynamicResource StdFontSize}"
-                            Style="{StaticResource MaterialDesignFilterChipPrimaryListBox}" />
-
-                        <TextBlock
-                            Grid.Row="6"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsRouteOnly}" />
-                        <ToggleButton
-                            x:Name="togrouteOnly"
-                            Grid.Row="6"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <TextBlock
-                            Grid.Row="7"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsAllowLAN}" />
-                        <ToggleButton
-                            x:Name="togAllowLANConn"
-                            Grid.Row="7"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <TextBlock
-                            Grid.Row="8"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsNewPort4LAN}" />
-                        <ToggleButton
-                            x:Name="togNewPort4LAN"
-                            Grid.Row="8"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <TextBlock
-                            Grid.Row="9"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsUser}" />
-                        <TextBox
-                            x:Name="txtuser"
-                            Grid.Row="9"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource DefTextBox}" />
-
-                        <TextBlock
-                            Grid.Row="10"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsPass}" />
-                        <TextBox
-                            x:Name="txtpass"
-                            Grid.Row="10"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource DefTextBox}" />
-
-                        <TextBlock
-                            Grid.Row="12"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsLogEnabledToFile}" />
-                        <ToggleButton
-                            x:Name="toglogEnabled"
-                            Grid.Row="12"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <TextBlock
-                            Grid.Row="13"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsLogLevel}" />
-                        <ComboBox
-                            x:Name="cmbloglevel"
-                            Grid.Row="13"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            materialDesign:HintAssist.Hint="Level"
-                            Style="{StaticResource DefComboBox}" />
-
-                        <TextBlock
-                            Grid.Row="15"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsDefFingerprint}" />
-                        <ComboBox
-                            x:Name="cmbdefFingerprint"
-                            Grid.Row="15"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
-
-                        <TextBlock
-                            Grid.Row="16"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsDefUserAgent}" />
-                        <ComboBox
-                            x:Name="cmbdefUserAgent"
-                            Grid.Row="16"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
-                        <TextBlock
-                            Grid.Row="16"
-                            Grid.Column="3"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsDefUserAgentTips}" />
-
-                        <TextBlock
-                            Grid.Row="17"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsMux4SboxProtocol}" />
-                        <ComboBox
-                            x:Name="cmbmux4SboxProtocol"
-                            Grid.Row="17"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource DefComboBox}" />
-
-                        <TextBlock
-                            Grid.Row="18"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsEnableCacheFile4Sbox}" />
-                        <ToggleButton
-                            x:Name="togenableCacheFile4Sbox"
-                            Grid.Row="18"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <TextBlock
-                            Grid.Row="19"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsHysteriaBandwidth}" />
-
-                        <StackPanel
-                            Grid.Row="19"
-                            Grid.Column="1"
-                            Orientation="Horizontal">
-
+                    <StackPanel Margin="32">
+                        <DockPanel Style="{StaticResource SettingsRow}">
                             <TextBox
-                                x:Name="txtUpMbps"
-                                Width="90"
-                                Margin="{StaticResource Margin8}"
-                                materialDesign:HintAssist.Hint="Up"
-                                Style="{StaticResource DefTextBox}" />
+                                x:Name="txtlocalPort"
+                                Style="{StaticResource SettingsTextBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsSocksPort}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsSocksPortTip}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsSecondLocalPortEnabled}" />
+                            <ToggleButton
+                                x:Name="togSecondLocalPortEnabled"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsUdpEnabled}" />
+                            <ToggleButton
+                                x:Name="togudpEnabled"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsSniffingEnabled}" />
+                            <ToggleButton
+                                x:Name="togsniffingEnabled"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsDestOverride}" />
+                            <ListBox
+                                x:Name="clbdestOverride"
+                                HorizontalAlignment="Left"
+                                FontSize="{DynamicResource StdFontSize}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource MaterialDesignFilterChipPrimaryListBox}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsRouteOnly}" />
+                            <ToggleButton
+                                x:Name="togrouteOnly"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsAllowLAN}" />
+                            <ToggleButton
+                                x:Name="togAllowLANConn"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsNewPort4LAN}" />
+                            <ToggleButton
+                                x:Name="togNewPort4LAN"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsUser}" />
                             <TextBox
-                                x:Name="txtDownMbps"
-                                Width="90"
-                                Margin="{StaticResource Margin8}"
-                                materialDesign:HintAssist.Hint="Down"
-                                Style="{StaticResource DefTextBox}" />
-                        </StackPanel>
-
-                        <TextBlock
-                            Grid.Row="20"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsEnableFragment}" />
-                        <ToggleButton
-                            x:Name="togenableFragment"
-                            Grid.Row="20"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-
-                        <materialDesign:PopupBox
-                            Grid.Row="20"
-                            Grid.Column="2"
-                            HorizontalAlignment="Left"
-                            StaysOpen="True"
-                            Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
-                            <StackPanel Margin="{StaticResource Margin8}">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="400" />
-                                    </Grid.ColumnDefinitions>
-
-                                    <TextBlock
-                                        Grid.Row="0"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.TbSettingsFragmentPackets}"
-                                        TextWrapping="Wrap" />
-                                    <ComboBox
-                                        x:Name="cmbFragmentPackets"
-                                        Grid.Row="0"
-                                        Grid.Column="1"
-                                        Width="200"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center" />
-
-                                    <TextBlock
-                                        Grid.Row="1"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.TbSettingsFragmentLength}"
-                                        TextWrapping="Wrap" />
-                                    <TextBox
-                                        x:Name="txtFragmentLengths"
-                                        Grid.Row="1"
-                                        Grid.Column="1"
-                                        Width="200"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        materialDesign:HintAssist.Hint="50-100"
-                                        Style="{StaticResource DefTextBox}" />
-
-                                    <TextBlock
-                                        Grid.Row="2"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.TbSettingsFragmentInterval}"
-                                        TextWrapping="Wrap" />
-                                    <TextBox
-                                        x:Name="txtFragmentDelays"
-                                        Grid.Row="2"
-                                        Grid.Column="1"
-                                        Width="200"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        materialDesign:HintAssist.Hint="10-20"
-                                        Style="{StaticResource DefTextBox}" />
-
-                                    <TextBlock
-                                        Grid.Row="3"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.TbSettingsFragmentMaxSplit}"
-                                        TextWrapping="Wrap" />
-                                    <TextBox
-                                        x:Name="txtFragmentMaxSplit"
-                                        Grid.Row="3"
-                                        Grid.Column="1"
-                                        Width="200"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        materialDesign:HintAssist.Hint="0"
-                                        Style="{StaticResource DefTextBox}" />
-                                </Grid>
+                                x:Name="txtuser"
+                                Style="{StaticResource SettingsTextBox}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsPass}" />
+                            <TextBox
+                                x:Name="txtpass"
+                                Style="{StaticResource SettingsTextBox}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsLogEnabledToFile}" />
+                            <ToggleButton
+                                x:Name="toglogEnabled"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsLogLevel}" />
+                            <ComboBox
+                                x:Name="cmbloglevel"
+                                materialDesign:HintAssist.Hint="Level"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsDefFingerprint}" />
+                            <ComboBox
+                                x:Name="cmbdefFingerprint"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ComboBox
+                                x:Name="cmbdefUserAgent"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsDefUserAgent}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsDefUserAgentTips}" />
                             </StackPanel>
-                        </materialDesign:PopupBox>
-
-                        <TextBlock
-                            Grid.Row="21"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbEnableFinalFragment}" />
-                        <ToggleButton
-                            x:Name="togenableFinalFragment"
-                            Grid.Row="21"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-                        <TextBlock
-                            Grid.Row="21"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbEnableFinalFragmentTip}"
-                            TextWrapping="Wrap" />
-
-                        <TextBlock
-                            Grid.Row="22"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsBindInterface}" />
-                        <TextBox
-                            x:Name="txtbindInterface"
-                            Grid.Row="22"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource DefTextBox}" />
-                        <TextBlock
-                            Grid.Row="22"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsBindInterfaceTip}"
-                            TextWrapping="Wrap" />
-
-                        <TextBlock
-                            Grid.Row="23"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSendThrough}" />
-                        <TextBox
-                            x:Name="txtsendThrough"
-                            Grid.Row="23"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            materialDesign:HintAssist.Hint="0.0.0.0"
-                            Style="{StaticResource DefTextBox}" />
-                        <TextBlock
-                            Grid.Row="23"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsSendThroughTip}"
-                            TextWrapping="Wrap" />
-
-                        <TextBlock
-                            Grid.Row="24"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsMux4Ray}" />
-                        <materialDesign:PopupBox
-                            Grid.Row="24"
-                            Grid.Column="1"
-                            HorizontalAlignment="Left"
-                            StaysOpen="True"
-                            Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
-                            <StackPanel Margin="{StaticResource Margin8}">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="200" />
-                                    </Grid.ColumnDefinitions>
-
-                                    <TextBlock
-                                        Grid.Row="0"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.TbSettingsMux4RayConcurrency}"
-                                        TextWrapping="Wrap" />
-                                    <TextBox
-                                        x:Name="txtmux4RayConcurrency"
-                                        Grid.Row="0"
-                                        Grid.Column="1"
-                                        Width="200"
-                                        Margin="{StaticResource Margin8}"
-                                        Style="{StaticResource DefTextBox}" />
-
-                                    <TextBlock
-                                        Grid.Row="1"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.TbSettingsMux4RayXudpConcurrency}"
-                                        TextWrapping="Wrap" />
-                                    <TextBox
-                                        x:Name="txtmux4RayXudpConcurrency"
-                                        Grid.Row="1"
-                                        Grid.Column="1"
-                                        Width="200"
-                                        Margin="{StaticResource Margin8}"
-                                        Style="{StaticResource DefTextBox}" />
-
-                                    <TextBlock
-                                        Grid.Row="2"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.TbSettingsMux4RayXudpProxyUDP443}"
-                                        TextWrapping="Wrap" />
-                                    <ComboBox
-                                        x:Name="cmbmux4RayXudpProxyUDP443"
-                                        Grid.Row="2"
-                                        Grid.Column="1"
-                                        Width="200"
-                                        Margin="{StaticResource Margin8}"
-                                        Style="{StaticResource DefComboBox}" />
-                                </Grid>
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsMux4SboxProtocol}" />
+                            <ComboBox
+                                x:Name="cmbmux4SboxProtocol"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsEnableCacheFile4Sbox}" />
+                            <ToggleButton
+                                x:Name="togenableCacheFile4Sbox"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsHysteriaBandwidth}" />
+                            <StackPanel
+                                Margin="20,0,0,0"
+                                DockPanel.Dock="Right"
+                                Orientation="Horizontal">
+                                <TextBox
+                                    x:Name="txtUpMbps"
+                                    Width="90"
+                                    materialDesign:HintAssist.Hint="Up"
+                                    Style="{StaticResource DefTextBox}" />
+                                <TextBox
+                                    x:Name="txtDownMbps"
+                                    Width="90"
+                                    Margin="8,0,0,0"
+                                    materialDesign:HintAssist.Hint="Down"
+                                    Style="{StaticResource DefTextBox}" />
                             </StackPanel>
-                        </materialDesign:PopupBox>
-                    </Grid>
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsEnableFragment}" />
+                            <StackPanel
+                                Margin="20,0,0,0"
+                                DockPanel.Dock="Right"
+                                Orientation="Horizontal">
+                                <ToggleButton
+                                    x:Name="togenableFragment"
+                                    Style="{StaticResource SettingsToggleButton}" />
+                                <materialDesign:PopupBox
+                                    HorizontalAlignment="Left"
+                                    StaysOpen="True"
+                                    Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
+                                    <StackPanel Margin="{StaticResource Margin8}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                Grid.Row="0"
+                                                Grid.Column="0"
+                                                Margin="{StaticResource Margin8}"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource ToolbarTextBlock}"
+                                                Text="{x:Static resx:ResUI.TbSettingsFragmentPackets}"
+                                                TextWrapping="Wrap" />
+                                            <ComboBox
+                                                x:Name="cmbFragmentPackets"
+                                                Grid.Row="0"
+                                                Grid.Column="1"
+                                                Width="200"
+                                                Margin="{StaticResource Margin8}"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                Grid.Row="1"
+                                                Grid.Column="0"
+                                                Margin="{StaticResource Margin8}"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource ToolbarTextBlock}"
+                                                Text="{x:Static resx:ResUI.TbSettingsFragmentLength}"
+                                                TextWrapping="Wrap" />
+                                            <TextBox
+                                                x:Name="txtFragmentLengths"
+                                                Grid.Row="1"
+                                                Grid.Column="1"
+                                                Width="200"
+                                                Margin="{StaticResource Margin8}"
+                                                VerticalAlignment="Center"
+                                                materialDesign:HintAssist.Hint="50-100"
+                                                Style="{StaticResource DefTextBox}" />
+                                            <TextBlock
+                                                Grid.Row="2"
+                                                Grid.Column="0"
+                                                Margin="{StaticResource Margin8}"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource ToolbarTextBlock}"
+                                                Text="{x:Static resx:ResUI.TbSettingsFragmentInterval}"
+                                                TextWrapping="Wrap" />
+                                            <TextBox
+                                                x:Name="txtFragmentDelays"
+                                                Grid.Row="2"
+                                                Grid.Column="1"
+                                                Width="200"
+                                                Margin="{StaticResource Margin8}"
+                                                VerticalAlignment="Center"
+                                                materialDesign:HintAssist.Hint="10-20"
+                                                Style="{StaticResource DefTextBox}" />
+                                            <TextBlock
+                                                Grid.Row="3"
+                                                Grid.Column="0"
+                                                Margin="{StaticResource Margin8}"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource ToolbarTextBlock}"
+                                                Text="{x:Static resx:ResUI.TbSettingsFragmentMaxSplit}"
+                                                TextWrapping="Wrap" />
+                                            <TextBox
+                                                x:Name="txtFragmentMaxSplit"
+                                                Grid.Row="3"
+                                                Grid.Column="1"
+                                                Width="200"
+                                                Margin="{StaticResource Margin8}"
+                                                VerticalAlignment="Center"
+                                                materialDesign:HintAssist.Hint="0"
+                                                Style="{StaticResource DefTextBox}" />
+                                        </Grid>
+                                    </StackPanel>
+                                </materialDesign:PopupBox>
+                            </StackPanel>
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <ToggleButton
+                                x:Name="togenableFinalFragment"
+                                Style="{StaticResource SettingsToggleButton}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbEnableFinalFragment}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbEnableFinalFragmentTip}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBox
+                                x:Name="txtbindInterface"
+                                Style="{StaticResource SettingsTextBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsBindInterface}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsBindInterfaceTip}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBox
+                                x:Name="txtsendThrough"
+                                materialDesign:HintAssist.Hint="0.0.0.0"
+                                Style="{StaticResource SettingsTextBox}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsSendThrough}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsSendThroughTip}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Separator Margin="0,16" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsMux4Ray}" />
+                            <materialDesign:PopupBox
+                                HorizontalAlignment="Left"
+                                Margin="20,0,0,0"
+                                DockPanel.Dock="Right"
+                                StaysOpen="True"
+                                Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
+                                <StackPanel Margin="{StaticResource Margin8}">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="200" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            Margin="{StaticResource Margin8}"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource ToolbarTextBlock}"
+                                            Text="{x:Static resx:ResUI.TbSettingsMux4RayConcurrency}"
+                                            TextWrapping="Wrap" />
+                                        <TextBox
+                                            x:Name="txtmux4RayConcurrency"
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Width="200"
+                                            Margin="{StaticResource Margin8}"
+                                            Style="{StaticResource DefTextBox}" />
+                                        <TextBlock
+                                            Grid.Row="1"
+                                            Grid.Column="0"
+                                            Margin="{StaticResource Margin8}"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource ToolbarTextBlock}"
+                                            Text="{x:Static resx:ResUI.TbSettingsMux4RayXudpConcurrency}"
+                                            TextWrapping="Wrap" />
+                                        <TextBox
+                                            x:Name="txtmux4RayXudpConcurrency"
+                                            Grid.Row="1"
+                                            Grid.Column="1"
+                                            Width="200"
+                                            Margin="{StaticResource Margin8}"
+                                            Style="{StaticResource DefTextBox}" />
+                                        <TextBlock
+                                            Grid.Row="2"
+                                            Grid.Column="0"
+                                            Margin="{StaticResource Margin8}"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource ToolbarTextBlock}"
+                                            Text="{x:Static resx:ResUI.TbSettingsMux4RayXudpProxyUDP443}"
+                                            TextWrapping="Wrap" />
+                                        <ComboBox
+                                            x:Name="cmbmux4RayXudpProxyUDP443"
+                                            Grid.Row="2"
+                                            Grid.Column="1"
+                                            Width="200"
+                                            Margin="{StaticResource Margin8}"
+                                            Style="{StaticResource DefComboBox}" />
+                                    </Grid>
+                                </StackPanel>
+                            </materialDesign:PopupBox>
+                        </DockPanel>
+                    </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
@@ -1263,413 +1013,318 @@
             </TabItem>-->
 
             <TabItem Header="{x:Static resx:ResUI.TbSettingsSystemproxy}">
-                <DockPanel Margin="{StaticResource Margin8}">
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Vertical">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="{StaticResource Margin8}"
-                                VerticalAlignment="Center"
-                                Style="{StaticResource ToolbarTextBlock}"
-                                Text="{x:Static resx:ResUI.TbSettingsNotProxyLocalAddress}" />
-                            <ToggleButton
-                                x:Name="tognotProxyLocalAddress"
-                                Margin="{StaticResource Margin8}"
-                                HorizontalAlignment="Left" />
+                <ScrollViewer VerticalScrollBarVisibility="Visible">
+                    <DockPanel Margin="32">
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Vertical">
+                            <DockPanel Style="{StaticResource SettingsRow}">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsNotProxyLocalAddress}" />
+                                <ToggleButton
+                                    x:Name="tognotProxyLocalAddress"
+                                    Style="{StaticResource SettingsToggleButton}" />
+                            </DockPanel>
+
+                            <Separator Margin="0,16" />
+
+                            <DockPanel Style="{StaticResource SettingsRow}">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsAdvancedProtocol}" />
+                                <ComboBox
+                                    x:Name="cmbsystemProxyAdvancedProtocol"
+                                    MinWidth="400"
+                                    DockPanel.Dock="Right"
+                                    materialDesign:HintAssist.Hint="Protocol"
+                                    Style="{StaticResource DefComboBox}" />
+                            </DockPanel>
+
+                            <Separator Margin="0,16" />
+
+                            <DockPanel Style="{StaticResource SettingsRow}">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsCustomSystemProxyPacPath}" />
+                                <StackPanel
+                                    DockPanel.Dock="Right"
+                                    Orientation="Horizontal">
+                                    <TextBox
+                                        x:Name="txtCustomSystemProxyPacPath"
+                                        Width="600"
+                                        VerticalAlignment="Center"
+                                        AcceptsReturn="True"
+                                        Style="{StaticResource DefTextBox}"
+                                        TextWrapping="Wrap" />
+                                    <Button
+                                        x:Name="btnBrowseCustomSystemProxyPacPath"
+                                        Margin="{StaticResource MarginLeftRight4}"
+                                        Content="{x:Static resx:ResUI.TbBrowse}"
+                                        Style="{StaticResource DefButton}" />
+                                </StackPanel>
+                            </DockPanel>
                         </StackPanel>
 
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="{StaticResource Margin8}"
-                                VerticalAlignment="Center"
-                                Style="{StaticResource ToolbarTextBlock}"
-                                Text="{x:Static resx:ResUI.TbSettingsAdvancedProtocol}" />
-                            <ComboBox
-                                x:Name="cmbsystemProxyAdvancedProtocol"
-                                MinWidth="400"
-                                Margin="{StaticResource Margin8}"
-                                materialDesign:HintAssist.Hint="Protocol"
-                                Style="{StaticResource DefComboBox}" />
-                        </StackPanel>
+                        <Separator
+                            Margin="0,16"
+                            DockPanel.Dock="Bottom" />
 
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="{StaticResource Margin8}"
-                                VerticalAlignment="Center"
-                                Style="{StaticResource ToolbarTextBlock}"
-                                Text="{x:Static resx:ResUI.TbSettingsCustomSystemProxyPacPath}" />
-
-                            <TextBox
-                                x:Name="txtCustomSystemProxyPacPath"
-                                Width="600"
-                                Margin="{StaticResource Margin4}"
-                                VerticalAlignment="Center"
-                                AcceptsReturn="True"
-                                Style="{StaticResource DefTextBox}"
-                                TextWrapping="Wrap" />
-                            <Button
-                                x:Name="btnBrowseCustomSystemProxyPacPath"
-                                Margin="{StaticResource MarginLeftRight4}"
-                                Content="{x:Static resx:ResUI.TbBrowse}"
-                                Style="{StaticResource DefButton}" />
-                        </StackPanel>
-                    </StackPanel>
-
-                    <TextBlock
-                        Grid.Row="1"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        DockPanel.Dock="Top"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSettingsExceptionTip}" />
-                    <TextBox
-                        x:Name="txtsystemProxyExceptions"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Stretch"
-                        AcceptsReturn="True"
-                        BorderThickness="1"
-                        Style="{StaticResource DefTextBox}"
-                        TextWrapping="Wrap"
-                        VerticalScrollBarVisibility="Auto" />
-                </DockPanel>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            DockPanel.Dock="Top"
+                            Style="{StaticResource SettingsTextBlock}"
+                            Text="{x:Static resx:ResUI.TbSettingsExceptionTip}" />
+                        <TextBox
+                            x:Name="txtsystemProxyExceptions"
+                            VerticalAlignment="Stretch"
+                            AcceptsReturn="True"
+                            BorderThickness="1"
+                            Style="{StaticResource DefTextBox}"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto" />
+                    </DockPanel>
+                </ScrollViewer>
             </TabItem>
 
             <TabItem Header="{x:Static resx:ResUI.TbSettingsTunMode}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
-                    <Grid Margin="{StaticResource Margin8}" DockPanel.Dock="Top">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
+                    <StackPanel Margin="32">
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsTunAutoRoute}" />
+                            <ToggleButton
+                                x:Name="togAutoRoute"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="2"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsTunAutoRoute}" />
-                        <ToggleButton
-                            x:Name="togAutoRoute"
-                            Grid.Row="2"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="3"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsTunStrictRoute}" />
-                        <ToggleButton
-                            x:Name="togStrictRoute"
-                            Grid.Row="3"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsTunStrictRoute}" />
+                            <ToggleButton
+                                x:Name="togStrictRoute"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="4"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsTunStack}" />
-                        <ComboBox
-                            x:Name="cmbStack"
-                            Grid.Row="4"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="5"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbMtu}" />
-                        <ComboBox
-                            x:Name="cmbMtu"
-                            Grid.Row="5"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left"
-                            IsEditable="True"
-                            Style="{StaticResource DefComboBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsTunStack}" />
+                            <ComboBox
+                                x:Name="cmbStack"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="6"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbIcmpRoutingPolicy}" />
-                        <ComboBox
-                            x:Name="cmbIcmpRoutingPolicy"
-                            Grid.Row="6"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="7"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbSettingsEnableIPv6Address}" />
-                        <ToggleButton
-                            x:Name="togEnableIPv6Address"
-                            Grid.Row="7"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbMtu}" />
+                            <ComboBox
+                                x:Name="cmbMtu"
+                                IsEditable="True"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="8"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbLegacyProtect}" />
-                        <ToggleButton
-                            x:Name="togEnableLegacyProtect"
-                            Grid.Row="8"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left" />
-                        <TextBlock
-                            Grid.Row="8"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbLegacyProtectTip}"
-                            TextWrapping="Wrap" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="9"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbRouteExcludeAddress}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbIcmpRoutingPolicy}" />
+                            <ComboBox
+                                x:Name="cmbIcmpRoutingPolicy"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
 
-                        <TextBox
-                            x:Name="txtRouteExcludeAddress"
-                            Grid.Row="9"
-                            Grid.Column="1"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Stretch"
-                            AcceptsReturn="True"
-                            BorderThickness="1"
-                            MinLines="2"
-                            Style="{StaticResource DefTextBox}"
-                            TextWrapping="Wrap"
-                            VerticalScrollBarVisibility="Auto" />
-                        <TextBlock
-                            Grid.Row="9"
-                            Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbRouteExcludeAddressTip}"
-                            TextWrapping="Wrap" />
+                        <Separator Margin="0,16" />
 
-                        <TextBlock
-                            Grid.Row="10"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbIpv4Address}" />
-                        <ComboBox
-                            x:Name="cmbIpv4Address"
-                            Grid.Row="10"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource DefComboBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbSettingsEnableIPv6Address}" />
+                            <ToggleButton
+                                x:Name="togEnableIPv6Address"
+                                Style="{StaticResource SettingsToggleButton}" />
+                        </DockPanel>
 
-                        <TextBlock
-                            Grid.Row="11"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            VerticalAlignment="Center"
-                            Style="{StaticResource ToolbarTextBlock}"
-                            Text="{x:Static resx:ResUI.TbIpv6Address}" />
-                        <ComboBox
-                            x:Name="cmbIpv6Address"
-                            Grid.Row="11"
-                            Grid.Column="1"
-                            Width="200"
-                            Margin="{StaticResource Margin8}"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource DefComboBox}" />
-                    </Grid>
+                        <Separator Margin="0,16" />
+
+                        <DockPanel>
+                            <ToggleButton
+                                x:Name="togEnableLegacyProtect"
+                                Style="{StaticResource SettingsToggleButton}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbLegacyProtect}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbLegacyProtectTip}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel>
+                            <TextBox
+                                x:Name="txtRouteExcludeAddress"
+                                MinLines="2"
+                                VerticalAlignment="Stretch"
+                                AcceptsReturn="True"
+                                BorderThickness="1"
+                                Style="{StaticResource SettingsTextBox}"
+                                TextWrapping="Wrap"
+                                VerticalScrollBarVisibility="Auto" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbRouteExcludeAddress}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbRouteExcludeAddressTip}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbIpv4Address}" />
+                            <ComboBox
+                                x:Name="cmbIpv4Address"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="{x:Static resx:ResUI.TbIpv6Address}" />
+                            <ComboBox
+                                x:Name="cmbIpv6Address"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+                    </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
             <TabItem Header="{x:Static resx:ResUI.TbSettingsCoreType}">
-                <Grid Margin="{StaticResource Margin8}">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="VMess" />
-                    <ComboBox
-                        x:Name="cmbCoreType1"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin8}"
-                        Style="{StaticResource DefComboBox}" />
+                <ScrollViewer VerticalScrollBarVisibility="Visible">
+                    <StackPanel Margin="32">
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="VMess" />
+                            <ComboBox
+                                x:Name="cmbCoreType1"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="Custom Pre" />
-                    <ComboBox
-                        x:Name="cmbCoreType2"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin8}"
-                        Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="Shadowsocks" />
-                    <ComboBox
-                        x:Name="cmbCoreType3"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin8}"
-                        Style="{StaticResource DefComboBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="Custom Pre" />
+                            <ComboBox
+                                x:Name="cmbCoreType2"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
 
-                    <TextBlock
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="Socks" />
-                    <ComboBox
-                        x:Name="cmbCoreType4"
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin8}"
-                        Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                    <TextBlock
-                        Grid.Row="5"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="VLESS" />
-                    <ComboBox
-                        x:Name="cmbCoreType5"
-                        Grid.Row="5"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin8}"
-                        Style="{StaticResource DefComboBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="Shadowsocks" />
+                            <ComboBox
+                                x:Name="cmbCoreType3"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
 
-                    <TextBlock
-                        Grid.Row="6"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="Trojan" />
-                    <ComboBox
-                        x:Name="cmbCoreType6"
-                        Grid.Row="6"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin8}"
-                        Style="{StaticResource DefComboBox}" />
+                        <Separator Margin="0,16" />
 
-                    <TextBlock
-                        Grid.Row="7"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="Hysteria2" />
-                    <ComboBox
-                        x:Name="cmbCoreType7"
-                        Grid.Row="7"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin8}"
-                        Style="{StaticResource DefComboBox}" />
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="Socks" />
+                            <ComboBox
+                                x:Name="cmbCoreType4"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
 
-                    <TextBlock
-                        Grid.Row="8"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="Wireguard" />
-                    <ComboBox
-                        x:Name="cmbCoreType9"
-                        Grid.Row="8"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin8}"
-                        Style="{StaticResource DefComboBox}" />
-                </Grid>
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="VLESS" />
+                            <ComboBox
+                                x:Name="cmbCoreType5"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="Trojan" />
+                            <ComboBox
+                                x:Name="cmbCoreType6"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="Hysteria2" />
+                            <ComboBox
+                                x:Name="cmbCoreType7"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingsTextBlock}"
+                                Text="Wireguard" />
+                            <ComboBox
+                                x:Name="cmbCoreType9"
+                                Style="{StaticResource SettingsComboBox}" />
+                        </DockPanel>
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
     </DockPanel>
