@@ -162,7 +162,8 @@
                         <MenuItem
                             x:Name="menuRemoveInvalidServerResult"
                             Height="{StaticResource MenuItemHeight}"
-                            Header="{x:Static resx:ResUI.menuRemoveInvalidServerResult}" />
+                            Header="{x:Static resx:ResUI.menuRemoveInvalidServerResult}"
+                            InputGestureText="Ctrl+I" />
                         <Separator />
                         <MenuItem
                             x:Name="menuTcpingServer"

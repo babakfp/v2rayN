@@ -457,6 +457,13 @@ public partial class ProfilesView
             return true;
         }
 
+        if (modifiers == ModifierKeys.Control && key == Key.I)
+        {
+            ViewModel?.RemoveInvalidServerResultCmd.Execute(RxVoid.Default).Subscribe();
+            e.Handled = true;
+            return true;
+        }
+
         if (modifiers.HasFlag(ModifierKeys.Control))
         {
             var handled = true;
