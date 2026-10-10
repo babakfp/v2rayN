@@ -4292,6 +4292,15 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("TbSettingsHideProfileScrollBars", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tray icon left-click only shows the window.
+        /// </summary>
+        public static string TbSettingsTrayIconLeftClickOnlyShowsWindow {
+            get {
+                return ResourceManager.GetString("TbSettingsTrayIconLeftClickOnlyShowsWindow", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 Enable cache file for sing-box (ruleset files) 的本地化字符串。

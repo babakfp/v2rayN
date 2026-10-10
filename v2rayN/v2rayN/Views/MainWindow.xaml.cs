@@ -123,7 +123,12 @@ public partial class MainWindow
 
             ViewModel.ShowHideWindowInteraction.RegisterHandler(interaction =>
             {
-                ShowHideWindow(interaction.Input);
+                var showWindow = interaction.Input;
+                if (showWindow is null && _config.UiItem.TrayIconLeftClickOnlyShowsWindow)
+                {
+                    showWindow = true;
+                }
+                ShowHideWindow(showWindow);
                 interaction.SetOutput(RxVoid.Default);
             }).DisposeWith(disposables);
 

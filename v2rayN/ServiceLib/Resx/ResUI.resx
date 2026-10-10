@@ -693,6 +693,9 @@
   <data name="TbSettingsHideProfileScrollBars" xml:space="preserve">
     <value>Hide scrollbars in Profiles view</value>
   </data>
+  <data name="TbSettingsTrayIconLeftClickOnlyShowsWindow" xml:space="preserve">
+    <value>Tray icon left-click only shows the window</value>
+  </data>
   <data name="TbSettingsEnableCheckPreReleaseUpdate" xml:space="preserve">
     <value>Check for pre-release</value>
   </data>
