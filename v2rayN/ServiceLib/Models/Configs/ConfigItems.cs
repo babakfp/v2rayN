@@ -164,6 +164,7 @@ public class SpeedTestItem
     public string SpeedPingTestUrl { get; set; }
     public int MixedConcurrencyCount { get; set; }
     public bool DisableTunAndSystemProxyDuringTest { get; set; }
+    public bool QueueSpeedTests { get; set; }
     public string IPAPIUrl { get; set; }
     public string UdpTestTarget { get; set; }
     public int? SpeedTestPageSize { get; set; }

@@ -1407,6 +1407,12 @@
   <data name="TbSettingsMixedConcurrencyCount" xml:space="preserve">
     <value>The number of concurrent tests during multi-test</value>
   </data>
+  <data name="TbSettingsQueueSpeedTests" xml:space="preserve">
+    <value>Queue repeated speed tests</value>
+  </data>
+  <data name="TbSettingsQueueSpeedTestsTip" xml:space="preserve">
+    <value>If enabled, new speed tests wait for the current one to finish. Otherwise, requests made during a test are ignored.</value>
+  </data>
   <data name="TbSettingsExceptionTip2" xml:space="preserve">
     <value>Exclusions: Do not use proxy server for the following addresses. Use comma (,) to separate entries.</value>
   </data>

@@ -384,6 +384,22 @@
                         <Separator Margin="0,16" />
 
                         <DockPanel Style="{StaticResource SettingsRow}">
+                            <ToggleButton
+                                x:Name="togQueueSpeedTests"
+                                Style="{StaticResource SettingsToggleButton}" />
+                            <StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SettingsTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsQueueSpeedTests}" />
+                                <TextBlock
+                                    Style="{StaticResource SettingsDescriptionTextBlock}"
+                                    Text="{x:Static resx:ResUI.TbSettingsQueueSpeedTestsTip}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Separator Margin="0,16" />
+
+                        <DockPanel Style="{StaticResource SettingsRow}">
                             <TextBlock
                                 VerticalAlignment="Center"
                                 Style="{StaticResource SettingsTextBlock}"

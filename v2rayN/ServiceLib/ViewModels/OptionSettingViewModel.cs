@@ -62,6 +62,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
     [Reactive] public partial string UdpTestTarget { get; set; }
     [Reactive] public partial int MixedConcurrencyCount { get; set; }
     [Reactive] public partial bool DisableTunAndSystemProxyDuringTest { get; set; }
+    [Reactive] public partial bool QueueSpeedTests { get; set; }
     [Reactive] public partial bool EnableHWA { get; set; }
     [Reactive] public partial string SubConvertUrl { get; set; }
     [Reactive] public partial int MainGirdOrientation { get; set; }
@@ -199,6 +200,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
         SpeedPingTestUrl = _config.SpeedTestItem.SpeedPingTestUrl;
         UdpTestTarget = _config.SpeedTestItem.UdpTestTarget;
         DisableTunAndSystemProxyDuringTest = _config.SpeedTestItem.DisableTunAndSystemProxyDuringTest;
+        QueueSpeedTests = _config.SpeedTestItem.QueueSpeedTests;
         EnableHWA = _config.GuiItem.EnableHWA;
         SubConvertUrl = _config.ConstItem.SubConvertUrl;
         MainGirdOrientation = (int)_config.UiItem.MainGirdOrientation;
@@ -378,6 +380,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
         _config.SpeedTestItem.SpeedPingTestUrl = SpeedPingTestUrl;
         _config.SpeedTestItem.UdpTestTarget = UdpTestTarget;
         _config.SpeedTestItem.DisableTunAndSystemProxyDuringTest = DisableTunAndSystemProxyDuringTest;
+        _config.SpeedTestItem.QueueSpeedTests = QueueSpeedTests;
         _config.GuiItem.EnableHWA = EnableHWA;
         _config.ConstItem.SubConvertUrl = SubConvertUrl;
         _config.UiItem.MainGirdOrientation = (EGirdOrientation)MainGirdOrientation;

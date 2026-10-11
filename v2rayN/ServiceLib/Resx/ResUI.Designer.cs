@@ -4625,6 +4625,24 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("TbSettingsMixedConcurrencyCount", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 Queue repeated speed tests 的本地化字符串。
+        /// </summary>
+        public static string TbSettingsQueueSpeedTests {
+            get {
+                return ResourceManager.GetString("TbSettingsQueueSpeedTests", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 If enabled, new speed tests wait for the current one to finish. Otherwise, requests made during a test are ignored. 的本地化字符串。
+        /// </summary>
+        public static string TbSettingsQueueSpeedTestsTip {
+            get {
+                return ResourceManager.GetString("TbSettingsQueueSpeedTestsTip", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 Xray Mux setting 的本地化字符串。

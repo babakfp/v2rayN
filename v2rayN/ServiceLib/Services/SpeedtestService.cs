@@ -9,6 +9,7 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
     private readonly Config? _config = config;
     private readonly Func<SpeedTestResult, Task>? _updateFunc = updateFunc;
     private readonly Lock _runLock = new();
+    private readonly SemaphoreSlim _runSemaphore = new(1, 1);
     private readonly SemaphoreSlim _networkSettingsTestLock = new(1, 1);
     private readonly List<CancellationTokenSource> _runCtsList = [];
     private readonly int _speedTestPageSize = config.SpeedTestItem.SpeedTestPageSize ?? Global.SpeedTestPageSize;
@@ -20,6 +21,11 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
 
         lock (_runLock)
         {
+            if (!_config.SpeedTestItem.QueueSpeedTests && _runCtsList.Count > 0)
+            {
+                return Task.CompletedTask;
+            }
+
             runCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
 
             _runCtsList.Add(runCts);
@@ -61,9 +67,13 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
     {
         ConfigTestNetworkState? networkState = null;
         var completedNormally = false;
+        var runSemaphoreAcquired = false;
         var networkSettingsLockAcquired = false;
         try
         {
+            await _runSemaphore.WaitAsync(runCts.Token);
+            runSemaphoreAcquired = true;
+
             if (_config.SpeedTestItem.DisableTunAndSystemProxyDuringTest)
             {
                 await _networkSettingsTestLock.WaitAsync(runCts.Token);
@@ -109,6 +119,10 @@ public class SpeedtestService(Config config, Func<SpeedTestResult, Task> updateF
                         lock (_runLock)
                         {
                             _runCtsList.Remove(runCts);
+                            if (runSemaphoreAcquired)
+                            {
+                                _runSemaphore.Release();
+                            }
                         }
 
                         runCts.Dispose();
