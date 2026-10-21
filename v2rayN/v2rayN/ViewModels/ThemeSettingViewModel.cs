@@ -137,7 +137,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
         }
 
         Application.Current.Resources["StdFontSize"] = size;
-        Application.Current.Resources["StdFontSize1"] = size + 1;
+        Application.Current.Resources["StdFontSize+1"] = size + 1;
         Application.Current.Resources["StdFontSize-1"] = size - 1;
     }
 

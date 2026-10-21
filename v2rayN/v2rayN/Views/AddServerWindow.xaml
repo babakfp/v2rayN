@@ -1,4 +1,4 @@
-<base:WindowBase
+﻿<base:WindowBase
     x:Class="v2rayN.Views.AddServerWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -25,26 +25,7 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
-    <DockPanel Margin="{StaticResource Margin8}">
-        <StackPanel
-            Margin="{StaticResource Margin4}"
-            HorizontalAlignment="Center"
-            DockPanel.Dock="Bottom"
-            Orientation="Horizontal">
-            <Button
-                x:Name="btnSave"
-                Width="100"
-                Content="{x:Static resx:ResUI.TbConfirm}"
-                IsDefault="True"
-                Style="{StaticResource DefButton}" />
-            <Button
-                x:Name="btnCancel"
-                Width="100"
-                Margin="{StaticResource MarginLeftRight8}"
-                Content="{x:Static resx:ResUI.TbCancel}"
-                IsCancel="true"
-                Style="{StaticResource DefButton}" />
-        </StackPanel>
+    <Grid>
         <ScrollViewer
             materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True"
             HorizontalScrollBarVisibility="Auto"
@@ -64,461 +45,251 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Grid Grid.Row="0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-
-                    <TextBlock
-                        Grid.Row="0"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource ModuleTitle}"
-                        Text="{x:Static resx:ResUI.menuServers}" />
-                    <StackPanel
-                        Grid.Row="0"
-                        Grid.Column="2"
-                        Orientation="Horizontal">
+                <StackPanel Grid.Row="0" Margin="32">
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource ModuleTitle}" Text="{x:Static resx:ResUI.menuServers}" />
                         <ComboBox
                             x:Name="cmbCoreType"
                             Width="200"
-                            Margin="{StaticResource Margin4}"
                             materialDesign:HintAssist.Hint="{x:Static resx:ResUI.TbCoreType}"
-                            Style="{StaticResource DefComboBox}" />
-                    </StackPanel>
+                            Style="{StaticResource SettingComboBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbRemarks}" />
-                    <TextBox
-                        x:Name="txtRemarks"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbAddress}" />
-                    <TextBox
-                        x:Name="txtAddress"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbRemarks}" />
+                        <TextBox
+                            x:Name="txtRemarks"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbPort}" />
-                    <TextBox
-                        x:Name="txtPort"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource DefTextBox}" />
-                </Grid>
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbAddress}" />
+                        <TextBox
+                            x:Name="txtAddress"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
+
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbPort}" />
+                        <TextBox
+                            x:Name="txtPort"
+                            Width="200"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
+                </StackPanel>
 
                 <Separator
                     Grid.Row="1"
                     Margin="0,2"
                     Style="{DynamicResource MaterialDesignSeparator}" />
 
-                <Grid
+                <StackPanel
                     x:Name="gridVMess"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId}" />
+                        <TextBox
+                            x:Name="txtId"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                        <Button
+                            x:Name="btnGUID"
+                            Margin="8,0,0,0"
+                            Content="{x:Static resx:ResUI.TbGUID}"
+                            DockPanel.Dock="Right" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId}" />
-                    <TextBox
-                        x:Name="txtId"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
-                    <Button
-                        x:Name="btnGUID"
-                        Grid.Row="1"
-                        Grid.Column="2"
-                        Margin="{StaticResource MarginLeftRight4}"
-                        Content="{x:Static resx:ResUI.TbGUID}"
-                        Style="{StaticResource DefButton}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbAlterId}" />
-                    <TextBox
-                        x:Name="txtAlterId"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource DefTextBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbAlterId}" />
+                        <TextBox
+                            x:Name="txtAlterId"
+                            Width="200"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSecurity}" />
-                    <ComboBox
-                        x:Name="cmbSecurity"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefComboBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSettingsMuxEnabled}" />
-                    <ToggleButton
-                        x:Name="togmuxEnabled"
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left" />
-                </Grid>
-                <Grid
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSecurity}" />
+                        <ComboBox
+                            x:Name="cmbSecurity"
+                            Width="200"
+                            Style="{StaticResource SettingComboBox}" />
+                    </base:SettingItem>
+
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSettingsMuxEnabled}" />
+                        <ToggleButton x:Name="togmuxEnabled" Style="{StaticResource SettingToggleButton}" />
+                    </base:SettingItem>
+                </StackPanel>
+                <StackPanel
                     x:Name="gridSs"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId3}" />
+                        <TextBox
+                            x:Name="txtId3"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId3}" />
-                    <TextBox
-                        x:Name="txtId3"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSecurity3}" />
-                    <ComboBox
-                        x:Name="cmbSecurity3"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="300"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefComboBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSecurity3}" />
+                        <ComboBox
+                            x:Name="cmbSecurity3"
+                            Width="300"
+                            Style="{StaticResource SettingComboBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbUot}" />
-                    <ToggleButton
-                        x:Name="togUotEnabled3"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSettingsMuxEnabled}" />
-                    <ToggleButton
-                        x:Name="togmuxEnabled3"
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left" />
-                </Grid>
-                <Grid
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbUot}" />
+                        <ToggleButton x:Name="togUotEnabled3" Style="{StaticResource SettingToggleButton}" />
+                    </base:SettingItem>
+
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSettingsMuxEnabled}" />
+                        <ToggleButton x:Name="togmuxEnabled3" Style="{StaticResource SettingToggleButton}" />
+                    </base:SettingItem>
+                </StackPanel>
+                <StackPanel
                     x:Name="gridSocks"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSecurity4}" />
+                        <TextBox
+                            x:Name="txtSecurity4"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSecurity4}" />
-                    <TextBox
-                        x:Name="txtSecurity4"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId4}" />
-                    <TextBox
-                        x:Name="txtId4"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
-
-                    <TextBlock
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId4}" />
+                        <TextBox
+                            x:Name="txtId4"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
+                    <base:SettingItem
                         x:Name="tbHttpHeaders"
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Top"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbHttpOutboundHeaders}"
-                        Visibility="Collapsed" />
-                    <TextBox
-                        x:Name="txtHttpHeadersJson"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        materialDesign:HintAssist.Hint="{x:Static resx:ResUI.TipHttpOutboundHeaders}"
-                        AcceptsReturn="True"
-                        HorizontalScrollBarVisibility="Auto"
-                        MaxLines="8"
-                        MinLines="4"
-                        Style="{StaticResource MyOutlinedTextBox}"
-                        TextWrapping="NoWrap"
-                        VerticalScrollBarVisibility="Auto"
-                        Visibility="Collapsed" />
-                </Grid>
-                <Grid
+                        Margin="0,16,0,0"
+                        Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbHttpOutboundHeaders}" Visibility="Collapsed" />
+                        <TextBox
+                            x:Name="txtHttpHeadersJson"
+                            Width="400"
+                            materialDesign:HintAssist.Hint="{x:Static resx:ResUI.TipHttpOutboundHeaders}"
+                            AcceptsReturn="True"
+                            HorizontalScrollBarVisibility="Auto"
+                            MaxLines="8"
+                            MinLines="4"
+                            Style="{StaticResource SettingTextBox}"
+                            TextWrapping="NoWrap"
+                            VerticalScrollBarVisibility="Auto"
+                            Visibility="Collapsed" />
+                    </base:SettingItem>
+                </StackPanel>
+                <StackPanel
                     x:Name="gridVLESS"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId5}" />
+                        <TextBox
+                            x:Name="txtId5"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                        <Button
+                            x:Name="btnGUID5"
+                            Margin="8,0,0,0"
+                            Content="{x:Static resx:ResUI.TbGUID}"
+                            DockPanel.Dock="Right" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId5}" />
-                    <TextBox
-                        x:Name="txtId5"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
-                    <Button
-                        x:Name="btnGUID5"
-                        Grid.Row="1"
-                        Grid.Column="2"
-                        Margin="{StaticResource MarginLeftRight4}"
-                        Content="{x:Static resx:ResUI.TbGUID}"
-                        Style="{StaticResource DefButton}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbFlow5}" />
-                    <ComboBox
-                        x:Name="cmbFlow5"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefComboBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbFlow5}" />
+                        <ComboBox
+                            x:Name="cmbFlow5"
+                            Width="200"
+                            Style="{StaticResource SettingComboBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSecurity5}" />
-                    <TextBox
-                        x:Name="txtSecurity5"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSettingsMuxEnabled}" />
-                    <ToggleButton
-                        x:Name="togmuxEnabled5"
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left" />
-                </Grid>
-                <Grid
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSecurity5}" />
+                        <TextBox
+                            x:Name="txtSecurity5"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
+
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSettingsMuxEnabled}" />
+                        <ToggleButton x:Name="togmuxEnabled5" Style="{StaticResource SettingToggleButton}" />
+                    </base:SettingItem>
+                </StackPanel>
+                <StackPanel
                     x:Name="gridTrojan"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId3}" />
+                        <TextBox
+                            x:Name="txtId6"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId3}" />
-                    <TextBox
-                        x:Name="txtId6"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbFlow5}" />
-                    <ComboBox
-                        x:Name="cmbFlow6"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefComboBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbFlow5}" />
+                        <ComboBox
+                            x:Name="cmbFlow6"
+                            Width="200"
+                            Style="{StaticResource SettingComboBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbSettingsMuxEnabled}" />
-                    <ToggleButton
-                        x:Name="togmuxEnabled6"
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left" />
-                </Grid>
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSettingsMuxEnabled}" />
+                        <ToggleButton x:Name="togmuxEnabled6" Style="{StaticResource SettingToggleButton}" />
+                    </base:SettingItem>
+                </StackPanel>
                 <Grid
                     x:Name="gridHysteria2"
                     Grid.Row="2"
@@ -541,7 +312,7 @@
                     <TextBlock
                         Grid.Row="1"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbId3}" />
@@ -550,7 +321,7 @@
                         Grid.Row="1"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         Style="{StaticResource DefTextBox}" />
                     <materialDesign:PopupBox
                         Grid.Row="1"
@@ -561,17 +332,17 @@
                         Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
                         <StackPanel>
                             <TextBlock
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbPath7}" />
                             <TextBox
                                 x:Name="txtPath7"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                             <TextBlock
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbGeckoPacketSize}" />
@@ -579,29 +350,29 @@
                                 <TextBox
                                     x:Name="txtMinGeckoPacketSize"
                                     Width="90"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     materialDesign:HintAssist.Hint="Min"
                                     Style="{StaticResource DefTextBox}" />
                                 <TextBox
                                     x:Name="txtMaxGeckoPacketSize"
                                     Width="90"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     materialDesign:HintAssist.Hint="Max"
                                     Style="{StaticResource DefTextBox}" />
                             </StackPanel>
                             <TextBlock
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbHy2RealmUrl}" />
                             <TextBox
                                 x:Name="txtHy2RealmUrl"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                             <TextBlock
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbHy2RealmUrlTip}"
@@ -612,7 +383,7 @@
                     <TextBlock
                         Grid.Row="3"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbPorts7}" />
@@ -621,7 +392,7 @@
                         Grid.Row="3"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         materialDesign:HintAssist.Hint="1000-2000,3000,4000"
                         Style="{StaticResource DefTextBox}" />
@@ -629,7 +400,7 @@
                         Grid.Row="3"
                         Grid.Column="2"
                         Width="200"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbPorts7Tips}"
@@ -638,7 +409,7 @@
                     <TextBlock
                         Grid.Row="4"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbHopInt7}" />
@@ -647,14 +418,14 @@
                         Grid.Row="4"
                         Grid.Column="1"
                         Width="200"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
 
                     <TextBlock
                         Grid.Row="5"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbSettingsHysteriaBandwidth}" />
@@ -665,340 +436,202 @@
                         <TextBox
                             x:Name="txtUpMbps7"
                             Width="90"
-                            Margin="{StaticResource Margin4}"
+                            Margin="4"
                             materialDesign:HintAssist.Hint="Up"
-                            Style="{StaticResource DefTextBox}" />
+                            Style="{StaticResource MyOutlinedTextBox}" />
                         <TextBox
                             x:Name="txtDownMbps7"
                             Width="90"
-                            Margin="{StaticResource Margin4}"
+                            Margin="4"
                             materialDesign:HintAssist.Hint="Down"
-                            Style="{StaticResource DefTextBox}" />
+                            Style="{StaticResource MyOutlinedTextBox}" />
                     </StackPanel>
                 </Grid>
-                <Grid
+                <StackPanel
                     x:Name="gridTuic"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId}" />
+                        <TextBox
+                            x:Name="txtId8"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId}" />
-                    <TextBox
-                        x:Name="txtId8"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId3}" />
-                    <TextBox
-                        x:Name="txtSecurity8"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId3}" />
+                        <TextBox
+                            x:Name="txtSecurity8"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbHeaderType8}" />
-                    <ComboBox
-                        x:Name="cmbCongestionControl8"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefComboBox}" />
-                </Grid>
-                <Grid
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbHeaderType8}" />
+                        <ComboBox
+                            x:Name="cmbCongestionControl8"
+                            Width="200"
+                            Style="{StaticResource SettingComboBox}" />
+                    </base:SettingItem>
+                </StackPanel>
+                <StackPanel
                     x:Name="gridWireguard"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbPrivateKey}" />
+                        <TextBox
+                            x:Name="txtId9"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbPrivateKey}" />
-                    <TextBox
-                        x:Name="txtId9"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbPublicKey}" />
-                    <TextBox
-                        x:Name="txtPublicKey9"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource DefTextBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbPublicKey}" />
+                        <TextBox
+                            x:Name="txtPublicKey9"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbPreSharedKey}" />
-                    <TextBox
-                        x:Name="txtPreSharedKey9"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbReserved}" />
-                    <TextBox
-                        x:Name="txtPath9"
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        materialDesign:HintAssist.Hint="0, 0, 0"
-                        Style="{StaticResource DefTextBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbPreSharedKey}" />
+                        <TextBox
+                            x:Name="txtPreSharedKey9"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="5"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbLocalAddress}" />
-                    <TextBox
-                        x:Name="txtRequestHost9"
-                        Grid.Row="5"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        materialDesign:HintAssist.Hint="Ipv4, Ipv6"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="6"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbMtu}" />
-                    <TextBox
-                        x:Name="txtShortId9"
-                        Grid.Row="6"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left"
-                        materialDesign:HintAssist.Hint="1280"
-                        Style="{StaticResource DefTextBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbReserved}" />
+                        <TextBox
+                            x:Name="txtPath9"
+                            Width="400"
+                            materialDesign:HintAssist.Hint="0, 0, 0"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="7"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbDNS}" />
-                    <TextBox
-                        x:Name="txtDns"
-                        Grid.Row="7"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left"
-                        materialDesign:HintAssist.Hint="1.1.1.1, 2606:4700:4700::1111"
-                        Style="{StaticResource DefTextBox}" />
-                </Grid>
-                <Grid
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbLocalAddress}" />
+                        <TextBox
+                            x:Name="txtRequestHost9"
+                            Width="400"
+                            materialDesign:HintAssist.Hint="Ipv4, Ipv6"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
+
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbMtu}" />
+                        <TextBox
+                            x:Name="txtShortId9"
+                            Width="200"
+                            materialDesign:HintAssist.Hint="1280"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
+
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbDNS}" />
+                        <TextBox
+                            x:Name="txtDns"
+                            Width="400"
+                            materialDesign:HintAssist.Hint="1.1.1.1, 2606:4700:4700::1111"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
+                </StackPanel>
+                <StackPanel
                     x:Name="gridAnytls"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId3}" />
-                    <TextBox
-                        x:Name="txtId11"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
-                </Grid>
-                <Grid
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId3}" />
+                        <TextBox
+                            x:Name="txtId11"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
+                </StackPanel>
+                <StackPanel
                     x:Name="gridNaive"
                     Grid.Row="2"
+                    Margin="32"
                     Visibility="Collapsed">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbUsername}" />
+                        <TextBox
+                            x:Name="txtId12"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbUsername}" />
-                    <TextBox
-                        x:Name="txtId12"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbId3}" />
-                    <TextBox
-                        x:Name="txtSecurity12"
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Width="400"
-                        Margin="{StaticResource Margin4}"
-                        Style="{StaticResource DefTextBox}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbId3}" />
+                        <TextBox
+                            x:Name="txtSecurity12"
+                            Width="400"
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="QUIC" />
-                    <StackPanel
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        VerticalAlignment="Center"
-                        Orientation="Horizontal">
-                        <ToggleButton
-                            x:Name="togNaiveQuic12"
-                            Margin="{StaticResource Margin4}"
-                            HorizontalAlignment="Left" />
-                        <ComboBox
-                            x:Name="cmbCongestionControl12"
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="QUIC" />
+                        <StackPanel
+                            VerticalAlignment="Center"
+                            DockPanel.Dock="Right"
+                            Orientation="Horizontal">
+                            <ToggleButton
+                                x:Name="togNaiveQuic12"
+                                Margin="4"
+                                HorizontalAlignment="Left" />
+                            <ComboBox
+                                x:Name="cmbCongestionControl12"
+                                Width="200"
+                                Margin="4"
+                                HorizontalAlignment="Right"
+                                materialDesign:HintAssist.Hint="{x:Static resx:ResUI.TbHeaderType8}"
+                                Style="{StaticResource SettingComboBox}" />
+                        </StackPanel>
+                    </base:SettingItem>
+
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbInsecureConcurrency}" />
+                        <TextBox
+                            x:Name="txtInsecureConcurrency12"
                             Width="200"
-                            Margin="{StaticResource Margin4}"
-                            HorizontalAlignment="Right"
-                            materialDesign:HintAssist.Hint="{x:Static resx:ResUI.TbHeaderType8}"
-                            Style="{StaticResource DefComboBox}" />
-                    </StackPanel>
+                            Style="{StaticResource SettingTextBox}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbInsecureConcurrency}" />
-                    <TextBox
-                        x:Name="txtInsecureConcurrency12"
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Width="200"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource DefTextBox}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="5"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.TbUot}" />
-                    <ToggleButton
-                        x:Name="togUotEnabled12"
-                        Grid.Row="5"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
-                        HorizontalAlignment="Left" />
-                </Grid>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbUot}" />
+                        <ToggleButton x:Name="togUotEnabled12" Style="{StaticResource SettingToggleButton}" />
+                    </base:SettingItem>
+                </StackPanel>
 
                 <Separator
                     x:Name="sepa2"
@@ -1015,7 +648,7 @@
 
                     <TextBlock
                         Grid.Row="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         Style="{StaticResource ModuleTitle}"
                         Text="{x:Static resx:ResUI.GbTransport}" />
 
@@ -1027,7 +660,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock
                             Grid.Column="0"
-                            Margin="{StaticResource Margin4}"
+                            Margin="4"
                             VerticalAlignment="Center"
                             Style="{StaticResource ToolbarTextBlock}"
                             Text="{x:Static resx:ResUI.TbNetwork}" />
@@ -1035,11 +668,11 @@
                             x:Name="cmbNetwork"
                             Grid.Column="1"
                             Width="200"
-                            Margin="{StaticResource Margin4}"
+                            Margin="4"
                             Style="{StaticResource DefComboBox}" />
                         <TextBlock
                             Grid.Column="2"
-                            Margin="{StaticResource Margin4}"
+                            Margin="4"
                             VerticalAlignment="Center"
                             Style="{StaticResource ToolbarTextBlock}"
                             Text="{x:Static resx:ResUI.TipNetwork}" />
@@ -1060,7 +693,7 @@
                                 <TextBlock
                                     Grid.Row="0"
                                     Grid.Column="0"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     VerticalAlignment="Center"
                                     Style="{StaticResource ToolbarTextBlock}"
                                     Text="{x:Static resx:ResUI.TransportHeaderType1}" />
@@ -1069,7 +702,7 @@
                                     Grid.Row="0"
                                     Grid.Column="1"
                                     Width="200"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     Style="{StaticResource DefComboBox}" />
                             </Grid>
 
@@ -1088,7 +721,7 @@
                                 <TextBlock
                                     Grid.Row="0"
                                     Grid.Column="0"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     VerticalAlignment="Center"
                                     Style="{StaticResource ToolbarTextBlock}"
                                     Text="{x:Static resx:ResUI.TbCamouflageDomain}" />
@@ -1097,12 +730,12 @@
                                     Grid.Row="0"
                                     Grid.Column="1"
                                     Width="400"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     Style="{StaticResource DefTextBox}" />
                                 <TextBlock
                                     Grid.Row="1"
                                     Grid.Column="0"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     VerticalAlignment="Center"
                                     Style="{StaticResource ToolbarTextBlock}"
                                     Text="{x:Static resx:ResUI.TbPath}" />
@@ -1111,7 +744,7 @@
                                     Grid.Row="1"
                                     Grid.Column="1"
                                     Width="400"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     Style="{StaticResource DefTextBox}" />
                             </Grid>
                         </Grid>
@@ -1130,7 +763,7 @@
                             <TextBlock
                                 Grid.Row="0"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TransportHeaderType5}" />
@@ -1139,12 +772,12 @@
                                 Grid.Row="0"
                                 Grid.Column="1"
                                 Width="200"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefComboBox}" />
                             <TextBlock
                                 Grid.Row="1"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbHost}" />
@@ -1153,12 +786,12 @@
                                 Grid.Row="1"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                             <TextBlock
                                 Grid.Row="2"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbPath}" />
@@ -1167,12 +800,12 @@
                                 Grid.Row="2"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                             <TextBlock
                                 Grid.Row="3"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Top"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TransportExtra}"
@@ -1182,7 +815,7 @@
                                 Grid.Row="3"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 materialDesign:HintAssist.Hint="{x:Static resx:ResUI.TransportExtraTip}"
                                 AcceptsReturn="True"
@@ -1205,7 +838,7 @@
                             <TextBlock
                                 Grid.Row="0"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TransportHeaderType2}" />
@@ -1214,13 +847,13 @@
                                 Grid.Row="0"
                                 Grid.Column="1"
                                 Width="200"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 HorizontalAlignment="Left"
                                 Style="{StaticResource DefComboBox}" />
                             <TextBlock
                                 Grid.Row="1"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbMtu}" />
@@ -1229,13 +862,13 @@
                                 Grid.Row="1"
                                 Grid.Column="1"
                                 Width="200"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 HorizontalAlignment="Left"
                                 Style="{StaticResource DefTextBox}" />
                             <TextBlock
                                 Grid.Row="2"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="Seed" />
@@ -1244,7 +877,7 @@
                                 Grid.Row="2"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 HorizontalAlignment="Left"
                                 Style="{StaticResource DefTextBox}" />
                         </Grid>
@@ -1262,7 +895,7 @@
                             <TextBlock
                                 Grid.Row="0"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TransportHeaderType4}" />
@@ -1271,12 +904,12 @@
                                 Grid.Row="0"
                                 Grid.Column="1"
                                 Width="200"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefComboBox}" />
                             <TextBlock
                                 Grid.Row="1"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TransportRequestHostTip5}" />
@@ -1285,12 +918,12 @@
                                 Grid.Row="1"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                             <TextBlock
                                 Grid.Row="2"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TransportPathTip4}" />
@@ -1299,7 +932,7 @@
                                 Grid.Row="2"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                         </Grid>
 
@@ -1315,7 +948,7 @@
                             <TextBlock
                                 Grid.Row="0"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbHost}" />
@@ -1324,12 +957,12 @@
                                 Grid.Row="0"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                             <TextBlock
                                 Grid.Row="1"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbPath}" />
@@ -1338,7 +971,7 @@
                                 Grid.Row="1"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                         </Grid>
 
@@ -1354,7 +987,7 @@
                             <TextBlock
                                 Grid.Row="0"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbHost}" />
@@ -1363,12 +996,12 @@
                                 Grid.Row="0"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                             <TextBlock
                                 Grid.Row="1"
                                 Grid.Column="0"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource ToolbarTextBlock}"
                                 Text="{x:Static resx:ResUI.TbPath}" />
@@ -1377,7 +1010,7 @@
                                 Grid.Row="1"
                                 Grid.Column="1"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 Style="{StaticResource DefTextBox}" />
                         </Grid>
                     </Grid>
@@ -1391,7 +1024,7 @@
                     <TextBlock
                         Grid.Row="0"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbFinalmask}" />
@@ -1406,7 +1039,7 @@
                             <TextBox
                                 x:Name="txtFinalmask"
                                 Width="400"
-                                Margin="{StaticResource Margin4}"
+                                Margin="4"
                                 AcceptsReturn="True"
                                 HorizontalScrollBarVisibility="Auto"
                                 MaxLines="8"
@@ -1439,7 +1072,7 @@
                     <TextBlock
                         Grid.Row="0"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbStreamSecurity}" />
@@ -1448,7 +1081,7 @@
                         Grid.Row="0"
                         Grid.Column="1"
                         Width="200"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         Style="{StaticResource DefComboBox}" />
                 </Grid>
                 <Grid
@@ -1474,7 +1107,7 @@
                     <TextBlock
                         Grid.Row="1"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbSNI}" />
@@ -1483,14 +1116,14 @@
                         Grid.Row="1"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
 
                     <TextBlock
                         Grid.Row="2"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbFingerprint}" />
@@ -1499,14 +1132,14 @@
                         Grid.Row="2"
                         Grid.Column="1"
                         Width="200"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         IsEditable="True"
                         Style="{StaticResource DefComboBox}" />
 
                     <TextBlock
                         Grid.Row="3"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbAlpn}" />
@@ -1515,13 +1148,13 @@
                         Grid.Row="3"
                         Grid.Column="1"
                         Width="200"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         Style="{StaticResource DefComboBox}" />
 
                     <TextBlock
                         Grid.Row="4"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbAllowInsecure}" />
@@ -1529,13 +1162,13 @@
                         x:Name="togAllowInsecure"
                         Grid.Row="4"
                         Grid.Column="1"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left" />
 
                     <TextBlock
                         Grid.Row="5"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbEchConfigList}" />
@@ -1544,14 +1177,14 @@
                         Grid.Row="5"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
 
                     <TextBlock
                         Grid.Row="6"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbVerifyPeerCertByName}" />
@@ -1560,14 +1193,14 @@
                         Grid.Row="6"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
 
                     <TextBlock
                         Grid.Row="7"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbCertPinning}" />
@@ -1578,7 +1211,7 @@
                         Orientation="Horizontal">
                         <TextBlock
                             x:Name="labCertPinning"
-                            Margin="{StaticResource Margin4}"
+                            Margin="4"
                             VerticalAlignment="Center"
                             Style="{StaticResource ToolbarTextBlock}" />
                         <materialDesign:PopupBox
@@ -1589,7 +1222,7 @@
                             <StackPanel>
                                 <TextBlock
                                     Width="400"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     VerticalAlignment="Center"
                                     Style="{StaticResource ToolbarTextBlock}"
                                     Text="{x:Static resx:ResUI.TbCertPinningTips}"
@@ -1597,18 +1230,16 @@
                                 <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                                     <Button
                                         x:Name="btnFetchCert"
-                                        Margin="{StaticResource MarginLeftRight4}"
-                                        Content="{x:Static resx:ResUI.TbFetchCert}"
-                                        Style="{StaticResource DefButton}" />
+                                        Margin="4,0"
+                                        Content="{x:Static resx:ResUI.TbFetchCert}" />
                                     <Button
                                         x:Name="btnFetchCertChain"
-                                        Margin="{StaticResource MarginLeftRight4}"
-                                        Content="{x:Static resx:ResUI.TbFetchCertChain}"
-                                        Style="{StaticResource DefButton}" />
+                                        Margin="4,0"
+                                        Content="{x:Static resx:ResUI.TbFetchCertChain}" />
                                 </StackPanel>
                                 <TextBlock
                                     Width="400"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     VerticalAlignment="Center"
                                     Style="{StaticResource ToolbarTextBlock}"
                                     TextWrapping="Wrap">
@@ -1618,12 +1249,12 @@
                                 <TextBox
                                     x:Name="txtCertSha256Pinning"
                                     Width="400"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     HorizontalAlignment="Left"
                                     Style="{StaticResource DefTextBox}" />
                                 <TextBlock
                                     Width="400"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     VerticalAlignment="Center"
                                     Style="{StaticResource ToolbarTextBlock}"
                                     Text="{x:Static resx:ResUI.TbFullCertTips}"
@@ -1631,7 +1262,7 @@
                                 <TextBox
                                     x:Name="txtCert"
                                     Width="400"
-                                    Margin="{StaticResource Margin4}"
+                                    Margin="4"
                                     AcceptsReturn="True"
                                     HorizontalScrollBarVisibility="Auto"
                                     MaxLines="18"
@@ -1663,7 +1294,7 @@
                     <TextBlock
                         Grid.Row="0"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbSNI}" />
@@ -1672,14 +1303,14 @@
                         Grid.Row="0"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
 
                     <TextBlock
                         Grid.Row="1"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbFingerprint}" />
@@ -1688,14 +1319,14 @@
                         Grid.Row="1"
                         Grid.Column="1"
                         Width="200"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         IsEditable="True"
                         Style="{StaticResource DefComboBox}" />
 
                     <TextBlock
                         Grid.Row="2"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbPublicKey}" />
@@ -1704,14 +1335,14 @@
                         Grid.Row="2"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
 
                     <TextBlock
                         Grid.Row="3"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbShortId}" />
@@ -1720,14 +1351,14 @@
                         Grid.Row="3"
                         Grid.Column="1"
                         Width="200"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
 
                     <TextBlock
                         Grid.Row="4"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbSpiderX}" />
@@ -1736,14 +1367,14 @@
                         Grid.Row="4"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
 
                     <TextBlock
                         Grid.Row="5"
                         Grid.Column="0"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarTextBlock}"
                         Text="{x:Static resx:ResUI.TbMldsa65Verify}" />
@@ -1752,7 +1383,7 @@
                         Grid.Row="5"
                         Grid.Column="1"
                         Width="400"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         Style="{StaticResource DefTextBox}" />
                 </Grid>
@@ -1762,5 +1393,23 @@
                     Style="{DynamicResource MaterialDesignSeparator}" />
             </Grid>
         </ScrollViewer>
-    </DockPanel>
+
+        <StackPanel
+            Margin="0,0,0,2"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnSave"
+                Width="100"
+                Content="{x:Static resx:ResUI.TbConfirm}"
+                IsDefault="True" />
+            <Button
+                x:Name="btnCancel"
+                Width="100"
+                Margin="4,0,0,0"
+                Content="{x:Static resx:ResUI.TbCancel}"
+                IsCancel="true" />
+        </StackPanel>
+    </Grid>
 </base:WindowBase>

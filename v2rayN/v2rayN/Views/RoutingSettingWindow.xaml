@@ -1,4 +1,4 @@
-<base:WindowBase
+﻿<base:WindowBase
     x:Class="v2rayN.Views.RoutingSettingWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -33,7 +33,7 @@
                 <Button x:Name="menuRoutingAdvancedAdd2">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon
-                            Margin="{StaticResource MarginRight8}"
+                            Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Kind="Plus" />
                         <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuRoutingAdvancedAdd}" />
@@ -42,7 +42,7 @@
                 <Button x:Name="menuRoutingAdvancedImportRules2">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon
-                            Margin="{StaticResource MarginRight8}"
+                            Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Kind="Import" />
                         <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuRoutingAdvancedImportRules}" />
@@ -51,61 +51,36 @@
             </ToolBar>
         </ToolBarTray>
 
-        <Grid Margin="{StaticResource Margin8}" DockPanel.Dock="Top">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <StackPanel Margin="32" DockPanel.Dock="Top">
+            <base:SettingItem>
+                <TextBlock VerticalAlignment="Center" Style="{StaticResource SettingTitle}">
+                    <Hyperlink Click="linkdomainStrategy_Click">
+                        <TextBlock Text="{x:Static resx:ResUI.TbdomainStrategy}" />
+                        <materialDesign:PackIcon Kind="Link" />
+                    </Hyperlink>
+                </TextBlock>
+                <ComboBox x:Name="cmbdomainStrategy" Style="{StaticResource SettingComboBox}" />
+            </base:SettingItem>
 
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Style="{StaticResource ToolbarTextBlock}">
-                <Hyperlink Click="linkdomainStrategy_Click">
-                    <TextBlock Text="{x:Static resx:ResUI.TbdomainStrategy}" />
-                    <materialDesign:PackIcon Kind="Link" />
-                </Hyperlink>
-            </TextBlock>
-            <ComboBox
-                x:Name="cmbdomainStrategy"
-                Grid.Row="0"
-                Grid.Column="1"
-                Width="300"
-                Margin="{StaticResource Margin4}"
-                Style="{StaticResource DefComboBox}" />
+            <Separator Style="{StaticResource SettingSeparator}" />
 
-            <TextBlock
-                Grid.Row="1"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Style="{StaticResource ToolbarTextBlock}">
-                <Hyperlink Click="linkdomainStrategy4Singbox_Click">
-                    <TextBlock Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
-                    <materialDesign:PackIcon Kind="Link" />
-                </Hyperlink>
-            </TextBlock>
-            <ComboBox
-                x:Name="cmbdomainStrategy4Singbox"
-                Grid.Row="1"
-                Grid.Column="1"
-                Width="300"
-                Margin="{StaticResource Margin4}"
-                Style="{StaticResource DefComboBox}" />
-        </Grid>
+            <base:SettingItem>
+                <TextBlock VerticalAlignment="Center" Style="{StaticResource SettingTitle}">
+                    <Hyperlink Click="linkdomainStrategy4Singbox_Click">
+                        <TextBlock Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
+                        <materialDesign:PackIcon Kind="Link" />
+                    </Hyperlink>
+                </TextBlock>
+                <ComboBox x:Name="cmbdomainStrategy4Singbox" Style="{StaticResource SettingComboBox}" />
+            </base:SettingItem>
+        </StackPanel>
 
         <TabControl x:Name="tabAdvanced">
             <TabItem HorizontalAlignment="Left" Header="{x:Static resx:ResUI.TbRoutingTabRuleList}">
                 <DataGrid
                     x:Name="lstRoutings"
-                    AutoGenerateColumns="False"
                     materialDesign:DataGridAssist.CornerRadius="0"
+                    AutoGenerateColumns="False"
                     BorderThickness="0,1,0,0"
                     CanUserAddRows="False"
                     CanUserResizeRows="False"

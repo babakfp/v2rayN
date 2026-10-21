@@ -1,4 +1,4 @@
-<base:WindowBase
+﻿<base:WindowBase
     x:Class="v2rayN.Views.RoutingRuleSettingWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -28,7 +28,7 @@
                 <Button x:Name="menuRuleAdd">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon
-                            Margin="{StaticResource MarginRight8}"
+                            Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Kind="Plus" />
                         <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuRuleAdd}" />
@@ -37,7 +37,7 @@
                 <Button x:Name="menuImportRulesFromFile">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon
-                            Margin="{StaticResource MarginRight8}"
+                            Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Kind="Import" />
                         <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuImportRulesFromFile}" />
@@ -46,7 +46,7 @@
                 <Button x:Name="menuImportRulesFromClipboard">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon
-                            Margin="{StaticResource MarginRight8}"
+                            Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Kind="Import" />
                         <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuImportRulesFromClipboard}" />
@@ -55,7 +55,7 @@
                 <Button x:Name="menuImportRulesFromUrl">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon
-                            Margin="{StaticResource MarginRight8}"
+                            Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Kind="Import" />
                         <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuImportRulesFromUrl}" />
@@ -65,7 +65,7 @@
         </ToolBarTray>
 
         <StackPanel
-            Margin="{StaticResource Margin8}"
+            Margin="8"
             HorizontalAlignment="Right"
             DockPanel.Dock="Bottom"
             Orientation="Horizontal">
@@ -73,176 +73,112 @@
                 x:Name="btnSave"
                 Width="100"
                 Content="{x:Static resx:ResUI.TbConfirm}"
-                IsDefault="True"
-                Style="{StaticResource DefButton}" />
+                IsDefault="True" />
             <Button
                 x:Name="btnCancel"
                 Width="100"
-                Margin="{StaticResource MarginLeftRight8}"
+                Margin="8,0"
                 Content="{x:Static resx:ResUI.TbCancel}"
-                IsCancel="true"
-                Style="{StaticResource DefButton}" />
+                IsCancel="true" />
         </StackPanel>
 
-        <Grid Margin="{StaticResource Margin8}" DockPanel.Dock="Top">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Style="{StaticResource ToolbarTextBlock}"
-                Text="{x:Static resx:ResUI.LvRemarks}" />
-            <StackPanel
-                Grid.Row="0"
-                Grid.Column="1"
-                Orientation="Horizontal">
+        <StackPanel Margin="32" DockPanel.Dock="Top">
+            <base:SettingItem>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBox
+                        x:Name="txtRemarks"
+                        Width="300"
+                        AcceptsReturn="True"
+                        Style="{StaticResource SettingTextBox}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Margin="8,0"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource SettingTitle}"
+                        Text="{x:Static resx:ResUI.LvSort}" />
+                    <TextBox
+                        x:Name="txtSort"
+                        Width="100"
+                        AcceptsReturn="True"
+                        Style="{StaticResource SettingTextBox}" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvRemarks}" />
+            </base:SettingItem>
 
+            <Separator Style="{StaticResource SettingSeparator}" />
+
+            <base:SettingItem>
+                <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbdomainStrategy}" />
+                <ComboBox x:Name="cmbdomainStrategy" Style="{StaticResource SettingComboBox}" />
+            </base:SettingItem>
+
+            <Separator Style="{StaticResource SettingSeparator}" />
+
+            <base:SettingItem>
+                <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
+                <ComboBox x:Name="cmbdomainStrategy4Singbox" Style="{StaticResource SettingComboBox}" />
+            </base:SettingItem>
+
+            <Separator Style="{StaticResource SettingSeparator}" />
+
+            <base:SettingItem>
+                <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvUrl}" />
                 <TextBox
-                    x:Name="txtRemarks"
-                    Grid.Row="0"
-                    Grid.Column="1"
-                    Width="300"
-                    Margin="{StaticResource Margin4}"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Center"
+                    x:Name="txtUrl"
+                    Width="600"
                     AcceptsReturn="True"
-                    Style="{StaticResource DefTextBox}"
+                    Style="{StaticResource SettingTextBox}"
                     TextWrapping="Wrap" />
+            </base:SettingItem>
 
-                <TextBlock
-                    Margin="{StaticResource Margin4}"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource ToolbarTextBlock}"
-                    Text="{x:Static resx:ResUI.LvSort}" />
-                <TextBox
-                    x:Name="txtSort"
-                    Width="100"
-                    Margin="{StaticResource Margin4}"
-                    HorizontalAlignment="Left"
-                    AcceptsReturn="True"
-                    Style="{StaticResource DefTextBox}" />
-            </StackPanel>
+            <Separator Style="{StaticResource SettingSeparator}" />
 
-            <TextBlock
-                Grid.Row="1"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Style="{StaticResource ToolbarTextBlock}"
-                Text="{x:Static resx:ResUI.TbdomainStrategy}" />
-            <StackPanel
-                Grid.Row="1"
-                Grid.Column="1"
-                Orientation="Horizontal">
-                <ComboBox
-                    x:Name="cmbdomainStrategy"
-                    Width="200"
-                    Margin="{StaticResource Margin4}"
-                    Style="{StaticResource DefComboBox}" />
-                <TextBlock
-                    Margin="{StaticResource Margin4}"
-                    VerticalAlignment="Center"
-                    Style="{StaticResource ToolbarTextBlock}"
-                    Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
-                <ComboBox
-                    x:Name="cmbdomainStrategy4Singbox"
-                    Width="200"
-                    Margin="{StaticResource Margin4}"
-                    Style="{StaticResource DefComboBox}" />
-            </StackPanel>
+            <base:SettingItem>
+                <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvCustomIcon}" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBox
+                        x:Name="txtCustomIcon"
+                        Width="600"
+                        AcceptsReturn="True"
+                        Style="{StaticResource SettingTextBox}"
+                        TextWrapping="Wrap" />
+                    <Button
+                        x:Name="btnBrowseCustomIcon"
+                        Margin="4,0"
+                        Content="{x:Static resx:ResUI.TbBrowse}" />
+                </StackPanel>
+            </base:SettingItem>
 
-            <TextBlock
-                Grid.Row="2"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Style="{StaticResource ToolbarTextBlock}"
-                Text="{x:Static resx:ResUI.LvUrl}" />
-            <TextBox
-                x:Name="txtUrl"
-                Grid.Row="2"
-                Grid.Column="1"
-                Width="600"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                AcceptsReturn="True"
-                Style="{StaticResource DefTextBox}"
-                TextWrapping="Wrap" />
+            <Separator Style="{StaticResource SettingSeparator}" />
 
-            <TextBlock
-                Grid.Row="3"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Style="{StaticResource ToolbarTextBlock}"
-                Text="{x:Static resx:ResUI.LvCustomIcon}" />
-            <TextBox
-                x:Name="txtCustomIcon"
-                Grid.Row="3"
-                Grid.Column="1"
-                Width="600"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                AcceptsReturn="True"
-                Style="{StaticResource DefTextBox}"
-                TextWrapping="Wrap" />
-            <Button
-                x:Name="btnBrowseCustomIcon"
-                Grid.Row="3"
-                Grid.Column="2"
-                Margin="{StaticResource MarginLeftRight4}"
-                Content="{x:Static resx:ResUI.TbBrowse}"
-                Style="{StaticResource DefButton}" />
-
-            <TextBlock
-                Grid.Row="4"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Style="{StaticResource ToolbarTextBlock}">
-                <Hyperlink Click="linkCustomRulesetPath4Singbox">
-                    <TextBlock Text="{x:Static resx:ResUI.LvCustomRulesetPath4Singbox}" />
-                    <materialDesign:PackIcon Kind="Link" />
-                </Hyperlink>
-            </TextBlock>
-            <TextBox
-                x:Name="txtCustomRulesetPath4Singbox"
-                Grid.Row="4"
-                Grid.Column="1"
-                Width="600"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                AcceptsReturn="True"
-                Style="{StaticResource DefTextBox}"
-                TextWrapping="Wrap" />
-            <Button
-                x:Name="btnBrowseCustomRulesetPath4Singbox"
-                Grid.Row="4"
-                Grid.Column="2"
-                Margin="{StaticResource MarginLeftRight4}"
-                Content="{x:Static resx:ResUI.TbBrowse}"
-                Style="{StaticResource DefButton}" />
-        </Grid>
+            <base:SettingItem>
+                <TextBlock Style="{StaticResource SettingTitle}">
+                    <Hyperlink Click="linkCustomRulesetPath4Singbox">
+                        <TextBlock Text="{x:Static resx:ResUI.LvCustomRulesetPath4Singbox}" />
+                        <materialDesign:PackIcon Kind="Link" />
+                    </Hyperlink>
+                </TextBlock>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBox
+                        x:Name="txtCustomRulesetPath4Singbox"
+                        Width="600"
+                        AcceptsReturn="True"
+                        Style="{StaticResource SettingTextBox}"
+                        TextWrapping="Wrap" />
+                    <Button
+                        x:Name="btnBrowseCustomRulesetPath4Singbox"
+                        Margin="4,0"
+                        Content="{x:Static resx:ResUI.TbBrowse}" />
+                </StackPanel>
+            </base:SettingItem>
+        </StackPanel>
 
         <TabControl x:Name="tabAdvanced">
             <TabItem HorizontalAlignment="Left" Header="{x:Static resx:ResUI.menuRuleList}">
                 <DataGrid
                     x:Name="lstRules"
-                    AutoGenerateColumns="False"
                     materialDesign:DataGridAssist.CornerRadius="0"
+                    AutoGenerateColumns="False"
                     BorderThickness="0,1,0,1"
                     CanUserAddRows="False"
                     CanUserResizeRows="False"

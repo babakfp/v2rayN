@@ -1,4 +1,4 @@
-<reactiveui:ReactiveUserControl
+﻿<reactiveui:ReactiveUserControl
     x:Class="v2rayN.Views.StatusBarView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -17,12 +17,12 @@
     <Grid>
         <materialDesign:ColorZone
             Height="auto"
-            Margin="{StaticResource Margin4}"
+            Margin="4"
             Mode="Standard">
             <DockPanel>
                 <StackPanel
                     x:Name="spSpeedDisplay"
-                    Margin="{StaticResource MarginLeftRight8}"
+                    Margin="8,0"
                     VerticalAlignment="Center"
                     DockPanel.Dock="Right">
                     <TextBlock
@@ -38,7 +38,7 @@
 
                 <StackPanel
                     Width="Auto"
-                    Margin="{StaticResource MarginLeftRight8}"
+                    Margin="8,0"
                     VerticalAlignment="Center"
                     DockPanel.Dock="Left">
                     <TextBlock x:Name="txtInboundDisplay" Style="{StaticResource StatusbarItem}" />
@@ -49,32 +49,32 @@
                 <StackPanel
                     x:Name="spEnableTun"
                     Width="Auto"
-                    Margin="{StaticResource MarginLeftRight8}"
+                    Margin="8,0"
                     VerticalAlignment="Center"
                     DockPanel.Dock="Left"
                     Orientation="Horizontal">
                     <TextBlock
-                        Margin="{StaticResource MarginLeftRight8}"
+                        Margin="8,0"
                         VerticalAlignment="Center"
                         Style="{StaticResource StatusbarItem}"
                         Text="{x:Static resx:ResUI.TbEnableTunAs}" />
                     <ToggleButton
                         x:Name="togEnableTun"
-                        Margin="{StaticResource Margin4}"
+                        Margin="4"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
                         AutomationProperties.Name="{x:Static resx:ResUI.TbEnableTunAs}" />
                 </StackPanel>
 
                 <StackPanel
-                    Margin="{StaticResource MarginLeftRight8}"
+                    Margin="8,0"
                     VerticalAlignment="Center"
                     DockPanel.Dock="Left"
                     Orientation="Horizontal">
                     <ComboBox
                         x:Name="cmbSystemProxy"
                         Width="160"
-                        Margin="{StaticResource MarginLeftRight8}"
+                        Margin="8,0"
                         materialDesign:HintAssist.Hint="{x:Static resx:ResUI.menuSystemproxy}"
                         AutomationProperties.Name="{x:Static resx:ResUI.menuSystemproxy}"
                         FontSize="{DynamicResource StdFontSize}"
@@ -88,7 +88,7 @@
                     <ComboBox
                         x:Name="cmbRoutings2"
                         Width="160"
-                        Margin="{StaticResource MarginLeftRight8}"
+                        Margin="8,0"
                         materialDesign:HintAssist.Hint="{x:Static resx:ResUI.menuRouting}"
                         AutomationProperties.Name="{x:Static resx:ResUI.menuRouting}"
                         DisplayMemberPath="Remarks"
@@ -96,7 +96,7 @@
                         Style="{StaticResource MaterialDesignFloatingHintComboBox}" />
                 </StackPanel>
 
-                <StackPanel Margin="{StaticResource MarginLeftRight8}" VerticalAlignment="Center">
+                <StackPanel Margin="8,0" VerticalAlignment="Center">
                     <TextBlock x:Name="txtRunningServerDisplay" Style="{StaticResource StatusbarItem}" />
                     <Border Margin="1" />
                     <TextBlock x:Name="txtRunningInfoDisplay" Style="{StaticResource StatusbarItem}" />
@@ -119,13 +119,14 @@
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon
                                     x:Name="menuSystemProxyClear2"
-                                    Margin="{StaticResource MarginRight8}"
+                                    Margin="0,0,8,0"
                                     VerticalAlignment="Center"
                                     Kind="Check" />
                                 <TextBlock Text="{x:Static resx:ResUI.menuSystemProxyClear}" />
                             </StackPanel>
                         </MenuItem.Header>
                     </MenuItem>
+
                     <MenuItem
                         x:Name="menuSystemProxySet"
                         Height="{StaticResource MenuItemHeight}"
@@ -134,13 +135,14 @@
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon
                                     x:Name="menuSystemProxySet2"
-                                    Margin="{StaticResource MarginRight8}"
+                                    Margin="0,0,8,0"
                                     VerticalAlignment="Center"
                                     Kind="Check" />
                                 <TextBlock Text="{x:Static resx:ResUI.menuSystemProxySet}" />
                             </StackPanel>
                         </MenuItem.Header>
                     </MenuItem>
+
                     <MenuItem
                         x:Name="menuSystemProxyNothing"
                         Height="{StaticResource MenuItemHeight}"
@@ -149,13 +151,14 @@
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon
                                     x:Name="menuSystemProxyNothing2"
-                                    Margin="{StaticResource MarginRight8}"
+                                    Margin="0,0,8,0"
                                     VerticalAlignment="Center"
                                     Kind="Check" />
                                 <TextBlock Text="{x:Static resx:ResUI.menuSystemProxyNothing}" />
                             </StackPanel>
                         </MenuItem.Header>
                     </MenuItem>
+
                     <MenuItem
                         x:Name="menuSystemProxyPac"
                         Height="{StaticResource MenuItemHeight}"
@@ -164,14 +167,16 @@
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon
                                     x:Name="menuSystemProxyPac2"
-                                    Margin="{StaticResource MarginRight8}"
+                                    Margin="0,0,8,0"
                                     VerticalAlignment="Center"
                                     Kind="Check" />
                                 <TextBlock Text="{x:Static resx:ResUI.menuSystemProxyPac}" />
                             </StackPanel>
                         </MenuItem.Header>
                     </MenuItem>
-                    <Separator x:Name="sepRoutings" />
+
+                    <Separator Margin="0,8,0,0" Opacity="0.1" />
+
                     <MenuItem
                         x:Name="menuRoutings"
                         Height="Auto"
@@ -181,35 +186,52 @@
                                 <ComboBox
                                     x:Name="cmbRoutings"
                                     MaxWidth="300"
-                                    materialDesign:TextFieldAssist.TextFieldCornerRadius="0"
+                                    Margin="-32,0"
+                                    Padding="50,16,16,16"
                                     materialDesign:HintAssist.Hint="{x:Static resx:ResUI.menuRouting}"
+                                    materialDesign:HintAssist.IsFloating="False"
+                                    materialDesign:TextFieldAssist.OutlinedBorderActiveThickness="0"
+                                    materialDesign:TextFieldAssist.TextFieldCornerRadius="0"
                                     AutomationProperties.Name="{x:Static resx:ResUI.menuRouting}"
+                                    BorderThickness="0"
                                     DisplayMemberPath="Remarks"
                                     FontSize="{DynamicResource StdFontSize}"
-                                    Style="{StaticResource MaterialDesignFilledComboBox}" />
+                                    Style="{StaticResource MaterialDesignOutlinedComboBox}" />
                             </DockPanel>
                         </MenuItem.Header>
                     </MenuItem>
-                    <MenuItem Height="Auto" AutomationProperties.Name="{x:Static resx:ResUI.menuServers}">
+
+                    <MenuItem
+                        x:Name="menuServers"
+                        Height="Auto"
+                        AutomationProperties.Name="{x:Static resx:ResUI.menuServers}">
                         <MenuItem.Header>
                             <DockPanel>
                                 <ComboBox
                                     x:Name="cmbServers"
                                     MaxWidth="300"
-                                    materialDesign:TextFieldAssist.TextFieldCornerRadius="0"
+                                    Margin="-32,0"
+                                    Padding="50,16,16,16"
                                     materialDesign:HintAssist.Hint="{x:Static resx:ResUI.menuServers}"
+                                    materialDesign:HintAssist.IsFloating="False"
+                                    materialDesign:TextFieldAssist.OutlinedBorderActiveThickness="0"
+                                    materialDesign:TextFieldAssist.TextFieldCornerRadius="0"
                                     AutomationProperties.Name="{x:Static resx:ResUI.menuServers}"
+                                    BorderThickness="0"
                                     DisplayMemberPath="Text"
                                     FontSize="{DynamicResource StdFontSize}"
-                                    Style="{StaticResource MaterialDesignFilledComboBox}" />
+                                    Style="{StaticResource MaterialDesignOutlinedComboBox}" />
                             </DockPanel>
                         </MenuItem.Header>
                     </MenuItem>
-                    <Separator />
+
+                    <Separator Margin="0,0,0,8" Opacity="0.1" />
+
                     <MenuItem
                         x:Name="menuAddServerViaClipboard2"
                         Height="{StaticResource MenuItemHeight}"
                         Header="{x:Static resx:ResUI.menuAddServerViaClipboard}" />
+
                     <MenuItem
                         x:Name="menuAddServerViaScan2"
                         Height="{StaticResource MenuItemHeight}"
@@ -222,12 +244,16 @@
                         x:Name="menuSubUpdateViaProxy2"
                         Height="{StaticResource MenuItemHeight}"
                         Header="{x:Static resx:ResUI.menuSubUpdateViaProxy}" />
-                    <Separator />
+
+                    <Separator Margin="0,8" Opacity="0.1" />
+
                     <MenuItem
                         x:Name="menuCopyProxyCmdToClipboard"
                         Height="{StaticResource MenuItemHeight}"
                         Header="{x:Static resx:ResUI.menuCopyProxyCmdToClipboard}" />
-                    <Separator />
+
+                    <Separator Margin="0,8" Opacity="0.1" />
+
                     <MenuItem
                         x:Name="menuExit"
                         Height="{StaticResource MenuItemHeight}"

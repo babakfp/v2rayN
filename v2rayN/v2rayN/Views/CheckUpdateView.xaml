@@ -1,4 +1,4 @@
-<reactiveui:ReactiveUserControl
+﻿<reactiveui:ReactiveUserControl
     x:Class="v2rayN.Views.CheckUpdateView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -15,45 +15,42 @@
     Style="{StaticResource ViewGlobal}"
     mc:Ignorable="d">
 
-    <DockPanel Margin="{StaticResource Margin8}">
+    <DockPanel Margin="8">
         <StackPanel
-            Margin="{StaticResource Margin8}"
+            Margin="8,16,8,8"
             HorizontalAlignment="Right"
             DockPanel.Dock="Bottom"
             Orientation="Horizontal">
 
             <TextBlock
-                Margin="{StaticResource Margin8}"
                 VerticalAlignment="Center"
                 Style="{StaticResource ToolbarTextBlock}"
                 Text="{x:Static resx:ResUI.TbSettingsEnableUpdateViaProxy}" />
             <ToggleButton
                 x:Name="togEnableUpdateViaProxy"
-                Margin="{StaticResource Margin8}"
+                Margin="8,0,0,0"
                 HorizontalAlignment="Left" />
 
             <TextBlock
-                Margin="{StaticResource Margin8}"
+                Margin="32,0,0,0"
                 VerticalAlignment="Center"
                 Style="{StaticResource ToolbarTextBlock}"
                 Text="{x:Static resx:ResUI.TbSettingsEnableCheckPreReleaseUpdate}" />
             <ToggleButton
                 x:Name="togEnableCheckPreReleaseUpdate"
-                Margin="{StaticResource Margin8}"
+                Margin="8,0,0,0"
                 HorizontalAlignment="Left" />
 
             <Button
                 x:Name="btnCheckOnly"
-                Margin="{StaticResource Margin8}"
-                Content="{x:Static resx:ResUI.menuCheckOnly}"
-                Style="{StaticResource DefButton}" />
+                Margin="32,0,0,0"
+                Content="{x:Static resx:ResUI.menuCheckOnly}" />
 
             <Button
                 x:Name="btnCheckUpdate"
-                Margin="{StaticResource Margin8}"
+                Margin="8,0,0,0"
                 Content="{x:Static resx:ResUI.menuCheckUpdate}"
-                IsDefault="True"
-                Style="{StaticResource DefButton}" />
+                IsDefault="True" />
         </StackPanel>
 
         <StackPanel>
@@ -68,9 +65,7 @@
                 </ListView.ItemsPanel>
                 <ListView.ItemTemplate>
                     <DataTemplate>
-                        <Border
-                            Padding="16,8"
-                            VerticalAlignment="Center">
+                        <Border Padding="16,8" VerticalAlignment="Center">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -88,10 +83,12 @@
                                     IsChecked="{Binding IsSelected}" />
                                 <TextBlock
                                     Grid.Column="1"
+                                    VerticalAlignment="Center"
                                     Style="{StaticResource ListItemTitle}"
                                     Text="{Binding CoreTypeForStorage}" />
                                 <TextBlock
                                     Grid.Column="2"
+                                    VerticalAlignment="Center"
                                     Style="{StaticResource ListItemSubTitle}"
                                     Text="{Binding Remarks}"
                                     TextWrapping="WrapWithOverflow" />

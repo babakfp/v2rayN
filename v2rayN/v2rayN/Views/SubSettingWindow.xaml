@@ -1,4 +1,4 @@
-<base:WindowBase
+﻿<base:WindowBase
     x:Class="v2rayN.Views.SubSettingWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -33,7 +33,7 @@
                     <Button x:Name="menuSubAdd">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
-                                Margin="{StaticResource MarginRight8}"
+                                Margin="0,0,8,0"
                                 VerticalAlignment="Center"
                                 Kind="Plus" />
                             <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuSubAdd}" />
@@ -42,7 +42,7 @@
                     <Button x:Name="menuSubDelete">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
-                                Margin="{StaticResource MarginRight8}"
+                                Margin="0,0,8,0"
                                 VerticalAlignment="Center"
                                 Kind="Delete" />
                             <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuSubDelete}" />
@@ -51,7 +51,7 @@
                     <Button x:Name="menuSubEdit">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
-                                Margin="{StaticResource MarginRight8}"
+                                Margin="0,0,8,0"
                                 VerticalAlignment="Center"
                                 Kind="Edit" />
                             <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuSubEdit}" />
@@ -60,7 +60,7 @@
                     <Button x:Name="menuSubShare">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
-                                Margin="{StaticResource MarginRight8}"
+                                Margin="0,0,8,0"
                                 VerticalAlignment="Center"
                                 Kind="QrcodePlus" />
                             <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuSubShare}" />
@@ -69,7 +69,7 @@
                     <Button x:Name="menuClose" IsCancel="True">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon
-                                Margin="{StaticResource MarginRight8}"
+                                Margin="0,0,8,0"
                                 VerticalAlignment="Center"
                                 Kind="Close" />
                             <TextBlock Style="{StaticResource ToolbarTextBlock}" Text="{x:Static resx:ResUI.menuClose}" />
@@ -80,8 +80,8 @@
 
             <DataGrid
                 x:Name="lstSubscription"
-                AutoGenerateColumns="False"
                 materialDesign:DataGridAssist.CornerRadius="0"
+                AutoGenerateColumns="False"
                 BorderThickness="0,1,0,0"
                 CanUserAddRows="False"
                 CanUserResizeRows="False"

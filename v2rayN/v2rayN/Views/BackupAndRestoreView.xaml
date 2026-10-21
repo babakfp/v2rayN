@@ -1,7 +1,8 @@
-<reactiveui:ReactiveUserControl
+﻿<reactiveui:ReactiveUserControl
     x:Class="v2rayN.Views.BackupAndRestoreView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:v2rayN.Base"
     xmlns:converters="clr-namespace:v2rayN.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
@@ -21,225 +22,122 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
-    <DockPanel Margin="{StaticResource Margin8}">
-        <DockPanel Margin="{StaticResource Margin8}" DockPanel.Dock="Bottom">
+    <DockPanel Margin="8">
+        <DockPanel Margin="8" DockPanel.Dock="Bottom">
             <TextBlock
                 x:Name="txtMsg"
-                Margin="{StaticResource Margin8}"
+                Margin="8"
                 HorizontalAlignment="Left"
                 Style="{StaticResource ToolbarTextBlock}" />
         </DockPanel>
 
         <StackPanel>
-            <materialDesign:Card Width="Auto" Margin="{StaticResource Margin8}">
-                <Grid Margin="{StaticResource Margin8}">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="200" />
-                    </Grid.ColumnDefinitions>
+            <materialDesign:Card Width="Auto" Margin="8">
+                <StackPanel Margin="8">
                     <TextBlock
-                        Grid.Row="0"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
+                        Margin="8"
                         Style="{StaticResource ModuleTitle}"
                         Text="{x:Static resx:ResUI.menuLocalBackupAndRestore}" />
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.menuLocalBackup}" />
-                    <Button
-                        x:Name="menuLocalBackup"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Content="{x:Static resx:ResUI.menuLocalBackup}"
-                        Style="{StaticResource DefButton}" />
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.menuLocalBackup}" />
+                        <Button
+                            x:Name="menuLocalBackup"
+                            Width="200"
+                            Content="{x:Static resx:ResUI.menuLocalBackup}"
+                            DockPanel.Dock="Right" />
+                    </base:SettingItem>
 
-                    <Separator
-                        Grid.Row="2"
-                        Grid.ColumnSpan="2"
-                        Style="{StaticResource MaterialDesignLightSeparator}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.menuLocalRestore}" />
-                    <Button
-                        x:Name="menuLocalRestore"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Content="{x:Static resx:ResUI.menuLocalRestore}"
-                        Style="{StaticResource DefButton}" />
-                </Grid>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.menuLocalRestore}" />
+                        <Button
+                            x:Name="menuLocalRestore"
+                            Width="200"
+                            Content="{x:Static resx:ResUI.menuLocalRestore}"
+                            DockPanel.Dock="Right" />
+                    </base:SettingItem>
+                </StackPanel>
             </materialDesign:Card>
-            <materialDesign:Card Width="Auto" Margin="{StaticResource Margin8}">
-                <Grid Margin="{StaticResource Margin8}">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="300" />
-                        <ColumnDefinition Width="200" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            Margin="{StaticResource Margin8}"
-                            Style="{StaticResource ModuleTitle}"
-                            Text="{x:Static resx:ResUI.menuRemoteBackupAndRestore}" />
-
+            <materialDesign:Card Width="Auto" Margin="8">
+                <StackPanel Margin="8">
+                    <base:SettingItem>
                         <materialDesign:PopupBox
-                            HorizontalAlignment="Right"
+                            DockPanel.Dock="Right"
                             StaysOpen="True"
                             Style="{StaticResource MaterialDesignToolForegroundPopupBox}">
-                            <StackPanel Margin="{StaticResource Margin8}">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="300" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock
-                                        Grid.Row="0"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.LvWebDavUrl}" />
-
+                            <StackPanel Width="480" Margin="8">
+                                <base:SettingItem>
+                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvWebDavUrl}" />
                                     <TextBox
                                         x:Name="txtWebDavUrl"
-                                        Grid.Row="0"
-                                        Grid.Column="1"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource DefTextBox}"
+                                        Width="300"
+                                        Style="{StaticResource SettingTextBox}"
                                         TextWrapping="Wrap" />
+                                </base:SettingItem>
 
-                                    <TextBlock
-                                        Grid.Row="1"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.LvWebDavUserName}" />
+                                <Separator Style="{StaticResource SettingSeparator}" />
 
+                                <base:SettingItem>
+                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvWebDavUserName}" />
                                     <TextBox
                                         x:Name="txtWebDavUserName"
-                                        Grid.Row="1"
-                                        Grid.Column="1"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource DefTextBox}" />
+                                        Width="300"
+                                        Style="{StaticResource SettingTextBox}" />
+                                </base:SettingItem>
 
-                                    <TextBlock
-                                        Grid.Row="2"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.LvWebDavPassword}" />
+                                <Separator Style="{StaticResource SettingSeparator}" />
 
+                                <base:SettingItem>
+                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvWebDavPassword}" />
                                     <TextBox
                                         x:Name="txtWebDavPassword"
-                                        Grid.Row="2"
-                                        Grid.Column="1"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource DefTextBox}" />
+                                        Width="300"
+                                        Style="{StaticResource SettingTextBox}" />
+                                </base:SettingItem>
 
-                                    <TextBlock
-                                        Grid.Row="3"
-                                        Grid.Column="0"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource ToolbarTextBlock}"
-                                        Text="{x:Static resx:ResUI.LvWebDavDirName}" />
+                                <Separator Style="{StaticResource SettingSeparator}" />
 
+                                <base:SettingItem>
+                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvWebDavDirName}" />
                                     <TextBox
                                         x:Name="txtWebDavDirName"
-                                        Grid.Row="3"
-                                        Grid.Column="1"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Style="{StaticResource DefTextBox}" />
-
-                                    <Button
-                                        x:Name="menuWebDavCheck"
-                                        Grid.Row="4"
-                                        Grid.Column="1"
-                                        Margin="{StaticResource Margin8}"
-                                        VerticalAlignment="Center"
-                                        Content="{x:Static resx:ResUI.LvWebDavCheck}"
-                                        Style="{StaticResource DefButton}" />
-                                </Grid>
+                                        Width="300"
+                                        Style="{StaticResource SettingTextBox}" />
+                                </base:SettingItem>
+                                <Button
+                                    x:Name="menuWebDavCheck"
+                                    Margin="0,12,0,0"
+                                    HorizontalAlignment="Right"
+                                    Content="{x:Static resx:ResUI.LvWebDavCheck}" />
                             </StackPanel>
                         </materialDesign:PopupBox>
-                    </StackPanel>
+                        <TextBlock Style="{StaticResource ModuleTitle}" Text="{x:Static resx:ResUI.menuRemoteBackupAndRestore}" />
+                    </base:SettingItem>
 
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.menuRemoteBackup}" />
-                    <Button
-                        x:Name="menuRemoteBackup"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Content="{x:Static resx:ResUI.menuRemoteBackup}"
-                        Style="{StaticResource DefButton}" />
+                    <Separator Style="{StaticResource SettingSeparator}" />
 
-                    <Separator
-                        Grid.Row="2"
-                        Grid.ColumnSpan="3"
-                        Style="{StaticResource MaterialDesignLightSeparator}" />
-                    <TextBlock
-                        Grid.Row="3"
-                        Grid.Column="0"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource ToolbarTextBlock}"
-                        Text="{x:Static resx:ResUI.menuRemoteRestore}" />
-                    <Button
-                        x:Name="menuRemoteRestore"
-                        Grid.Row="3"
-                        Grid.Column="1"
-                        Margin="{StaticResource Margin8}"
-                        VerticalAlignment="Center"
-                        Content="{x:Static resx:ResUI.menuRemoteRestore}"
-                        Style="{StaticResource DefButton}" />
-                </Grid>
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.menuRemoteBackup}" />
+                        <Button
+                            x:Name="menuRemoteBackup"
+                            Width="200"
+                            Content="{x:Static resx:ResUI.menuRemoteBackup}"
+                            DockPanel.Dock="Right" />
+                    </base:SettingItem>
+
+                    <Separator Style="{StaticResource SettingSeparator}" />
+
+                    <base:SettingItem>
+                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.menuRemoteRestore}" />
+                        <Button
+                            x:Name="menuRemoteRestore"
+                            Width="200"
+                            Content="{x:Static resx:ResUI.menuRemoteRestore}"
+                            DockPanel.Dock="Right" />
+                    </base:SettingItem>
+                </StackPanel>
             </materialDesign:Card>
         </StackPanel>
     </DockPanel>
