@@ -4114,7 +4114,7 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 Core: basic settings 的本地化字符串。
+        ///   查找类似 Core: Basic 的本地化字符串。
         /// </summary>
         public static string TbSettingsCore {
             get {
@@ -4123,7 +4123,7 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 Core: KCP settings 的本地化字符串。
+        ///   查找类似 Core: KCP 的本地化字符串。
         /// </summary>
         public static string TbSettingsCoreKcp {
             get {
@@ -4132,7 +4132,7 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 Core Type settings 的本地化字符串。
+        ///   查找类似 Core Type 的本地化字符串。
         /// </summary>
         public static string TbSettingsCoreType {
             get {
@@ -4699,7 +4699,7 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 v2rayN settings 的本地化字符串。
+        ///   查找类似 v2rayN 的本地化字符串。
         /// </summary>
         public static string TbSettingsN {
             get {
@@ -4924,7 +4924,7 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 System proxy settings 的本地化字符串。
+        ///   查找类似 System Proxy 的本地化字符串。
         /// </summary>
         public static string TbSettingsSystemproxy {
             get {
@@ -4960,9 +4960,18 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 Tun Mode settings 的本地化字符串。
+        ///   查找类似 Tun Mode 的本地化字符串。
         /// </summary>
         public static string TbSettingsTunMode {
+            get {
+                return ResourceManager.GetString("TbSettingsTunMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Tun Mode settings 的本地化字符串。
+        /// </summary>
+        public static string TunModeSettings {
             get {
                 return ResourceManager.GetString("TbSettingsTunMode", resourceCulture);
             }

@@ -670,16 +670,16 @@
     <value>Automatic update interval for Geo files (hours)</value>
   </data>
   <data name="TbSettingsCore" xml:space="preserve">
-    <value>Core: basic settings</value>
+    <value>Core: Basic</value>
   </data>
   <data name="TbCustomDnsRay" xml:space="preserve">
     <value>V2ray Custom DNS</value>
   </data>
   <data name="TbSettingsCoreKcp" xml:space="preserve">
-    <value>Core: KCP settings</value>
+    <value>Core: KCP</value>
   </data>
   <data name="TbSettingsCoreType" xml:space="preserve">
-    <value>Core Type settings</value>
+    <value>Core Type</value>
   </data>
   <data name="TbSettingsDefAllowInsecure" xml:space="preserve">
     <value>Allow Insecure</value>
@@ -724,7 +724,7 @@
     <value>Turn on Mux Multiplexing</value>
   </data>
   <data name="TbSettingsN" xml:space="preserve">
-    <value>v2rayN settings</value>
+    <value>v2rayN</value>
   </data>
   <data name="TbSettingsPass" xml:space="preserve">
     <value>Auth pass</value>
@@ -751,7 +751,7 @@
     <value>Subscription conversion URL</value>
   </data>
   <data name="TbSettingsSystemproxy" xml:space="preserve">
-    <value>System proxy settings</value>
+    <value>System Proxy</value>
   </data>
   <data name="TbSettingsTrayMenuServersLimit" xml:space="preserve">
     <value>Tray right-click menu display limit</value>
@@ -913,6 +913,9 @@
     <value>New Port for LAN</value>
   </data>
   <data name="TbSettingsTunMode" xml:space="preserve">
+    <value>Tun Mode</value>
+  </data>
+  <data name="TunModeSettings" xml:space="preserve">
     <value>Tun Mode settings</value>
   </data>
   <data name="menuMoveToGroup" xml:space="preserve">
