@@ -191,6 +191,10 @@
                 <Setter Property="Opacity" Value="0.05" />
                 <Setter Property="Margin" Value="0,16" />
             </Style>
+            <Style x:Key="SettingSpacer" TargetType="{x:Type Separator}">
+                <Setter Property="Opacity" Value="0" />
+                <Setter Property="Margin" Value="0,8" />
+            </Style>
 
             <Style
                 x:Key="ListItemTitle"

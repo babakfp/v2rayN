@@ -87,7 +87,6 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <TextBox
                         x:Name="txtRemarks"
-                        Width="300"
                         AcceptsReturn="True"
                         Style="{StaticResource SettingTextBox}"
                         TextWrapping="Wrap" />

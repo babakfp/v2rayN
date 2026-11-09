@@ -220,7 +220,6 @@ public partial class AddServerWindow
             case EConfigType.HTTP:
                 gridSocks.Visibility = Visibility.Visible;
                 tbHttpHeaders.Visibility = Visibility.Visible;
-                txtHttpHeadersJson.Visibility = Visibility.Visible;
                 break;
 
             case EConfigType.VLESS:

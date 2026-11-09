@@ -17,30 +17,13 @@
     Style="{StaticResource WindowGlobal}"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <DockPanel>
-        <StackPanel
-            Margin="4"
-            HorizontalAlignment="Center"
-            DockPanel.Dock="Bottom"
-            Orientation="Horizontal">
-            <Button
-                x:Name="btnSave"
-                Width="100"
-                Content="{x:Static resx:ResUI.TbConfirm}"
-                IsDefault="True" />
-            <Button
-                x:Name="btnCancel"
-                Width="100"
-                Margin="8,0"
-                Content="{x:Static resx:ResUI.TbCancel}"
-                IsCancel="true" />
-        </StackPanel>
+    <Grid>
         <ScrollViewer
             materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True"
             HorizontalScrollBarVisibility="Auto"
             VerticalScrollBarVisibility="Auto">
 
-            <StackPanel Margin="32">
+            <StackPanel Margin="32,32,32,96">
                 <base:SettingItem>
                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbRemarks}" />
                     <TextBox
@@ -52,21 +35,20 @@
                 <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
+                    <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbAddress}" />
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbAddress}" />
                         <Button
                             x:Name="btnBrowse"
-                            Margin="0,0,4,0"
                             Content="{x:Static resx:ResUI.TbBrowse}" />
                         <Button
                             x:Name="btnEdit"
-                            Margin="0,0,8,0"
+                            Margin="4,0,0,0"
                             Content="{x:Static resx:ResUI.TbEdit}" />
                         <TextBox
                             x:Name="txtAddress"
-                            Width="300"
+                            Margin="8,0,0,0"
                             IsReadOnly="True"
-                            Style="{StaticResource MyOutlinedTextBox}" />
+                            Style="{StaticResource SettingTextBox}" />
                     </StackPanel>
                 </base:SettingItem>
 
@@ -108,23 +90,42 @@
                         </StackPanel>
                         <TextBox
                             x:Name="txtPreSocksPort"
-                            Width="300"
                             AcceptsReturn="True"
                             Style="{StaticResource SettingTextBox}" />
                     </base:SettingItem>
                 </StackPanel>
 
                 <StackPanel x:Name="gridCustomOutbound" Visibility="Collapsed">
-                    <TextBlock
-                        Margin="0,8,0,0"
-                        Style="{StaticResource SettingDescription}"
-                        Text="{x:Static resx:ResUI.TbCustomOutboundTip}" />
                     <base:SettingItem>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SettingTitle}" Text="Sing-Box Endpoint" />
+                            <TextBlock
+                                Style="{StaticResource SettingDescription}"
+                                Text="{x:Static resx:ResUI.TbCustomOutboundTip}" />
+                        </StackPanel>
                         <ToggleButton x:Name="togSingBoxEndpoint" Style="{StaticResource SettingToggleButton}" />
-                        <TextBlock Style="{StaticResource SettingTitle}" Text="Sing-Box Endpoint" />
                     </base:SettingItem>
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>
-    </DockPanel>
+
+        <StackPanel
+            Margin="0,0,0,16"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnSave"
+                Width="100"
+                Margin="4,0"
+                Content="{x:Static resx:ResUI.TbConfirm}"
+                IsDefault="True" />
+            <Button
+                x:Name="btnCancel"
+                Width="100"
+                Margin="4,0"
+                Content="{x:Static resx:ResUI.TbCancel}"
+                IsCancel="true" />
+        </StackPanel>
+    </Grid>
 </base:WindowBase>

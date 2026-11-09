@@ -72,7 +72,6 @@
                                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvWebDavUrl}" />
                                     <TextBox
                                         x:Name="txtWebDavUrl"
-                                        Width="300"
                                         Style="{StaticResource SettingTextBox}"
                                         TextWrapping="Wrap" />
                                 </base:SettingItem>
@@ -83,7 +82,6 @@
                                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvWebDavUserName}" />
                                     <TextBox
                                         x:Name="txtWebDavUserName"
-                                        Width="300"
                                         Style="{StaticResource SettingTextBox}" />
                                 </base:SettingItem>
 
@@ -93,7 +91,6 @@
                                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvWebDavPassword}" />
                                     <TextBox
                                         x:Name="txtWebDavPassword"
-                                        Width="300"
                                         Style="{StaticResource SettingTextBox}" />
                                 </base:SettingItem>
 
@@ -103,7 +100,6 @@
                                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvWebDavDirName}" />
                                     <TextBox
                                         x:Name="txtWebDavDirName"
-                                        Width="300"
                                         Style="{StaticResource SettingTextBox}" />
                                 </base:SettingItem>
                                 <Button

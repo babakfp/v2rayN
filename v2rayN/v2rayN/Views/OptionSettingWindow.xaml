@@ -17,29 +17,11 @@
     Style="{StaticResource WindowGlobal}"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <DockPanel>
-        <StackPanel
-            Margin="8"
-            HorizontalAlignment="Center"
-            DockPanel.Dock="Bottom"
-            Orientation="Horizontal">
-            <Button
-                x:Name="btnSave"
-                Width="100"
-                Content="{x:Static resx:ResUI.TbConfirm}"
-                IsDefault="True" />
-            <Button
-                x:Name="btnCancel"
-                Width="100"
-                Margin="8,0"
-                Content="{x:Static resx:ResUI.TbCancel}"
-                IsCancel="true" />
-        </StackPanel>
-
+    <Grid>
         <TabControl HorizontalContentAlignment="Left">
             <TabItem Header="{x:Static resx:ResUI.TbSettingsN}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
-                    <StackPanel Margin="32">
+                    <StackPanel Margin="32,32,32,96">
                         <base:SettingItem>
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSettingsAutoCheckUpdate}" />
@@ -343,7 +325,7 @@
 
             <TabItem Header="{x:Static resx:ResUI.TbSettingsCore}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
-                    <StackPanel Margin="32">
+                    <StackPanel Margin="32,32,32,96">
                         <base:SettingItem>
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSettingsSocksPort}" />
@@ -698,7 +680,7 @@
 
             <TabItem Header="{x:Static resx:ResUI.TbSettingsSystemproxy}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
-                    <DockPanel Margin="32">
+                    <DockPanel Margin="32,32,32,96">
                         <StackPanel DockPanel.Dock="Bottom">
                             <base:SettingItem>
                                 <TextBlock
@@ -758,7 +740,7 @@
 
             <TabItem Header="{x:Static resx:ResUI.TbSettingsTunMode}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
-                    <StackPanel Margin="32">
+                    <StackPanel Margin="32,32,32,96">
                         <base:SettingItem>
                             <TextBlock
                                 Style="{StaticResource SettingTitle}"
@@ -864,7 +846,7 @@
 
             <TabItem Header="{x:Static resx:ResUI.TbSettingsCoreType}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
-                    <StackPanel Margin="32">
+                    <StackPanel Margin="32,32,32,96">
                         <base:SettingItem>
                             <TextBlock
                                 Style="{StaticResource SettingTitle}"
@@ -924,5 +906,24 @@
                 </ScrollViewer>
             </TabItem>
         </TabControl>
-    </DockPanel>
+
+        <StackPanel
+            Margin="0,0,0,16"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnSave"
+                Width="100"
+                Margin="4,0"
+                Content="{x:Static resx:ResUI.TbConfirm}"
+                IsDefault="True" />
+            <Button
+                x:Name="btnCancel"
+                Width="100"
+                Margin="4,0"
+                Content="{x:Static resx:ResUI.TbCancel}"
+                IsCancel="true" />
+        </StackPanel>
+    </Grid>
 </base:WindowBase>

@@ -18,7 +18,6 @@
     Style="{StaticResource WindowGlobal}"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-
     <DockPanel>
         <StackPanel
             Margin="4"
@@ -38,7 +37,7 @@
                 IsCancel="true" />
         </StackPanel>
 
-        <StackPanel DockPanel.Dock="Top" Margin="16,8">
+        <StackPanel DockPanel.Dock="Top" Margin="32,32,32,0">
             <base:SettingItem>
                 <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbRemarks}" />
                 <TextBox
@@ -67,15 +66,16 @@
                         Style="{StaticResource SettingComboBox}" />
                 </base:SettingItem>
             </StackPanel>
+
+            <Separator Style="{StaticResource SettingSeparator}" />
         </StackPanel>
 
         <TabControl
             x:Name="tabControl"
-            Margin="8"
             HorizontalContentAlignment="Left"
             DockPanel.Dock="Top">
             <TabItem HorizontalAlignment="Left" Header="{x:Static resx:ResUI.menuServerList}">
-                <StackPanel>
+                <StackPanel Margin="32,16,32,0">
                     <base:SettingItem>
                         <StackPanel>
                             <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.menuSubscription}" />
@@ -178,6 +178,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
+
             <TabItem HorizontalAlignment="Left" Header="{x:Static resx:ResUI.menuServerListPreview}">
                 <DataGrid
                     x:Name="lstPreviewChild"

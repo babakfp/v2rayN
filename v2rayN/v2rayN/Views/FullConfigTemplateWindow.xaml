@@ -17,38 +17,20 @@
     Style="{StaticResource WindowGlobal}"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <DockPanel Margin="8">
-        <StackPanel
-            Margin="4"
-            HorizontalAlignment="Center"
-            DockPanel.Dock="Bottom"
-            Orientation="Horizontal">
-            <Button
-                x:Name="btnSave"
-                Width="100"
-                Content="{x:Static resx:ResUI.TbConfirm}"
-                IsDefault="True" />
-            <Button
-                x:Name="btnCancel"
-                Width="100"
-                Margin="8,0"
-                Content="{x:Static resx:ResUI.TbCancel}"
-                IsCancel="true" />
-        </StackPanel>
-
+    <Grid>
         <TabControl HorizontalContentAlignment="Left">
             <TabItem HorizontalAlignment="Left" Header="{x:Static resx:ResUI.TbRayFullConfigTemplate}">
-                <DockPanel Margin="8">
+                <DockPanel Margin="32,32,32,96">
                     <StackPanel DockPanel.Dock="Top">
                         <TextBlock
-                            Margin="0,8"
                             VerticalAlignment="Center"
                             Style="{StaticResource ToolbarTextBlock}"
                             Text="{x:Static resx:ResUI.TbFullConfigTemplateDesc}"
                             TextWrapping="Wrap" />
 
+                        <Separator Style="{StaticResource SettingSpacer}" />
+
                         <TextBlock
-                            Margin="0,0,0,8"
                             VerticalAlignment="Center"
                             Style="{StaticResource ToolbarTextBlock}">
                             <Hyperlink Click="linkFullConfigTemplateDoc_Click">
@@ -56,30 +38,34 @@
                             </Hyperlink>
                         </TextBlock>
 
+                        <Separator Style="{StaticResource SettingSpacer}" />
+
                         <base:SettingItem>
                             <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbFullConfigTemplateEnable}" />
                             <ToggleButton x:Name="rayFullConfigTemplateEnable" Style="{StaticResource SettingToggleButton}" />
                         </base:SettingItem>
+
+                        <Separator Style="{StaticResource SettingSpacer}" />
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom">
+                        <Separator Style="{StaticResource SettingSpacer}" />
+
                         <base:SettingItem>
                             <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbAddProxyProtocolOutboundOnly}" />
                             <ToggleButton x:Name="togAddProxyProtocolOutboundOnly4Ray" Style="{StaticResource SettingToggleButton}" />
                         </base:SettingItem>
-
-                        <Separator Style="{StaticResource SettingSeparator}" />
+                        <Separator Style="{StaticResource SettingSpacer}" />
 
                         <base:SettingItem>
                             <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSetUpstreamProxyDetour}" />
                             <TextBox
                                 x:Name="txtProxyDetour4Ray"
-                                Width="200"
                                 Style="{StaticResource SettingTextBox}" />
                         </base:SettingItem>
                     </StackPanel>
 
-                    <Grid Margin="8">
+                    <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="1*" />
                             <ColumnDefinition Width="10" />
@@ -92,8 +78,7 @@
                             VerticalAlignment="Stretch"
                             materialDesign:HintAssist.Hint="xray config template json"
                             AcceptsReturn="True"
-                            BorderThickness="1"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                            Style="{StaticResource MyOutlinedTextBox}"
                             TextWrapping="Wrap"
                             VerticalScrollBarVisibility="Auto" />
 
@@ -105,25 +90,25 @@
                             VerticalAlignment="Stretch"
                             materialDesign:HintAssist.Hint="xray tun config template json"
                             AcceptsReturn="True"
-                            BorderThickness="1"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                            Style="{StaticResource MyOutlinedTextBox}"
                             TextWrapping="Wrap"
                             VerticalScrollBarVisibility="Auto" />
                     </Grid>
                 </DockPanel>
             </TabItem>
+
             <TabItem HorizontalAlignment="Left" Header="{x:Static resx:ResUI.TbSBFullConfigTemplate}">
-                <DockPanel Margin="8">
+                <DockPanel Margin="32,32,32,96">
                     <StackPanel DockPanel.Dock="Top">
                         <TextBlock
-                            Margin="0,8"
                             VerticalAlignment="Center"
                             Style="{StaticResource ToolbarTextBlock}"
                             Text="{x:Static resx:ResUI.TbFullConfigTemplateDesc}"
                             TextWrapping="Wrap" />
 
+                        <Separator Style="{StaticResource SettingSpacer}" />
+
                         <TextBlock
-                            Margin="0,0,0,8"
                             VerticalAlignment="Center"
                             Style="{StaticResource ToolbarTextBlock}">
                             <Hyperlink Click="linkFullConfigTemplateDoc_Click">
@@ -131,30 +116,35 @@
                             </Hyperlink>
                         </TextBlock>
 
+                        <Separator Style="{StaticResource SettingSpacer}" />
+
                         <base:SettingItem>
                             <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbFullConfigTemplateEnable}" />
                             <ToggleButton x:Name="sbFullConfigTemplateEnable" Style="{StaticResource SettingToggleButton}" />
                         </base:SettingItem>
+
+                        <Separator Style="{StaticResource SettingSpacer}" />
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom">
+                        <Separator Style="{StaticResource SettingSpacer}" />
+
                         <base:SettingItem>
                             <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbAddProxyProtocolOutboundOnly}" />
                             <ToggleButton x:Name="togAddProxyProtocolOutboundOnly4Singbox" Style="{StaticResource SettingToggleButton}" />
                         </base:SettingItem>
 
-                        <Separator Style="{StaticResource SettingSeparator}" />
+                        <Separator Style="{StaticResource SettingSpacer}" />
 
                         <base:SettingItem>
                             <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.TbSetUpstreamProxyDetour}" />
                             <TextBox
                                 x:Name="txtProxyDetour4Singbox"
-                                Width="200"
                                 Style="{StaticResource SettingTextBox}" />
                         </base:SettingItem>
                     </StackPanel>
 
-                    <Grid Margin="8">
+                    <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="1*" />
                             <ColumnDefinition Width="10" />
@@ -167,8 +157,7 @@
                             VerticalAlignment="Stretch"
                             materialDesign:HintAssist.Hint="sing-box config template json"
                             AcceptsReturn="True"
-                            BorderThickness="1"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                            Style="{StaticResource MyOutlinedTextBox}"
                             TextWrapping="Wrap"
                             VerticalScrollBarVisibility="Auto" />
 
@@ -180,13 +169,31 @@
                             VerticalAlignment="Stretch"
                             materialDesign:HintAssist.Hint="sing-box tun config template json"
                             AcceptsReturn="True"
-                            BorderThickness="1"
-                            Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                            Style="{StaticResource MyOutlinedTextBox}"
                             TextWrapping="Wrap"
                             VerticalScrollBarVisibility="Auto" />
                     </Grid>
                 </DockPanel>
             </TabItem>
         </TabControl>
-    </DockPanel>
+
+        <StackPanel
+            Margin="0,0,0,16"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnSave"
+                Width="100"
+                Margin="4,0"
+                Content="{x:Static resx:ResUI.TbConfirm}"
+                IsDefault="True" />
+            <Button
+                x:Name="btnCancel"
+                Width="100"
+                Margin="4,0"
+                Content="{x:Static resx:ResUI.TbCancel}"
+                IsCancel="true" />
+        </StackPanel>
+    </Grid>
 </base:WindowBase>
