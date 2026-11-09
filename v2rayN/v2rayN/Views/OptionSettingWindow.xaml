@@ -923,7 +923,8 @@
                 Width="100"
                 Margin="4,0"
                 Content="{x:Static resx:ResUI.TbCancel}"
-                IsCancel="true" />
+                IsCancel="true"
+                Style="{StaticResource MyOutlinedButton}" />
         </StackPanel>
     </Grid>
 </base:WindowBase>

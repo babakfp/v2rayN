@@ -77,6 +77,13 @@
                 <Setter Property="FontSize" Value="{DynamicResource StdFontSize}" />
             </Style>
             <Style
+                x:Key="MyOutlinedButton"
+                BasedOn="{StaticResource MaterialDesignOutlinedButton}"
+                TargetType="{x:Type Button}">
+                <Setter Property="FontSize" Value="{DynamicResource StdFontSize}" />
+            </Style>
+
+            <Style
                 x:Key="DefContextMenu"
                 BasedOn="{StaticResource MaterialDesignContextMenu}"
                 TargetType="{x:Type ContextMenu}">
