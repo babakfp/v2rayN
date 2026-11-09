@@ -44,6 +44,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
     [Reactive] public partial bool AutoRun { get; set; }
     [Reactive] public partial bool EnableStatistics { get; set; }
     [Reactive] public partial bool KeepOlderDedupl { get; set; }
+    [Reactive] public partial bool DeduplicateOnClipboard { get; set; }
     [Reactive] public partial bool DisplayRealTimeSpeed { get; set; }
     [Reactive] public partial bool EnableAutoAdjustMainLvColWidth { get; set; }
     [Reactive] public partial bool HideProfileScrollBars { get; set; }
@@ -183,6 +184,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
         EnableStatistics = _config.GuiItem.EnableStatistics;
         DisplayRealTimeSpeed = _config.GuiItem.DisplayRealTimeSpeed;
         KeepOlderDedupl = _config.GuiItem.KeepOlderDedupl;
+        DeduplicateOnClipboard = _config.GuiItem.DeduplicateOnClipboard;
         EnableAutoAdjustMainLvColWidth = _config.UiItem.EnableAutoAdjustMainLvColWidth;
         HideProfileScrollBars = _config.UiItem.HideProfileScrollBars;
         TrayIconLeftClickOnlyShowsWindow = _config.UiItem.TrayIconLeftClickOnlyShowsWindow;
@@ -363,6 +365,7 @@ public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
         _config.GuiItem.EnableStatistics = EnableStatistics;
         _config.GuiItem.DisplayRealTimeSpeed = DisplayRealTimeSpeed;
         _config.GuiItem.KeepOlderDedupl = KeepOlderDedupl;
+        _config.GuiItem.DeduplicateOnClipboard = DeduplicateOnClipboard;
         _config.UiItem.EnableAutoAdjustMainLvColWidth = EnableAutoAdjustMainLvColWidth;
         _config.UiItem.HideProfileScrollBars = HideProfileScrollBars;
         _config.UiItem.TrayIconLeftClickOnlyShowsWindow = TrayIconLeftClickOnlyShowsWindow;

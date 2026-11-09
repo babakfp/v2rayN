@@ -2732,6 +2732,15 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("SuccessfullyImportedServerViaClipboard", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} configs imported from clipboard and {1} duplicate configs deleted.
+        /// </summary>
+        public static string SuccessfullyImportedServerViaClipboardWithDuplicates {
+            get {
+                return ResourceManager.GetString("SuccessfullyImportedServerViaClipboardWithDuplicates", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   查找类似 Successfully scanned and imported the shared link 的本地化字符串。
@@ -4533,6 +4542,15 @@ namespace ServiceLib.Resx {
         public static string TbSettingsKeepOlderDedupl {
             get {
                 return ResourceManager.GetString("TbSettingsKeepOlderDedupl", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Remove duplicate configurations when importing from clipboard.
+        /// </summary>
+        public static string TbSettingsDeduplicateOnClipboard {
+            get {
+                return ResourceManager.GetString("TbSettingsDeduplicateOnClipboard", resourceCulture);
             }
         }
         

@@ -72,6 +72,15 @@
                         <base:SettingItem>
                             <TextBlock
                                 Style="{StaticResource SettingTitle}"
+                                Text="{x:Static resx:ResUI.TbSettingsDeduplicateOnClipboard}" />
+                            <ToggleButton x:Name="togDeduplicateOnClipboard" Style="{StaticResource SettingToggleButton}" />
+                        </base:SettingItem>
+
+                        <Separator Style="{StaticResource SettingSeparator}" />
+
+                        <base:SettingItem>
+                            <TextBlock
+                                Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsEnableAutoAdjustMainLvColWidth}" />
                             <ToggleButton x:Name="togEnableAutoAdjustMainLvColWidth" Style="{StaticResource SettingToggleButton}" />
                         </base:SettingItem>

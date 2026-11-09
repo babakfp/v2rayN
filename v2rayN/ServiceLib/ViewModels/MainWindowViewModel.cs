@@ -516,12 +516,41 @@ public partial class MainWindowViewModel : MyReactiveObject
             }
             stringData = result;
         }
+        var existingProfileIds = _config.GuiItem.DeduplicateOnClipboard
+            ? (await AppManager.Instance.ProfileItems(_config.SubIndexId))?.Select(item => item.IndexId).ToHashSet() ?? []
+            : null;
         var ret = await ConfigHandler.AddBatchServers(_config, stringData, _config.SubIndexId, false);
+        var duplicatesDeleted = 0;
         if (ret > 0)
         {
+            if (existingProfileIds is not null)
+            {
+                var importedProfileIds = (await AppManager.Instance.ProfileItems(_config.SubIndexId))?
+                    .Where(item => !existingProfileIds.Contains(item.IndexId))
+                    .Select(item => item.IndexId)
+                    .ToHashSet() ?? [];
+                if (importedProfileIds.Count > 0)
+                {
+                    var dedupResult = await ConfigHandler.DedupServerList(_config, _config.SubIndexId);
+                    duplicatesDeleted = dedupResult.Item1 - dedupResult.Item2;
+                    var remainingProfileIds = (await AppManager.Instance.ProfileItems(_config.SubIndexId))?
+                        .Select(item => item.IndexId)
+                        .ToHashSet() ?? [];
+                    ret -= importedProfileIds.Count(indexId => !remainingProfileIds.Contains(indexId));
+
+                    if (existingProfileIds.Contains(_config.IndexId) && !remainingProfileIds.Contains(_config.IndexId))
+                    {
+                        await ConfigHandler.GetDefaultServer(_config);
+                    }
+                }
+            }
+
             await RefreshSubscriptions();
             await RefreshServersDispatcherAsync();
-            NoticeManager.Instance.Enqueue(string.Format(ResUI.SuccessfullyImportedServerViaClipboard, ret));
+            var message = duplicatesDeleted > 0
+                ? string.Format(ResUI.SuccessfullyImportedServerViaClipboardWithDuplicates, ret, duplicatesDeleted)
+                : string.Format(ResUI.SuccessfullyImportedServerViaClipboard, ret);
+            NoticeManager.Instance.Enqueue(message);
         }
         else
         {

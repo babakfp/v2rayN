@@ -286,7 +286,10 @@
     <value>Custom configuration imported successfully</value>
   </data>
   <data name="SuccessfullyImportedServerViaClipboard" xml:space="preserve">
-    <value>{0} Configurations have been imported from clipboard</value>
+    <value>{0} configs imported from clipboard</value>
+  </data>
+  <data name="SuccessfullyImportedServerViaClipboardWithDuplicates" xml:space="preserve">
+    <value>{0} configs imported from clipboard and {1} duplicate configs deleted</value>
   </data>
   <data name="SuccessfullyImportedServerViaScan" xml:space="preserve">
     <value>Successfully scanned and imported the shared link</value>
@@ -713,6 +716,9 @@
   </data>
   <data name="TbSettingsKeepOlderDedupl" xml:space="preserve">
     <value>Keep older entries when de-duplicating</value>
+  </data>
+  <data name="TbSettingsDeduplicateOnClipboard" xml:space="preserve">
+    <value>Remove duplicate configurations when importing from clipboard</value>
   </data>
   <data name="TbSettingsLogEnabled" xml:space="preserve">
     <value>Enable Log</value>

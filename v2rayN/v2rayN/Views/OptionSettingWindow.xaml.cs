@@ -97,6 +97,7 @@ public partial class OptionSettingWindow
             this.Bind(ViewModel, vm => vm.EnableStatistics, v => v.togEnableStatistics.IsChecked).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.DisplayRealTimeSpeed, v => v.togDisplayRealTimeSpeed.IsChecked).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.KeepOlderDedupl, v => v.togKeepOlderDedupl.IsChecked).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.DeduplicateOnClipboard, v => v.togDeduplicateOnClipboard.IsChecked).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.EnableAutoAdjustMainLvColWidth, v => v.togEnableAutoAdjustMainLvColWidth.IsChecked).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.HideProfileScrollBars, v => v.togHideProfileScrollBars.IsChecked).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.TrayIconLeftClickOnlyShowsWindow, v => v.togTrayIconLeftClickOnlyShowsWindow.IsChecked).DisposeWith(disposables);
