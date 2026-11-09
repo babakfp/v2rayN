@@ -29,9 +29,7 @@
     <Grid>
         <ScrollViewer materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True" VerticalScrollBarVisibility="Auto">
             <StackPanel x:Name="gridText" Margin="32">
-                <TextBlock Style="{StaticResource ModuleTitle}" Text="{x:Static resx:ResUI.TbGlobalHotkeySetting}" />
                 <TextBlock
-                    Margin="0,8,0,0"
                     Style="{StaticResource ToolbarTextBlock}"
                     Text="{x:Static resx:ResUI.TbGlobalHotkeySettingTip}"
                     TextWrapping="Wrap" />

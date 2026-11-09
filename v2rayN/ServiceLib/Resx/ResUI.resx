@@ -768,9 +768,6 @@
   <data name="TbDisplayGUI" xml:space="preserve">
     <value>Display GUI</value>
   </data>
-  <data name="TbGlobalHotkeySetting" xml:space="preserve">
-    <value>Global Hotkey Settings</value>
-  </data>
   <data name="TbGlobalHotkeySettingTip" xml:space="preserve">
     <value>Press a shortcut to assign it. Escape reverts changes made while editing a field; Delete or Backspace clears it. Shortcuts require Ctrl, Alt, or Shift. Changes take effect after saving.</value>
   </data>

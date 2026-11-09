@@ -3331,15 +3331,6 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 Global Hotkey Settings 的本地化字符串。
-        /// </summary>
-        public static string TbGlobalHotkeySetting {
-            get {
-                return ResourceManager.GetString("TbGlobalHotkeySetting", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 Set directly by pressing the keyboard; takes effect after restart 的本地化字符串。
         /// </summary>
         public static string TbGlobalHotkeySettingTip {
