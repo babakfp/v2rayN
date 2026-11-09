@@ -811,7 +811,7 @@
     <value>Filter, supports regular expressions</value>
   </data>
   <data name="menuWebsiteItem" xml:space="preserve">
-    <value>{0} Website</value>
+    <value>Website: {0}</value>
   </data>
   <data name="menuRoutingAdvancedAdd" xml:space="preserve">
     <value>Add</value>
