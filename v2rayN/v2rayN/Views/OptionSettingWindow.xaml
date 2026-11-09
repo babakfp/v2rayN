@@ -62,7 +62,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsStatistics}" />
                             <ToggleButton x:Name="togEnableStatistics" Style="{StaticResource SettingToggleButton}" />
@@ -72,7 +71,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsDisplayRealTimeSpeed}" />
                             <ToggleButton x:Name="togDisplayRealTimeSpeed" Style="{StaticResource SettingToggleButton}" />
@@ -82,7 +80,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsKeepOlderDedupl}" />
                             <ToggleButton x:Name="togKeepOlderDedupl" Style="{StaticResource SettingToggleButton}" />
@@ -92,7 +89,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsEnableAutoAdjustMainLvColWidth}" />
                             <ToggleButton x:Name="togEnableAutoAdjustMainLvColWidth" Style="{StaticResource SettingToggleButton}" />
@@ -102,7 +98,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsHideProfileScrollBars}" />
                             <ToggleButton x:Name="togHideProfileScrollBars" Style="{StaticResource SettingToggleButton}" />
@@ -112,7 +107,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsTrayIconLeftClickOnlyShowsWindow}" />
                             <ToggleButton x:Name="togTrayIconLeftClickOnlyShowsWindow" Style="{StaticResource SettingToggleButton}" />
@@ -122,7 +116,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsAutoHideStartup}" />
                             <ToggleButton x:Name="togAutoHideStartup" Style="{StaticResource SettingToggleButton}" />
@@ -132,7 +125,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsEnableDragDropSort}" />
                             <ToggleButton x:Name="togEnableDragDropSort" Style="{StaticResource SettingToggleButton}" />
@@ -142,7 +134,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsDoubleClick2Activate}" />
                             <ToggleButton x:Name="togDoubleClick2Activate" Style="{StaticResource SettingToggleButton}" />
@@ -152,7 +143,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsEnableHWA}" />
                             <ToggleButton x:Name="togEnableHWA" Style="{StaticResource SettingToggleButton}" />
@@ -175,7 +165,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsAutoUpdateInterval}" />
                             <TextBox x:Name="txtautoUpdateInterval" Style="{StaticResource SettingTextBox}" />
@@ -185,7 +174,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsTrayMenuServersLimit}" />
                             <TextBox x:Name="txttrayMenuServersLimit" Style="{StaticResource SettingTextBox}" />
@@ -208,7 +196,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsMixedConcurrencyCount}" />
                             <ComboBox x:Name="cmbMixedConcurrencyCount" Style="{StaticResource SettingComboBox}" />
@@ -218,7 +205,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsSpeedTestTimeout}" />
                             <ComboBox x:Name="cmbSpeedTestTimeout" Style="{StaticResource SettingComboBox}" />
@@ -228,7 +214,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsSpeedTestUrl}" />
                             <ComboBox
@@ -241,7 +226,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsSpeedPingTestUrl}" />
                             <ComboBox
@@ -254,7 +238,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsUdpTestUrl}" />
                             <ComboBox
@@ -287,7 +270,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsIPAPIUrl}" />
                             <ComboBox
@@ -300,7 +282,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsSubConvert}" />
                             <ComboBox
@@ -313,7 +294,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsMainGirdOrientation}" />
                             <ComboBox x:Name="cmbMainGirdOrientation" Style="{StaticResource SettingComboBox}" />
@@ -374,7 +354,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsSecondLocalPortEnabled}" />
                             <ToggleButton x:Name="togSecondLocalPortEnabled" Style="{StaticResource SettingToggleButton}" />
@@ -382,7 +361,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsUdpEnabled}" />
                             <ToggleButton x:Name="togudpEnabled" Style="{StaticResource SettingToggleButton}" />
@@ -390,7 +368,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsSniffingEnabled}" />
                             <ToggleButton x:Name="togsniffingEnabled" Style="{StaticResource SettingToggleButton}" />
@@ -398,7 +375,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsDestOverride}" />
                             <ListBox
@@ -410,7 +386,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsRouteOnly}" />
                             <ToggleButton x:Name="togrouteOnly" Style="{StaticResource SettingToggleButton}" />
@@ -418,7 +393,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsAllowLAN}" />
                             <ToggleButton x:Name="togAllowLANConn" Style="{StaticResource SettingToggleButton}" />
@@ -426,7 +400,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsNewPort4LAN}" />
                             <ToggleButton x:Name="togNewPort4LAN" Style="{StaticResource SettingToggleButton}" />
@@ -434,7 +407,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsUser}" />
                             <TextBox x:Name="txtuser" Style="{StaticResource SettingTextBox}" />
@@ -442,7 +414,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsPass}" />
                             <TextBox x:Name="txtpass" Style="{StaticResource SettingTextBox}" />
@@ -450,7 +421,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsLogEnabledToFile}" />
                             <ToggleButton x:Name="toglogEnabled" Style="{StaticResource SettingToggleButton}" />
@@ -458,7 +428,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsLogLevel}" />
                             <ComboBox x:Name="cmbloglevel" Style="{StaticResource SettingComboBox}" />
@@ -466,7 +435,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsDefFingerprint}" />
                             <ComboBox
@@ -488,7 +456,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsMux4SboxProtocol}" />
                             <ComboBox x:Name="cmbmux4SboxProtocol" Style="{StaticResource SettingComboBox}" />
@@ -496,7 +463,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsEnableCacheFile4Sbox}" />
                             <ToggleButton x:Name="togenableCacheFile4Sbox" Style="{StaticResource SettingToggleButton}" />
@@ -504,7 +470,6 @@
                         <Separator Style="{StaticResource SettingSeparator}" />
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsHysteriaBandwidth}" />
                             <StackPanel
@@ -529,7 +494,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsEnableFragment}" />
                             <ToggleButton x:Name="togenableFragment" Style="{StaticResource SettingToggleButton}" />
@@ -797,7 +761,6 @@
                     <StackPanel Margin="32">
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsTunAutoRoute}" />
                             <ToggleButton x:Name="togAutoRoute" Style="{StaticResource SettingToggleButton}" />
@@ -807,7 +770,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsTunStrictRoute}" />
                             <ToggleButton x:Name="togStrictRoute" Style="{StaticResource SettingToggleButton}" />
@@ -817,7 +779,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsTunStack}" />
                             <ComboBox x:Name="cmbStack" Style="{StaticResource SettingComboBox}" />
@@ -827,7 +788,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbMtu}" />
                             <ComboBox
@@ -840,7 +800,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbIcmpRoutingPolicy}" />
                             <ComboBox x:Name="cmbIcmpRoutingPolicy" Style="{StaticResource SettingComboBox}" />
@@ -850,7 +809,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsEnableIPv6Address}" />
                             <ToggleButton x:Name="togEnableIPv6Address" Style="{StaticResource SettingToggleButton}" />
@@ -887,7 +845,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbIpv4Address}" />
                             <ComboBox x:Name="cmbIpv4Address" Style="{StaticResource SettingComboBox}" />
@@ -897,7 +854,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbIpv6Address}" />
                             <ComboBox x:Name="cmbIpv6Address" Style="{StaticResource SettingComboBox}" />
@@ -911,7 +867,6 @@
                     <StackPanel Margin="32">
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="VMess" />
                             <ComboBox x:Name="cmbCoreType1" Style="{StaticResource SettingComboBox}" />
@@ -919,7 +874,6 @@
 
                         <base:SettingItem Margin="0,16,0,0">
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="Custom Pre" />
                             <ComboBox x:Name="cmbCoreType2" Style="{StaticResource SettingComboBox}" />
@@ -927,7 +881,6 @@
 
                         <base:SettingItem Margin="0,16,0,0">
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="Shadowsocks" />
                             <ComboBox x:Name="cmbCoreType3" Style="{StaticResource SettingComboBox}" />
@@ -935,7 +888,6 @@
 
                         <base:SettingItem Margin="0,16,0,0">
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="Socks" />
                             <ComboBox x:Name="cmbCoreType4" Style="{StaticResource SettingComboBox}" />
@@ -943,7 +895,6 @@
 
                         <base:SettingItem Margin="0,16,0,0">
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="VLESS" />
                             <ComboBox x:Name="cmbCoreType5" Style="{StaticResource SettingComboBox}" />
@@ -951,7 +902,6 @@
 
                         <base:SettingItem Margin="0,16,0,0">
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="Trojan" />
                             <ComboBox x:Name="cmbCoreType6" Style="{StaticResource SettingComboBox}" />
@@ -959,7 +909,6 @@
 
                         <base:SettingItem Margin="0,16,0,0">
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="Hysteria2" />
                             <ComboBox x:Name="cmbCoreType7" Style="{StaticResource SettingComboBox}" />
@@ -967,7 +916,6 @@
 
                         <base:SettingItem Margin="0,16,0,0">
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="Wireguard" />
                             <ComboBox x:Name="cmbCoreType9" Style="{StaticResource SettingComboBox}" />

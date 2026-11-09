@@ -130,7 +130,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbParallelQuery}" />
                             <ToggleButton x:Name="togParallelQuery" Style="{StaticResource SettingToggleButton}" />
@@ -140,7 +139,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbServeStale}" />
                             <ToggleButton x:Name="togServeStale" Style="{StaticResource SettingToggleButton}" />
@@ -170,7 +168,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbSettingsUseSystemHosts}" />
                             <ToggleButton x:Name="togUseSystemHosts" Style="{StaticResource SettingToggleButton}" />
@@ -180,7 +177,6 @@
 
                         <base:SettingItem>
                             <TextBlock
-                                VerticalAlignment="Center"
                                 Style="{StaticResource SettingTitle}"
                                 Text="{x:Static resx:ResUI.TbAddCommonDNSHosts}" />
                             <ToggleButton x:Name="togAddCommonHosts" Style="{StaticResource SettingToggleButton}" />
