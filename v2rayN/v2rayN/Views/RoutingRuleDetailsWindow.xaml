@@ -85,7 +85,6 @@
                     <TextBlock DockPanel.Dock="Right" Style="{StaticResource SettingTitle}">
                         <Hyperlink Click="linkRuleobjectDoc_Click">
                             <TextBlock Text="{x:Static resx:ResUI.TbRuleobjectDoc}" />
-                            <materialDesign:PackIcon Kind="Link" />
                         </Hyperlink>
                     </TextBlock>
                 </DockPanel>

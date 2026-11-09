@@ -56,7 +56,6 @@
                 <TextBlock VerticalAlignment="Center" Style="{StaticResource SettingTitle}">
                     <Hyperlink Click="linkdomainStrategy_Click">
                         <TextBlock Text="{x:Static resx:ResUI.TbdomainStrategy}" />
-                        <materialDesign:PackIcon Kind="Link" />
                     </Hyperlink>
                 </TextBlock>
                 <ComboBox x:Name="cmbdomainStrategy" Style="{StaticResource SettingComboBox}" />
@@ -68,7 +67,6 @@
                 <TextBlock VerticalAlignment="Center" Style="{StaticResource SettingTitle}">
                     <Hyperlink Click="linkdomainStrategy4Singbox_Click">
                         <TextBlock Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
-                        <materialDesign:PackIcon Kind="Link" />
                     </Hyperlink>
                 </TextBlock>
                 <ComboBox x:Name="cmbdomainStrategy4Singbox" Style="{StaticResource SettingComboBox}" />

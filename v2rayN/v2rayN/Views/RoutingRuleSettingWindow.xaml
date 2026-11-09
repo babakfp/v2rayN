@@ -155,7 +155,6 @@
                 <TextBlock Style="{StaticResource SettingTitle}">
                     <Hyperlink Click="linkCustomRulesetPath4Singbox">
                         <TextBlock Text="{x:Static resx:ResUI.LvCustomRulesetPath4Singbox}" />
-                        <materialDesign:PackIcon Kind="Link" />
                     </Hyperlink>
                 </TextBlock>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
