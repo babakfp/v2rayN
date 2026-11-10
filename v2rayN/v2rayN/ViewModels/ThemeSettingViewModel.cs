@@ -47,12 +47,14 @@ public partial class ThemeSettingViewModel : MyReactiveObject
     private void BindingUI()
     {
         Swatches.AddRange(new SwatchesProvider().Swatches);
-        if (!_config.UiItem.ColorPrimaryName.IsNullOrEmpty())
-        {
-            SelectedSwatch = Swatches.FirstOrDefault(t => t.Name == _config.UiItem.ColorPrimaryName);
-        }
-        CurrentTheme = _config.UiItem.CurrentTheme;
-        CurrentFontSize = _config.UiItem.CurrentFontSize;
+        SelectedSwatch = Swatches.FirstOrDefault(t => t.Name == _config.UiItem.ColorPrimaryName)
+            ?? Swatches.First(t => string.Equals(t.Name, "Blue", StringComparison.OrdinalIgnoreCase));
+        CurrentTheme = string.IsNullOrEmpty(_config.UiItem.CurrentTheme)
+            ? nameof(ETheme.FollowSystem)
+            : _config.UiItem.CurrentTheme;
+        CurrentFontSize = _config.UiItem.CurrentFontSize < Global.MinFontSize
+            ? 12
+            : _config.UiItem.CurrentFontSize;
         CurrentLanguage = _config.UiItem.CurrentLanguage;
 
         this.WhenAnyValue(x => x.CurrentTheme)
