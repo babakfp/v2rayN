@@ -311,7 +311,7 @@
                 <ContentControl x:Name="contentStatusBarView" DockPanel.Dock="Bottom" />
 
                 <Grid>
-                    <Grid x:Name="gridMain" Visibility="Collapsed">
+                    <Grid x:Name="gridMainHorizontal" Visibility="Collapsed">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="1*" />
                             <ColumnDefinition Width="10" />
@@ -332,7 +332,7 @@
                             <TabItem x:Name="tabClashConnections" Header="{x:Static resx:ResUI.TbConnections}" />
                         </TabControl>
                     </Grid>
-                    <Grid x:Name="gridMain1" Visibility="Collapsed">
+                    <Grid x:Name="gridMainVertical" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="1*" />
                             <RowDefinition Height="10" />
@@ -385,7 +385,7 @@
                             </TabItem>
                         </TabControl>
                     </Grid>
-                    <Grid x:Name="gridMain2" Visibility="Collapsed">
+                    <Grid x:Name="gridMainTab" Visibility="Collapsed">
                         <TabControl
                             x:Name="tabMain2"
                             materialDesign:NavigationRailAssist.ShowSelectionBackground="True"

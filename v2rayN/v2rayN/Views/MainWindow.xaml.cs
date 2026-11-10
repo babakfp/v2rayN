@@ -356,13 +356,13 @@ public partial class MainWindow
         }
         if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Horizontal)
         {
-            gridMain.ColumnDefinitions[0].Width = new GridLength(_config.UiItem.MainGirdHeight1, GridUnitType.Star);
-            gridMain.ColumnDefinitions[2].Width = new GridLength(_config.UiItem.MainGirdHeight2, GridUnitType.Star);
+            gridMainHorizontal.ColumnDefinitions[0].Width = new GridLength(_config.UiItem.MainGirdHeight1, GridUnitType.Star);
+            gridMainHorizontal.ColumnDefinitions[2].Width = new GridLength(_config.UiItem.MainGirdHeight2, GridUnitType.Star);
         }
         else if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Vertical)
         {
-            gridMain1.RowDefinitions[0].Height = new GridLength(_config.UiItem.MainGirdHeight1, GridUnitType.Star);
-            gridMain1.RowDefinitions[2].Height = new GridLength(_config.UiItem.MainGirdHeight2, GridUnitType.Star);
+            gridMainVertical.RowDefinitions[0].Height = new GridLength(_config.UiItem.MainGirdHeight1, GridUnitType.Star);
+            gridMainVertical.RowDefinitions[2].Height = new GridLength(_config.UiItem.MainGirdHeight2, GridUnitType.Star);
         }
     }
 
@@ -377,11 +377,11 @@ public partial class MainWindow
     {
         if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Horizontal)
         {
-            ConfigHandler.SaveMainGirdHeight(_config, gridMain.ColumnDefinitions[0].ActualWidth, gridMain.ColumnDefinitions[2].ActualWidth);
+            ConfigHandler.SaveMainGirdHeight(_config, gridMainHorizontal.ColumnDefinitions[0].ActualWidth, gridMainHorizontal.ColumnDefinitions[2].ActualWidth);
         }
         else if (_config.UiItem.MainGirdOrientation == EGirdOrientation.Vertical)
         {
-            ConfigHandler.SaveMainGirdHeight(_config, gridMain1.RowDefinitions[0].ActualHeight, gridMain1.RowDefinitions[2].ActualHeight);
+            ConfigHandler.SaveMainGirdHeight(_config, gridMainVertical.RowDefinitions[0].ActualHeight, gridMainVertical.RowDefinitions[2].ActualHeight);
         }
     }
 
@@ -390,9 +390,9 @@ public partial class MainWindow
         var currentLayoutDisposables = new MultipleDisposable();
         _layoutBindingsDisposable.Create(currentLayoutDisposables);
 
-        gridMain.Visibility = orientation == EGirdOrientation.Horizontal ? Visibility.Visible : Visibility.Collapsed;
-        gridMain1.Visibility = orientation == EGirdOrientation.Vertical ? Visibility.Visible : Visibility.Collapsed;
-        gridMain2.Visibility = orientation == EGirdOrientation.Tab ? Visibility.Visible : Visibility.Collapsed;
+        gridMainHorizontal.Visibility = orientation == EGirdOrientation.Horizontal ? Visibility.Visible : Visibility.Collapsed;
+        gridMainVertical.Visibility = orientation == EGirdOrientation.Vertical ? Visibility.Visible : Visibility.Collapsed;
+        gridMainTab.Visibility = orientation == EGirdOrientation.Tab ? Visibility.Visible : Visibility.Collapsed;
 
         switch (orientation)
         {
@@ -506,19 +506,19 @@ public partial class MainWindow
             return;
         }
 
-        if (splitter.Parent == gridMain
-            && gridMain.ColumnDefinitions[0].Width.Value == 0
-            && gridMain.ColumnDefinitions[2].Width.Value == 0)
+        if (splitter.Parent == gridMainHorizontal
+            && gridMainHorizontal.ColumnDefinitions[0].Width.Value == 0
+            && gridMainHorizontal.ColumnDefinitions[2].Width.Value == 0)
         {
-            gridMain.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
-            gridMain.ColumnDefinitions[2].Width = new GridLength(1, GridUnitType.Star);
+            gridMainHorizontal.ColumnDefinitions[0].Width = new GridLength(1, GridUnitType.Star);
+            gridMainHorizontal.ColumnDefinitions[2].Width = new GridLength(1, GridUnitType.Star);
         }
-        else if (splitter.Parent == gridMain1
-            && gridMain1.RowDefinitions[0].Height.Value == 0
-            && gridMain1.RowDefinitions[2].Height.Value == 0)
+        else if (splitter.Parent == gridMainVertical
+            && gridMainVertical.RowDefinitions[0].Height.Value == 0
+            && gridMainVertical.RowDefinitions[2].Height.Value == 0)
         {
-            gridMain1.RowDefinitions[0].Height = new GridLength(1, GridUnitType.Star);
-            gridMain1.RowDefinitions[2].Height = new GridLength(1, GridUnitType.Star);
+            gridMainVertical.RowDefinitions[0].Height = new GridLength(1, GridUnitType.Star);
+            gridMainVertical.RowDefinitions[2].Height = new GridLength(1, GridUnitType.Star);
         }
     }
 
