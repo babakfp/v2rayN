@@ -400,7 +400,7 @@
     <value>Local</value>
   </data>
   <data name="MsgServerTitle" xml:space="preserve">
-    <value>Filter, press Enter to execute</value>
+    <value>Filter (press Enter to execute)</value>
   </data>
   <data name="menuCheckUpdate" xml:space="preserve">
     <value>Check Update</value>
@@ -814,7 +814,7 @@
     <value>Up</value>
   </data>
   <data name="MsgFilterTitle" xml:space="preserve">
-    <value>Filter, supports regular expressions</value>
+    <value>Filter (supports regular expressions)</value>
   </data>
   <data name="menuWebsiteItem" xml:space="preserve">
     <value>Website: {0}</value>

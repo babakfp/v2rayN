@@ -2077,7 +2077,7 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 Filter, supports regular expressions 的本地化字符串。
+        ///   查找类似 Filter (supports regular expressions) 的本地化字符串。
         /// </summary>
         public static string MsgFilterTitle {
             get {
@@ -2266,7 +2266,7 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
-        ///   查找类似 Filter, press Enter to execute 的本地化字符串。
+        ///   查找类似 Filter (press Enter to execute) 的本地化字符串。
         /// </summary>
         public static string MsgServerTitle {
             get {
