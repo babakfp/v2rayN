@@ -25,8 +25,24 @@
             Width="200"
             Margin="0,20,0,0"
             materialDesign:HintAssist.Hint="{x:Static resx:ResUI.TbSettingsColor}"
-            DisplayMemberPath="Name"
-            Style="{StaticResource DefFloatingHintComboBox}" />
+            Style="{StaticResource DefFloatingHintComboBox}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel LastChildFill="True">
+                        <Border
+                            DockPanel.Dock="Right"
+                            Width="10"
+                            Height="10"
+                            VerticalAlignment="Center">
+                            <Border.Background>
+                                <SolidColorBrush Color="{Binding ExemplarHue.Color}" />
+                            </Border.Background>
+                        </Border>
+                        <TextBlock Text="{Binding Name}" />
+                    </DockPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
 
         <ComboBox
             x:Name="cmbCurrentFontSize"
