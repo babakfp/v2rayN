@@ -505,7 +505,7 @@ public class Global
         new("ru", "Русский"),
         new("hu", "Magyar"),
         new("id", "Bahasa Indonesia"),
-        new("az", "Azərbaycan dili")
+        new("az", "Azərbaycanca")
     ];
 
     public static readonly List<string> Languages =
