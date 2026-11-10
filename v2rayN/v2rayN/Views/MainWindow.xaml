@@ -235,19 +235,6 @@
                         </MenuItem>
                     </Menu>
                     <Menu Style="{StaticResource ToolbarMenu}">
-                        <MenuItem x:Name="menuHelp" AutomationProperties.Name="{x:Static resx:ResUI.menuHelp}">
-                            <MenuItem.Header>
-                                <StackPanel Orientation="Horizontal">
-                                    <materialDesign:PackIcon
-                                        Margin="0,0,8,0"
-                                        VerticalAlignment="Center"
-                                        Kind="Web" />
-                                    <TextBlock Text="{x:Static resx:ResUI.menuHelp}" />
-                                </StackPanel>
-                            </MenuItem.Header>
-                        </MenuItem>
-                    </Menu>
-                    <Menu Style="{StaticResource ToolbarMenu}">
                         <MenuItem x:Name="menuReload" AutomationProperties.Name="{x:Static resx:ResUI.menuReload}">
                             <MenuItem.Header>
                                 <StackPanel Orientation="Horizontal">
@@ -285,6 +272,19 @@
                                         VerticalAlignment="Center"
                                         Kind="Download" />
                                     <TextBlock Text="{x:Static resx:ResUI.menuNewUpdate}" />
+                                </StackPanel>
+                            </MenuItem.Header>
+                        </MenuItem>
+                    </Menu>
+                    <Menu Style="{StaticResource ToolbarMenu}">
+                        <MenuItem x:Name="menuHelp" AutomationProperties.Name="{x:Static resx:ResUI.menuHelp}">
+                            <MenuItem.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon
+                                        Margin="0,0,8,0"
+                                        VerticalAlignment="Center"
+                                        Kind="Web" />
+                                    <TextBlock Text="{x:Static resx:ResUI.menuHelp}" />
                                 </StackPanel>
                             </MenuItem.Header>
                         </MenuItem>
