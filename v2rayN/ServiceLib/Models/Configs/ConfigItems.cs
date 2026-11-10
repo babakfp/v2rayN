@@ -90,8 +90,8 @@ public class MsgUIItem
 public class UIItem
 {
     public bool EnableAutoAdjustMainLvColWidth { get; set; }
-    public int MainGirdHeight1 { get; set; }
-    public int MainGirdHeight2 { get; set; }
+    public int MainGirdHeight1 { get; set; } = 1;
+    public int MainGirdHeight2 { get; set; } = 1;
     public EGirdOrientation MainGirdOrientation { get; set; } = EGirdOrientation.Vertical;
     public string? ColorPrimaryName { get; set; }
     public string? CurrentTheme { get; set; }
