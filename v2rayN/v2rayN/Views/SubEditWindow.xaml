@@ -62,7 +62,7 @@
                         TextWrapping="Wrap" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <StackPanel>
@@ -106,14 +106,14 @@
                     </DockPanel>
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvEnabled}" />
                     <ToggleButton x:Name="togEnable" Style="{StaticResource SettingToggleButton}" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvAutoUpdateInterval}" />
@@ -127,7 +127,7 @@
                         Style="{StaticResource MyOutlinedTextBox}" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvFilter}" />
@@ -137,7 +137,7 @@
                         Style="{StaticResource SettingTextBox}" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <StackPanel>
@@ -151,7 +151,7 @@
                         Style="{StaticResource SettingComboBox}" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvUserAgent}" />
@@ -163,7 +163,7 @@
                         TextWrapping="Wrap" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <StackPanel>
@@ -180,7 +180,7 @@
                         VerticalScrollBarVisibility="Auto" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvSort}" />
@@ -193,7 +193,7 @@
                         Style="{StaticResource MyOutlinedTextBox}" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <StackPanel>
@@ -219,7 +219,7 @@
                     </StackPanel>
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <StackPanel>
@@ -245,7 +245,7 @@
                     </StackPanel>
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvCustomCoreType}" />
@@ -255,7 +255,7 @@
                         Style="{StaticResource SettingComboBox}" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <StackPanel>
@@ -273,7 +273,7 @@
                         ToolTip="{x:Static resx:ResUI.TipPreSocksPort}" />
                 </base:SettingItem>
 
-                <Separator Margin="{StaticResource SettingSeparator}" />
+                <Separator Style="{StaticResource SettingSeparator}" />
 
                 <base:SettingItem>
                     <TextBlock Style="{StaticResource SettingTitle}" Text="{x:Static resx:ResUI.LvMemo}" />
