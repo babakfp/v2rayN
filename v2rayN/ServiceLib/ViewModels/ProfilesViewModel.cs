@@ -17,6 +17,7 @@ public partial class ProfilesViewModel : MyReactiveObject
 
     private string _serverFilter = string.Empty;
     private readonly Dictionary<string, bool> _dicHeaderSort = new();
+    private volatile Dictionary<string, ProfileItemModel> _profileItemsByIndexId = [];
     private SpeedtestService? _speedtestService;
     private string? _pendingSelectIndexId;
 
@@ -283,8 +284,7 @@ public partial class ProfilesViewModel : MyReactiveObject
             NoticeManager.Instance.Enqueue(result.Delay);
             return;
         }
-        var item = ProfileItems.FirstOrDefault(it => it.IndexId == result.IndexId);
-        if (item == null)
+        if (!_profileItemsByIndexId.TryGetValue(result.IndexId, out var item))
         {
             return;
         }
@@ -309,15 +309,15 @@ public partial class ProfilesViewModel : MyReactiveObject
     {
         if (!_config.GuiItem.EnableStatistics
             || (update.ProxyUp + update.ProxyDown) <= 0
-            || DateTime.Now.Second % 3 != 0)
+            || DateTime.Now.Second % 3 != 0
+            || string.IsNullOrEmpty(update.IndexId))
         {
             return;
         }
 
         try
         {
-            var item = ProfileItems.FirstOrDefault(it => it.IndexId == update.IndexId);
-            if (item != null)
+            if (_profileItemsByIndexId.TryGetValue(update.IndexId, out var item))
             {
                 item.TodayDown = Utils.HumanFy(update.TodayDown);
                 item.TodayUp = Utils.HumanFy(update.TodayUp);
@@ -366,7 +366,18 @@ public partial class ProfilesViewModel : MyReactiveObject
     {
         var lstModel = await GetProfileItemsEx(_config.SubIndexId, _serverFilter);
 
-        ProfileItems.ReplaceRange(lstModel ?? []);
+        var profileItems = lstModel ?? [];
+        var profileItemsByIndexId = new Dictionary<string, ProfileItemModel>(profileItems.Count);
+        foreach (var item in profileItems)
+        {
+            if (!string.IsNullOrEmpty(item.IndexId))
+            {
+                profileItemsByIndexId.TryAdd(item.IndexId, item);
+            }
+        }
+        ProfileItems.ReplaceRange(profileItems);
+        _profileItemsByIndexId = profileItemsByIndexId;
+
         if (lstModel?.Count > 0)
         {
             ProfileItemModel? selected = null;
@@ -523,6 +534,7 @@ public partial class ProfilesViewModel : MyReactiveObject
         if (lstSelected.Count == ProfileItems.Count)
         {
             ProfileItems.Clear();
+            _profileItemsByIndexId = [];
         }
         await RefreshServers();
         if (exists)
